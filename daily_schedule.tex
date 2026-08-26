@@ -1,0 +1,428 @@
+% ============================================================
+%  综合周日程计划
+%  学习 · 健身 · 娱乐 · 健康
+%  2026年5月
+% ============================================================
+\documentclass[UTF8,a4paper,12pt]{ctexart}
+
+% ---------- 页面布局 ----------
+\usepackage[top=2cm, bottom=2cm, left=2cm, right=2cm]{geometry}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{array}
+\usepackage{multirow}
+\usepackage{enumitem}
+\usepackage{xcolor}
+\usepackage{tcolorbox}
+\tcbuselibrary{skins, breakable}
+
+\definecolor{primary}{RGB}{0,82,136}
+\definecolor{lightbg}{RGB}{245,248,250}
+\definecolor{warnbg}{RGB}{255,245,238}
+\definecolor{accent}{RGB}{220,50,50}
+\definecolor{gold}{RGB}{200,150,30}
+\definecolor{silver}{RGB}{120,120,130}
+\definecolor{bronze}{RGB}{180,120,60}
+
+\newtcolorbox{tipbox}{
+  colback=lightbg, colframe=primary, arc=4pt, boxrule=1pt,
+  left=10pt, right=10pt, top=8pt, bottom=8pt
+}
+\newtcolorbox{warnbox}{
+  colback=warnbg, colframe=accent, arc=4pt, boxrule=1pt,
+  left=10pt, right=10pt, top=8pt, bottom=8pt
+}
+
+\newcommand{\course}[1]{\textbf{📖 #1}}
+\newcommand{\gym}[1]{\textbf{🏋️ #1}}
+\newcommand{\game}[1]{\textbf{🎮 #1}}
+\newcommand{\study}[1]{\textbf{📚 #1}}
+\newcommand{\choir}[1]{\textbf{🎤 #1}}
+\newcommand{\band}[1]{\textbf{🎸 #1}}
+\newcommand{\cardio}[1]{\textbf{🏃 #1}}
+
+\pagestyle{empty}
+
+\begin{document}
+
+% ============================================================
+% 封面
+% ============================================================
+\begin{center}
+\vspace*{2cm}
+
+{\Huge\bfseries 综合周日程计划}
+
+\vspace{1cm}
+
+{\Large 学习 · 健身 · 娱乐 · 健康}
+
+\vspace{2cm}
+
+\begin{tabular}{rl}
+\textbf{身份：} & 国科大研究生，20岁，170cm / 70kg \\
+\textbf{作息目标：} & 00:30 睡觉 / 8:00 起床 \\
+\textbf{学业目标：} & 稳定中上 \\
+\textbf{娱乐：} & PC竞技类游戏（LOL/Valorant/CS）\\
+\textbf{场所：} & 宿舍学习 + 健身房锻炼 \\
+\end{tabular}
+
+\vspace{2cm}
+
+{\large 2026年5月}
+
+\vspace{0.3cm}
+
+{\normalsize v1.1 — 含周四毛概}
+
+\end{center}
+
+\newpage
+
+% ============================================================
+% 课程表 + 课外活动
+% ============================================================
+\section*{固定日程}
+
+\subsection*{课程表（2026春）}
+
+\begin{center}
+\begin{tabular}{c|c|c|c|c|c}
+\toprule
+\textbf{时间段} & \textbf{周一} & \textbf{周二} & \textbf{周三} & \textbf{周四} & \textbf{周五} \\
+\midrule
+8:30--10:05 & — & 数字电路 & — & — & 大学英语四 \\
+10:25--12:00 & 原子物理 & 数据结构 & 原子物理 & 模式识别 & 数据结构 \\
+13:30--15:05 & 自动控制原理 & 人工智能原理 & 自动控制原理 & 人工智能原理 & — \\
+18:30--20:05 & 数字电路 & — & — & — & — \\
+18:30--21:00 & — & — & — & 毛概 & — \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\begin{tipbox}
+\textbf{早课日}：周二、周五有 8:30 课，需 7:45 起床。\\
+周六、周日无课程，完全自由。
+\end{tipbox}
+
+\subsection*{固定课外活动}
+
+\begin{center}
+\begin{tabular}{ccl}
+\toprule
+\textbf{时间} & \textbf{日} & \textbf{活动} \\
+\midrule
+周二 21:00--23:00 & 周二 & 乐队排练 \\
+周三 20:30--22:30 & 周三 & 合唱团排练 \\
+周日 20:30--22:30 & 周日 & 合唱团排练 \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\subsection*{健身计划（Upper/Lower 4日分裂）}
+
+\begin{center}
+\begin{tabular}{ccl}
+\toprule
+\textbf{日} & \textbf{内容} & \textbf{时段} \\
+\midrule
+周二 & 上肢A（推为主） & 15:30--16:30 \\
+周三 & 下肢A（蹲为主） & 15:30--16:30 \\
+周五 & 上肢B（拉为主） & 13:30--14:30 \\
+周末 & 下肢B（髋主导） & 上午 \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\newpage
+
+% ============================================================
+% 作息规则
+% ============================================================
+\section*{作息规则}
+
+\begin{center}
+\begin{tabular}{ccl}
+\toprule
+\textbf{日类型} & \textbf{作息} & \textbf{睡眠} \\
+\midrule
+早课日（周二、五） & 00:15 睡 / 7:45 起 & 7.5h \\
+普通日（一、三、四、六、日） & 00:30 睡 / 8:00 起 & 7.5h \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\begin{warnbox}
+\textbf{渐进过渡}\\
+Week 1--2：从当前 1--2点 $\rightarrow$ 1:00 睡觉\\
+Week 3--4：从 1:00 $\rightarrow$ 00:30 睡觉\\
+防崩：连续两天超过 1:00 睡 $\rightarrow$ 硬重启（22:00 强制关电脑）
+\end{warnbox}
+
+% ============================================================
+% 一周总览
+% ============================================================
+\section*{一周总览}
+
+{
+\footnotesize
+\begin{center}
+\begin{tabular}{cccccccc}
+\toprule
+\textbf{时间段} & \textbf{周一} & \textbf{周二} & \textbf{周三} & \textbf{周四} & \textbf{周五} & \textbf{周六} & \textbf{周日} \\
+\midrule
+起床 & 8:00 & 7:45 & 8:00 & 8:00 & 7:45 & 8:30 & 8:00 \\
+08:30 & — & 数字电路 & — & — & 大学英语 & — & — \\
+10:25 & 原子物理 & 数据结构 & 原子物理 & 模式识别 & 数据结构 & 下肢B & 复习 \\
+\midrule
+12:00 & \multicolumn{7}{c}{═══ 午餐 ═══} \\
+\midrule
+13:30 & 自动控制 & AI原理 & 自动控制 & AI原理 & 上肢B & 自由 & 复习 \\
+15:30 & 自由 & 上肢A & 下肢A & 自由 & 自由 & 自由 & 自由 \\
+17:00 & \multicolumn{7}{c}{═══ 晚餐 ═══} \\
+\midrule
+18:30 & 数字电路 & 自习 & 自由 & 毛概 & 游戏 & 游戏 & 自由 \\
+20:30 & 游戏 & 自习 & 合唱 & 毛概 & 游戏 & 游戏 & 合唱 \\
+21:00 & 游戏 & 乐队 & 合唱 & 游戏 & 游戏 & 游戏 & 自由 \\
+23:00 & 放松 & 放松 & 放松 & 放松 & 放松 & 放松 & 放松 \\
+\midrule
+就寝 & 00:30 & 00:15 & 00:30 & 00:30 & 00:30 & 00:30 & 00:30 \\
+\bottomrule
+\end{tabular}
+\end{center}
+}
+
+\newpage
+
+% ============================================================
+% 每日详情
+% ============================================================
+\section*{每日详情}
+
+\subsection*{周一}
+\begin{tabular}{rl}
+8:00  & 起床 + 洗漱 \\
+8:30  & 早餐 \\
+9:00  & 自由 / 轻度自习 \\
+10:25 & \course{原子物理（10:25--12:00）} \\
+12:00 & 午餐 + 休息 \\
+13:30 & \course{自动控制原理（13:30--15:05）} \\
+15:05 & 课后笔记整理（30min）\\
+15:35 & 自由 / 补觉 / 自习 \\
+17:00 & 晚餐 \\
+      & \cardio{有氧日（可选 20--30min）} \\
+18:30 & \course{数字电路（18:30--20:05）} \\
+20:05 & 课后笔记（20min）\\
+20:30 & \game{游戏黄金夜（\textasciitilde3.5h）} \\
+00:00 & 洗漱 / 放松 \\
+00:30 & 睡觉 \\
+\end{tabular}
+
+\begin{tipbox}
+周一晚是全周第一个大游戏窗口（约3.5h），无任何排练冲突。
+\end{tipbox}
+
+\subsection*{周二 ⚠️ 早课日}
+\begin{tabular}{rl}
+7:45  & 起床 + 洗漱 \\
+8:00  & 早餐 \\
+8:30  & \course{数字电路（8:30--10:05）} \\
+10:05 & 课间休息 \\
+10:25 & \course{数据结构（10:25--12:00）} \\
+12:00 & 午餐 + 午休（必须睡30min）\\
+13:30 & \course{人工智能原理（13:30--15:05）} \\
+15:05 & 课后笔记整理（30min）\\
+15:30 & \gym{上肢A（推为主）60min} \\
+16:30 & 淋浴 / 休息 \\
+17:00 & 晚餐 \\
+18:00 & \study{自习（\textasciitilde2.5h：作业+复习）} \\
+20:45 & 准备出发 \\
+21:00 & \band{乐队排练（21:00--23:00）} \\
+23:00 & 回宿舍 / 洗漱 \\
+23:15 & \game{碎片游戏（可选 1h）} \\
+00:15 & 睡觉 \\
+\end{tabular}
+
+\begin{warnbox}
+周二是一周最忙日——三门课、健身、自习、乐队全在同一天。午休必须睡！
+\end{warnbox}
+
+\subsection*{周三}
+\begin{tabular}{rl}
+8:00  & 起床 + 洗漱 \\
+8:30  & 早餐 \\
+9:00  & \study{自习（1h：预习 / 补周一）} \\
+10:25 & \course{原子物理（10:25--12:00）} \\
+12:00 & 午餐 + 休息 \\
+13:30 & \course{自动控制原理（13:30--15:05）} \\
+15:05 & 课后笔记整理（30min）\\
+15:30 & \gym{下肢A（蹲为主）60min} \\
+16:30 & 淋浴 / 休息 \\
+17:00 & 晚餐 \\
+18:00 & 自由 / 轻度复习 \\
+20:30 & \choir{合唱团排练（20:30--22:30）} \\
+22:30 & 回宿舍 / 洗漱 \\
+22:45 & \game{碎片游戏（可选 1h）} \\
+00:30 & 睡觉 \\
+\end{tabular}
+
+\subsection*{周四}
+\begin{tabular}{rl}
+8:00  & 起床 + 洗漱 \\
+8:30  & 早餐 \\
+9:00  & \study{自习（1h：预习模式识别/AI）} \\
+10:25 & \course{模式识别（10:25--12:00）} \\
+12:00 & 午餐 + 休息 \\
+13:30 & \course{人工智能原理（13:30--15:05）} \\
+15:05 & 课后笔记整理（30min）\\
+15:35 & 自由自习 / 补觉 / 处理积压 \\
+17:00 & 晚餐 \\
+18:30 & \course{毛概（18:30--21:00）} \\
+21:00 & \game{游戏（\textasciitilde2.5h）} + \cardio{有氧可选} \\
+23:30 & 关游戏 / 洗漱 ⚠️ \\
+00:15 & 睡觉 \\
+\end{tabular}
+
+\begin{warnbox}
+毛概 21:00 下课，游戏仅剩 $\sim$2.5h。23:30 必须停止——周五有早课！
+\end{warnbox}
+
+\subsection*{周五 ⚠️ 早课日}
+\begin{tabular}{rl}
+7:45  & 起床 + 洗漱 \\
+8:00  & 早餐 \\
+8:30  & \course{大学英语四（8:30--10:05）} \\
+10:05 & 课间休息 \\
+10:25 & \course{数据结构（10:25--12:00）} \\
+12:00 & 午餐 + 休息 \\
+13:30 & \gym{上肢B（拉为主）60min} \\
+14:30 & 淋浴 / 休息 \\
+15:00 & \game{周末启动！游戏 / 自由} \\
+17:00 & 晚餐 \\
+      & \game{晚间继续游戏 / 社交} \\
+00:30 & 睡觉 \\
+\end{tabular}
+
+\subsection*{周六}
+\begin{tabular}{rl}
+\multicolumn{2}{l}{无闹钟 自然醒（约 8:00--8:30）} \\
+9:00  & 早餐 \\
+10:00 & \gym{下肢B（髋主导）60min} \\
+11:00 & 淋浴 / 休息 \\
+12:00 & 午餐 \\
+13:00 & \game{全天自由（游戏 / 运动 / 社交）} \\
+17:00 & 晚餐 \\
+      & \game{晚间游戏窗口（整晚！）} \\
+00:30 & 睡觉 \\
+\end{tabular}
+
+\begin{warnbox}
+唯一注意：别玩到凌晨 2--3 点破坏作息——保持 00:30 前睡觉。
+\end{warnbox}
+
+\subsection*{周日}
+\begin{tabular}{rl}
+8:00  & 起床 + 洗漱 \\
+8:30  & 早餐 \\
+9:00  & \study{周复习主力块（\textasciitilde3h）} \\
+      & —— 回顾本周所有课程笔记 \\
+      & —— 完成未做完的作业 \\
+      & —— 整理下周计划 \\
+12:00 & 午餐 + 休息 \\
+13:30 & \study{复习续（\textasciitilde2h）+ 下周预习} \\
+15:30 & 自由时间 / 出门走走 \\
+17:00 & 晚餐 \\
+18:00 & 自由安排 \\
+20:30 & \choir{合唱团排练（20:30--22:30）} \\
+22:30 & 回宿舍 / 洗漱 \\
+22:45 & \game{碎片游戏 / 放松} \\
+00:30 & 睡觉 \\
+\end{tabular}
+
+\begin{tipbox}
+周日白天是一周最重要的复习窗口（\textasciitilde5h），用于消化本周全部课程。不要拿来补觉！
+\end{tipbox}
+
+\newpage
+
+% ============================================================
+% 游戏窗口分级
+% ============================================================
+\section*{游戏窗口分级}
+
+\begin{center}
+\begin{tabular}{ccccl}
+\toprule
+\textbf{等级} & \textbf{日} & \textbf{时段} & \textbf{时长} \\
+\midrule
+\textcolor{gold}{黄金} & 周六全天 & 13:00--23:00 & $\sim$10h \\
+\textcolor{silver}{白银} & 周一晚 & 20:30--00:00 & $\sim$3.5h \\
+\textcolor{silver}{白银} & 周五下午+晚 & 15:00--00:00 & $\sim$9h \\
+\textcolor{silver}{白银} & 周四晚（毛概后） & 21:00--23:30 & $\sim$2.5h \\
+\textcolor{bronze}{碎片} & 周二晚（乐队后） & 23:15--00:00 & $\sim$0.75h \\
+\textcolor{bronze}{碎片} & 周三晚（合唱后） & 22:45--00:00 & $\sim$1.25h \\
+\textcolor{bronze}{碎片} & 周日晚（合唱后） & 22:45--00:00 & $\sim$1.25h \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\newpage
+
+% ============================================================
+% 风险点 & 预案
+% ============================================================
+\section*{风险点 \& 预案}
+
+\begin{center}
+\begin{tabular}{p{3.5cm}p{1.5cm}p{2.5cm}p{6cm}}
+\toprule
+\textbf{风险} & \textbf{概率} & \textbf{影响} & \textbf{预案} \\
+\midrule
+周二太累 & 高 & 周三起不来 & 午休必须睡30min；晚自习可减至1h \\
+\addlinespace
+周三训练后合唱腿软 & 中 & 排练站不住 & 训练强度降至70\%；及时补充碳水 \\
+\addlinespace
+周四毛概+早课连轴 & 中 & 周五精力不足 & 毛概课后不追加高强度自习 \\
+\addlinespace
+周四晚游戏停不下 & 高 & 周五起不来 & 设23:30硬闹钟；毛概后仅2.5h自然限流 \\
+\addlinespace
+周日复习被侵占 & 中 & 本周未消化 & 周日9:00--12:00硬性学习（不娱乐） \\
+\addlinespace
+连续排练晚归 & 中 & 睡眠累积不足 & 回家30分钟内洗漱上床 \\
+\addlinespace
+期末/考试周 & 必然 & 所有失效 & 暂停游戏、健身压缩至2次/周、自习翻倍 \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+% ============================================================
+% 每日检查清单
+% ============================================================
+\section*{每日检查清单}
+
+\begin{tipbox}
+每天睡前花 1 分钟过一遍：
+\begin{enumerate}[leftmargin=*]
+  \item 今天上课的笔记整理了吗？（如果当天有课）
+  \item 今天锻炼了吗？（按计划日）
+  \item 今天饮食在目标范围内吗？（2000--2100 kcal）
+  \item 今晚能在目标时间睡觉吗？
+  \item 明天第一件事是什么？（提前想好）
+\end{enumerate}
+\end{tipbox}
+
+\vspace{0.5cm}
+
+\begin{center}
+{\large\bfseries 做出改变，从今天开始。}
+\end{center}
+
+\vspace{0.3cm}
+
+\begin{center}
+\footnotesize
+参考文件: \texttt{training\_plan.pdf}（训练详情）、\texttt{.sisyphus/plans/daily-schedule.md}（可编辑原文）\\
+v1.1 — 2026-05-13
+\end{center}
+
+\end{document}

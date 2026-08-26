@@ -1,0 +1,333 @@
+% ============================================================
+%  健身训练计划
+%  Upper/Lower 4日分裂
+%  2026年5月
+% ============================================================
+\documentclass[UTF8,a4paper,12pt]{ctexart}
+
+% ---------- 页面布局 ----------
+\usepackage[top=2cm, bottom=2cm, left=2.2cm, right=2.2cm]{geometry}
+
+% ---------- 表格 ----------
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{array}
+\usepackage{multirow}
+
+% ---------- 颜色与框 ----------
+\usepackage{xcolor}
+\usepackage{tcolorbox}
+\tcbuselibrary{skins, breakable}
+
+\definecolor{primary}{RGB}{0,82,136}
+\definecolor{darkbg}{RGB}{30,30,30}
+\definecolor{lightbg}{RGB}{245,248,250}
+\definecolor{warnbg}{RGB}{255,245,238}
+\definecolor{accent}{RGB}{220,50,50}
+
+% ---------- 自定义命令 ----------
+\newtcolorbox{tipbox}{
+  colback=lightbg, colframe=primary, arc=4pt, boxrule=1pt,
+  left=10pt, right=10pt, top=8pt, bottom=8pt
+}
+
+\newtcolorbox{warnbox}{
+  colback=warnbg, colframe=accent, arc=4pt, boxrule=1pt,
+  left=10pt, right=10pt, top=8pt, bottom=8pt
+}
+
+% ---------- 无页码 ----------
+\pagestyle{empty}
+
+\begin{document}
+
+% ============================================================
+% 封面
+% ============================================================
+\begin{center}
+\vspace*{3cm}
+
+{\Huge\bfseries 健身训练计划}
+
+\vspace{1cm}
+
+{\Large Upper / Lower 4日分裂}
+
+\vspace{0.5cm}
+
+{\large 纯新手入门版}
+
+\vspace{2cm}
+
+\begin{tabular}{rl}
+\textbf{身高：} & 170 cm \\
+\textbf{体重：} & 70 kg \\
+\textbf{年龄：} & 20 岁 \\
+\textbf{频率：} & 每周 4 天（周二、周三、周五、周末） \\
+\textbf{时长：} & 约 60 分钟/次 \\
+\textbf{场所：} & 健身房 \\
+\end{tabular}
+
+\vspace{2cm}
+
+{\large 2026年5月}
+
+\end{center}
+
+\newpage
+
+% ============================================================
+% 训练日安排
+% ============================================================
+\section*{训练日安排}
+
+\begin{center}
+\begin{tabular}{c|c|c}
+\toprule
+\textbf{日期} & \textbf{内容} & \textbf{重点} \\
+\midrule
+周二 & 上肢 A & 推为主（胸、肩前中束、三头）\\
+周三 & 下肢 A & 蹲为主（股四头、腘绳、核心）\\
+周五 & 上肢 B & 拉为主（背、肩后束、二头）\\
+周末 & 下肢 B & 髋主导（后链、臀、核心）\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\vspace{0.5cm}
+
+\begin{tipbox}
+\textbf{设计原则}\\
+周二-周三背靠背不冲突（练不同肌群），周五和周末各一天。\\
+每次训练前 5 分钟动态热身（开合跳、肩环绕、髋环绕），\\
+训练后 5 分钟静态拉伸。
+\end{tipbox}
+
+\newpage
+
+% ============================================================
+% 上肢 A
+% ============================================================
+\section*{周二 \textbar{} 上肢 A（推为主）}
+
+\begin{tabularx}{\textwidth}{l>{\centering\arraybackslash}X>{\centering\arraybackslash}X>{\centering\arraybackslash}X}
+\toprule
+\textbf{动作} & \textbf{组数} & \textbf{次数} & \textbf{休息} \\
+\midrule
+杠铃平板卧推 & 3 & 8--10 & 90秒 \\
+哑铃肩上推举 & 3 & 10--12 & 90秒 \\
+坐姿绳索划船 & 3 & 10--12 & 90秒 \\
+哑铃侧平举 & 3 & 12--15 & 60秒 \\
+绳索三头下压 & 2 & 12--15 & 60秒 \\
+\bottomrule
+\end{tabularx}
+
+\vspace{0.8cm}
+
+\noindent\textbf{动作要点：}
+
+\begin{itemize}
+  \item \textbf{卧推}：肩胛骨收紧下沉，杠铃触胸位置在乳头线，手腕始终中立
+  \item \textbf{肩上推举}：核心收紧，杠铃在面部前方，不要过度后仰
+  \item \textbf{划船}：背挺直，肘沿身体向后拉，肩胛收缩
+  \item \textbf{侧平举}：轻重量，肘微屈，控制离心，别耸肩
+  \item \textbf{三头下压}：肘固定贴身体，只动前臂
+\end{itemize}
+
+\newpage
+
+% ============================================================
+% 下肢 A
+% ============================================================
+\section*{周三 \textbar{} 下肢 A（蹲为主）}
+
+\begin{tabularx}{\textwidth}{l>{\centering\arraybackslash}X>{\centering\arraybackslash}X>{\centering\arraybackslash}X}
+\toprule
+\textbf{动作} & \textbf{组数} & \textbf{次数} & \textbf{休息} \\
+\midrule
+高脚杯深蹲 $\rightarrow$ 杠铃深蹲 & 3 & 8--10 & 120秒 \\
+罗马尼亚硬拉 & 3 & 10--12 & 90秒 \\
+腿举机 & 3 & 10--12 & 90秒 \\
+小腿提踵 & 3 & 15--20 & 60秒 \\
+平板支撑 & 3 & 30--45秒 & 60秒 \\
+\bottomrule
+\end{tabularx}
+
+\vspace{0.8cm}
+
+\noindent\textbf{动作要点：}
+
+\begin{itemize}
+  \item \textbf{高脚杯深蹲}：哑铃贴胸，脚跟踩实，蹲到髋低于膝
+  \item \textbf{杠铃深蹲过渡}：前两周用高脚杯深蹲掌握模式，第三周换空杆杠铃
+  \item \textbf{罗马尼亚硬拉}：微屈膝，髋后移，杠铃沿腿下放，背全程挺直
+  \item \textbf{腿举机}：脚宽站距，不要锁死膝盖
+  \item \textbf{平板支撑}：核心收紧，骨盆微微后倾
+\end{itemize}
+
+\newpage
+
+% ============================================================
+% 上肢 B
+% ============================================================
+\section*{周五 \textbar{} 上肢 B（拉为主）}
+
+\begin{tabularx}{\textwidth}{l>{\centering\arraybackslash}X>{\centering\arraybackslash}X>{\centering\arraybackslash}X}
+\toprule
+\textbf{动作} & \textbf{组数} & \textbf{次数} & \textbf{休息} \\
+\midrule
+杠铃划船 & 3 & 8--10 & 90秒 \\
+上斜哑铃卧推 & 3 & 10--12 & 90秒 \\
+高位下拉 / 引体辅助机 & 3 & 10--12 & 90秒 \\
+面拉（Face Pull） & 3 & 12--15 & 60秒 \\
+哑铃弯举 & 2 & 12--15 & 60秒 \\
+\bottomrule
+\end{tabularx}
+
+\vspace{0.8cm}
+
+\noindent\textbf{动作要点：}
+
+\begin{itemize}
+  \item \textbf{杠铃划船}：俯身 45度角，杠铃沿小腿拉向肚脐
+  \item \textbf{上斜卧推}：凳子调 30-45度，哑铃不要太重，控制全程
+  \item \textbf{高位下拉}：肩胛下沉启动，杆拉到锁骨，不晃身体
+  \item \textbf{面拉}：绳索拉向面部，肘向外打开，改善圆肩
+  \item \textbf{哑铃弯举}：肘固定身体两侧，不做摆动借力
+\end{itemize}
+
+\newpage
+
+% ============================================================
+% 下肢 B
+% ============================================================
+\section*{周末 \textbar{} 下肢 B（髋主导）}
+
+\begin{tabularx}{\textwidth}{l>{\centering\arraybackslash}X>{\centering\arraybackslash}X>{\centering\arraybackslash}X}
+\toprule
+\textbf{动作} & \textbf{组数} & \textbf{次数} & \textbf{休息} \\
+\midrule
+传统硬拉 & 3 & 6--8 & 150秒 \\
+保加利亚分腿蹲 & 3 & 10/腿 & 90秒 \\
+坐姿腿弯举 & 3 & 12--15 & 60秒 \\
+臀推 & 3 & 10--12 & 90秒 \\
+死虫式（Dead Bug） & 3 & 8/侧 & 60秒 \\
+\bottomrule
+\end{tabularx}
+
+\vspace{0.8cm}
+
+\noindent\textbf{动作要点：}
+
+\begin{itemize}
+  \item \textbf{硬拉}：髋位、杠铃贴小腿、背挺直、拉到髋完全伸展
+  \item \textbf{保加利亚分腿蹲}：后脚架在凳上，前腿发力，躯干微前倾
+  \item \textbf{腿弯举}：匀速控制，不要用惯性弹
+  \item \textbf{臀推}：上背靠凳，杠铃置于髋部，下巴微收
+  \item \textbf{死虫式}：腰贴地，对侧手脚同时慢放，感受腹横肌发力
+\end{itemize}
+
+\newpage
+
+% ============================================================
+% 关键执行规则
+% ============================================================
+\section*{关键执行规则}
+
+\begin{tipbox}
+\textbf{前两周：适应的关键}\\
+只用空杆或非常轻的重量。目的是把动作模式刻进神经通路，\\
+不要急着加负重。错误的动作模式一旦固化，纠正成本远高于从头学。
+\end{tipbox}
+
+\vspace{0.5cm}
+
+\begin{itemize}
+  \item \textbf{渐进超负荷}：两周之后，每周比上周多做 1 个，或增加 2.5kg\\
+  不是每次都加，感觉动作稳了再加。
+  \item \textbf{热身+拉伸}：训练前 5 分钟动态热身，训练后 5 分钟静态拉伸。
+  \item \textbf{动作学习}：不确定怎么做就拍视频对比教学——推荐 YouTube 频道：\\
+  \textbf{Alan Thrall}（三大项教学）、\textbf{Jeff Nippard}（科学化训练）。
+  \item \textbf{有氧}：每周 2 次，20-30 分钟，非训练日或训练后做。\\
+  快走（坡度 10、速度 5--6 km/h）足够；新手不建议跑——对膝盖不友好。
+\end{itemize}
+
+\newpage
+
+% ============================================================
+% 饮食方案
+% ============================================================
+\section*{饮食方案}
+
+\noindent\textbf{目标：腹部减脂（热量缺口 300--400 kcal/天）}
+
+\vspace{0.3cm}
+
+\begin{center}
+\begin{tabular}{rl}
+\toprule
+\textbf{指标} & \textbf{数值} \\
+\midrule
+目标热量 & 2000--2100 kcal/天 \\
+蛋白质 & 125--140g/天（体重 $\times$ 1.8--2.0）\\
+碳水化合物 & 200--250g，训练日可以偏高 \\
+脂肪 & 45--55g，最低不低于 40g \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\vspace{0.5cm}
+
+\noindent\textbf{实操建议：}
+
+\begin{itemize}
+  \item \textbf{食堂打法}：一荤两素 + 一拳米饭，先吃肉和菜，再吃碳水
+  \item \textbf{蛋白质来源}：鸡胸肉、鸡蛋、鱼、瘦牛肉、豆腐
+  \item \textbf{蛋白粉}：不必须但方便——练后一勺 $\approx$ 25g 蛋白质
+  \item \textbf{水}：每天喝到尿液清澈呈淡黄色；彻底戒含糖饮料
+  \item \textbf{睡前}：睡前 2 小时内不要进食
+  \item \textbf{记录}：前两周用 App（如薄荷健康、MyFitnessPal）记录\\
+  大部分新手低估热量摄入 30\% 以上
+\end{itemize}
+
+\newpage
+
+% ============================================================
+% 第四周检查清单
+% ============================================================
+\section*{第四周检查清单}
+
+\begin{warnbox}
+如果训练 4 周后腹部脂肪没有明显变化，检查以下三项：
+\begin{enumerate}
+  \item \textbf{热量真的达标了吗？}\\
+  大多数人自己估计的热量比实际少 30\%+。用 App 严格记录一周。
+  \item \textbf{睡眠够吗？}\\
+  每天 $<$ 6 小时 $\rightarrow$ 皮质醇升高 $\rightarrow$ 脂肪优先囤积腹部。\\
+  目标：每晚 7--8 小时。
+  \item \textbf{训练在进步吗？}\\
+  如果重量和次数都没有任何提升（\'{e}哪怕多做一个〕，说明刺激不够。
+\end{enumerate}
+\end{warnbox}
+
+\vspace{0.5cm}
+
+\begin{tipbox}
+\textbf{前两周全身酸疼（DOMS）是正常的}，不需要处理。\\
+第三周开始适应，第四周应该有明显的力量提升。\\
+如果四周后没有任何变化，回到上面的检查清单逐条排除。
+\end{tipbox}
+
+\vspace{0.8cm}
+
+\begin{center}
+\rule{0.5\textwidth}{0.4pt}
+
+\vspace{0.5cm}
+
+{\small\textit{注意：本计划仅为通用健身建议，不构成医疗指导。}\\
+\textit{如有不适请立即停止并咨询医生。}}
+
+\end{center}
+
+\end{document}
