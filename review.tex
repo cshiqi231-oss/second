@@ -1,0 +1,973 @@
+% ============================================================
+%  模式识别与机器学习 — 复习总结
+%  中国科学院大学人工智能学院 · 2026 年春季
+%  覆盖范围：第 1–6 章（共 24 学时）
+% ============================================================
+\documentclass[UTF8,a4paper,12pt]{ctexart}
+
+% ---------- 页面布局 ----------
+\usepackage[top=2.5cm, bottom=2.5cm, left=2.5cm, right=2.5cm]{geometry}
+
+% ---------- 数学与公式 ----------
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{mathtools}
+
+% ---------- 表格 ----------
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{array}
+\usepackage{multirow}
+\usepackage{makecell}
+
+% ---------- 图形 ----------
+\usepackage{graphicx}
+\usepackage{tikz}
+
+% ---------- 颜色与框 ----------
+\usepackage{xcolor}
+\usepackage{tcolorbox}
+\tcbuselibrary{skins, breakable}
+
+\definecolor{defcolor}{RGB}{240,248,255}
+\definecolor{formulacolor}{RGB}{255,250,240}
+\definecolor{warncolor}{RGB}{255,245,238}
+\definecolor{tipcolor}{RGB}{240,255,240}
+
+\newtcolorbox{keybox}[1][]{
+  colback=defcolor, colframe=blue!40, fonttitle=\bfseries,
+  title=#1, sharp corners, breakable
+}
+
+\newtcolorbox{formulabox}[1][]{
+  colback=formulacolor, colframe=orange!50, fonttitle=\bfseries,
+  title=#1, sharp corners, breakable
+}
+
+\newtcolorbox{warnbox}[1][]{
+  colback=warncolor, colframe=red!40, fonttitle=\bfseries,
+  title=#1, sharp corners, breakable
+}
+
+% ---------- 超链接 ----------
+\usepackage[colorlinks=true, linkcolor=blue, urlcolor=cyan]{hyperref}
+
+% ---------- 列表 ----------
+\usepackage{enumitem}
+\setlist{nosep, leftmargin=*}
+
+% ---------- 页眉页脚 ----------
+\usepackage{fancyhdr}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small 模式识别与机器学习·复习总结}
+\fancyhead[R]{\small CAS-UCAS 2026}
+\fancyfoot[C]{\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+
+% ---------- 定理环境 ----------
+\newtheorem{definition}{定义}[section]
+\newtheorem{theorem}{定理}[section]
+\newtheorem{remark}{注意}[section]
+
+% ---------- 自定义命令 ----------
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\E}{\mathbb{E}}
+\newcommand{\argmax}{\arg\max}
+\newcommand{\argmin}{\arg\min}
+\newcommand{\bx}{\boldsymbol{x}}
+\newcommand{\bw}{\boldsymbol{w}}
+\newcommand{\bmu}{\boldsymbol{\mu}}
+\newcommand{\bSigma}{\boldsymbol{\Sigma}}
+\newcommand{\btheta}{\boldsymbol{\theta}}
+
+\begin{document}
+
+% ============================================================
+%  封面
+% ============================================================
+\begin{titlepage}
+\centering
+\vspace*{3cm}
+
+{\Huge\bfseries 模式识别与机器学习}\\[1cm]
+{\LARGE 复习总结}\\[2cm]
+
+{\large 中国科学院大学人工智能学院}\\[0.5cm]
+{\large 2026 年春季学期}\\[3cm]
+
+\begin{tabular}{rl}
+\textbf{课程编号} & 模式识别与机器学习（PRML2026）\\
+\textbf{授课教师} & 刘成林（第1--5章）、张兆翔（第6章）\\
+\textbf{教材} & 张学工、汪小我，《模式识别与机器学习》（第4版），清华大学出版社，2021\\
+\textbf{复习范围} & 第1章 ～ 第6章（共24学时）\\
+\textbf{复习文档生成} & \today\\
+\end{tabular}
+
+\vfill
+{\small 本复习文档基于课程讲义 PDF 幻灯片整理，涵盖核心概念、关键公式与方法对比。\\
+第7--12章（集成学习、聚类、半监督、降维、深度学习、前沿）讲义暂缺，仅列大纲供参考。}
+\end{titlepage}
+
+% ============================================================
+%  目录
+% ============================================================
+\newpage
+\tableofcontents
+\newpage
+
+% ============================================================
+%  第1章：绪论
+% ============================================================
+\section{第1章：绪论}
+
+\subsection{课程定位}
+\begin{keybox}[课程性质]
+模式识别与机器学习是\textbf{人工智能学科专业核心课}，是智能系统（视频监控、无人驾驶、智能机器人）的关键功能模块，也是 AI 理论方法的核心部分。
+\end{keybox}
+
+\subsection{课程特点}
+\begin{itemize}
+  \item \textbf{理论性强}：方法门类多、公式多、数学性强；学科发展迅速，深度学习、大模型等新方法不断涌现
+  \item \textbf{应用实践性}：理论面向应用，需具备编程与系统实现能力
+  \item \textbf{交叉性}：学科交叉（数学、计算机、神经科学）与应用交叉（遥感、医学、交通等）
+\end{itemize}
+
+\subsection{课程内容安排}
+\begin{table}[h]
+\centering
+\caption{课程13章内容安排}
+\label{tab:outline}
+\begin{tabular}{llll}
+\toprule
+\textbf{章节} & \textbf{内容} & \textbf{学时} & \textbf{覆盖状态} \\
+\midrule
+1 & 绪论 & 3h & \checkmark \\
+2 & 模型评估与选择 & 3h & \checkmark \\
+3 & 线性模型 & 5h & \checkmark \\
+4 & 非线性模型 & 5h & \checkmark \\
+5 & 统计决策方法 & 6h & \checkmark \\
+6 & 决策树 & 2h & \checkmark \\
+7 & 集成学习 & 2h & $\times$（讲义缺失）\\
+8 & 无监督学习与聚类 & 4h & $\times$（讲义缺失）\\
+9 & 半监督学习 & 2h & $\times$（讲义缺失）\\
+10 & 特征提取与降维 & 4h & $\times$（讲义缺失）\\
+11 & 深度学习 & 8h & $\times$（讲义缺失）\\
+12 & 前沿概述与总结 & 2h & $\times$（讲义缺失）\\
+\midrule
+合计 & & 46h + 考试2h & \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{教材与参考资料}
+\begin{itemize}
+  \item \textbf{主教材}：张学工、汪小我，《模式识别与机器学习》（第4版），清华大学出版社，2021
+  \item Duda, Hart \& Stork, \textit{Pattern Classification}, 2001
+  \item 周志华，《机器学习》（西瓜书），清华大学出版社，2016
+  \item Bishop, \textit{Pattern Recognition and Machine Learning}, 2006
+  \item Goodfellow, Bengio \& Courville, \textit{Deep Learning}, 2016
+\end{itemize}
+
+\begin{warnbox}[教材与课程顺序差异]
+教材（第4版）共15章，课程讲课内容和顺序有所调整：本着由浅入深原则，把统计决策方法和概率密度估计适当延后并合并为一章（第5章）。
+\end{warnbox}
+
+% ============================================================
+%  第2章：模型评估与选择
+% ============================================================
+\section{第2章：模型评估与选择}
+
+\subsection{模式分类器设计流程}
+
+\begin{keybox}[标准流程]
+模式预处理 $\to$ 特征提取 $\to$ \textbf{特征矢量} $\to$ 模式分类 $\to$ 后处理
+
+\textbf{训练与测试过程中，模式预处理和特征提取必须完全一致。}
+\end{keybox}
+
+\subsection{监督学习的形式化描述}
+
+给定训练样本集 $\{(\bx_i, y_i)\}_{i=1}^N$，分类器定义为判别函数 $g_i(\bx, \btheta_i)$（$i=1,\dots,M$）。
+
+\begin{formulabox}[经验风险最小化（ERM）]
+\[
+\min_{\btheta} \; E(\btheta) = \frac{1}{N} \sum_{i=1}^{N} \ell(\bx_i, y_i, \btheta)
+\]
+其中 $\ell(\cdot)$ 为损失函数（或负对数似然）。
+\end{formulabox}
+
+\subsection{数据集划分策略}
+
+\begin{table}[h]
+\centering
+\caption{三种数据集划分方法对比}
+\label{tab:split}
+\begin{tabularx}{\textwidth}{p{2.5cm} X p{3cm} p{2.5cm}}
+\toprule
+\textbf{方法} & \textbf{原理} & \textbf{优点} & \textbf{缺点} \\
+\midrule
+留出法 (Hold-out) & 直接划分为训练集+测试集 & 简单高效 & 单次划分偏差大 \\
+\multirow{2}{*}{交叉验证 (CV)} & 分 $k$ 折，$k-1$ 折训练 \newline 1 折验证，轮换 $k$ 次 & 数据利用率高、\newline 评估稳定 & 计算量大 \\
+自助法 (Bootstrap) & 有放回采样 $N$ 次，\newline 约 36.8\% 样本未入训练集 & 适合小数据集 & 改变数据分布 \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\begin{formulabox}[$k$ 折交叉验证]
+\[
+\text{CV}_{(k)} = \frac{1}{k} \sum_{i=1}^{k} E_i
+\]
+其中 $E_i$ 为第 $i$ 折上的测试误差。
+\end{formulabox}
+
+\subsection{性能度量}
+
+\subsubsection{分类性能基本指标}
+
+\begin{table}[h]
+\centering
+\caption{二分类混淆矩阵}
+\label{tab:confusion}
+\begin{tabular}{cc|c|c|}
+\multicolumn{2}{c}{} & \multicolumn{2}{c}{\textbf{预测类别}} \\
+\multicolumn{2}{c}{} & 正例 & 反例 \\
+\cline{3-4}
+\multirow{2}{*}{\textbf{真实类别}} & 正例 & TP & FN \\
+\cline{2-4}
+& 反例 & FP & TN \\
+\cline{3-4}
+\end{tabular}
+\end{table}
+
+\begin{formulabox}[核心性能指标]
+\begin{align*}
+\text{错误率} &: E = \frac{\text{FP}+\text{FN}}{\text{TP}+\text{FP}+\text{TN}+\text{FN}} \\
+\text{精度}   &: \text{Acc} = \frac{\text{TP}+\text{TN}}{\text{TP}+\text{FP}+\text{TN}+\text{FN}} = 1 - E \\[4pt]
+\text{查准率} &: P = \frac{\text{TP}}{\text{TP}+\text{FP}} \quad \text{(精确率)} \\
+\text{查全率} &: R = \frac{\text{TP}}{\text{TP}+\text{FN}} \quad \text{(召回率)} \\[4pt]
+\text{F1}    &: F_1 = \frac{2 \times P \times R}{P + R} = \frac{2\text{TP}}{2\text{TP}+\text{FP}+\text{FN}}
+\end{align*}
+\end{formulabox}
+
+\subsubsection{ROC 与 AUC}
+
+\begin{keybox}[ROC 曲线]
+ROC (Receiver Operating Characteristic) 曲线以\textbf{假正例率 (FPR)}为横轴、\textbf{真正例率 (TPR)}为纵轴：
+\[
+\text{TPR} = \frac{\text{TP}}{\text{TP}+\text{FN}}, \quad
+\text{FPR} = \frac{\text{FP}}{\text{TN}+\text{FP}}
+\]
+\textbf{AUC}（Area Under Curve）= ROC 曲线下面积，值越接近 1 性能越好。
+\end{keybox}
+
+\subsubsection{泛化性能与模型选择}
+
+\begin{warnbox}[过拟合与欠拟合]
+\begin{itemize}
+  \item \textbf{过拟合}：训练误差低，测试误差高 $\to$ 模型过于复杂
+  \item \textbf{欠拟合}：训练误差和测试误差都高 $\to$ 模型过于简单
+  \item \textbf{泛化误差} = 偏差$^2$ + 方差 + 噪声
+\end{itemize}
+\end{warnbox}
+
+\subsection{比较检验}
+
+用于在统计意义上比较两个学习器的性能差异：
+\begin{itemize}
+  \item \textbf{McNemar 检验}：基于列联表的配对卡方检验
+  \item \textbf{交叉验证 $t$ 检验}：对 $k$ 折 CV 结果进行配对 $t$ 检验
+\end{itemize}
+
+% ============================================================
+%  第3章：线性模型
+% ============================================================
+\section{第3章：线性模型}
+
+\subsection{特征空间与判别函数}
+
+\begin{definition}[特征矢量与特征空间]
+模式（样本）表示为 $d$ 维特征矢量 $\bx = (x_1, \dots, x_d)^T$，对应 $d$ 维特征空间中的点。
+若不同类别的样本在特征空间中位于可被\textbf{超平面}或\textbf{超曲面}分开的不同区域，则称其具有\textbf{可分性}。
+\end{definition}
+
+\begin{formulabox}[判别函数]
+对每个类别 $\omega_i$ 定义判别函数 $g_i(\bx)$：
+\[
+\bx \in \omega_j \quad \text{if} \quad g_j(\bx) = \max_i g_i(\bx)
+\]
+两类问题可用一个判别函数 $g(\bx) = g_1(\bx) - g_2(\bx)$，决策规则：
+\[
+\bx \in \begin{cases}
+\omega_1, & g(\bx) > 0 \\
+\omega_2, & g(\bx) < 0
+\end{cases}
+\]
+\end{formulabox}
+
+\subsection{线性回归的最小二乘法 (OLS)}
+
+\begin{formulabox}[最小二乘解]
+给定 $\mathbf{X} \in \R^{N \times d}$（含偏置列），标签 $\mathbf{y} \in \R^N$：
+\[
+\hat{\bw} = (\mathbf{X}^T \mathbf{X})^{-1} \mathbf{X}^T \mathbf{y}
+\]
+当 $\mathbf{X}^T\mathbf{X}$ 不可逆时，使用伪逆或正则化（Ridge）：
+\[
+\hat{\bw} = (\mathbf{X}^T \mathbf{X} + \lambda \mathbf{I})^{-1} \mathbf{X}^T \mathbf{y}
+\]
+\end{formulabox}
+
+\subsection{Fisher 线性判别分析 (LDA)}
+
+\textbf{目标}：寻找投影方向 $\bw$，使得投影后类间离散度最大、类内离散度最小。
+
+\begin{formulabox}[Fisher 准则]
+\begin{align*}
+\text{类内散度矩阵} &: \mathbf{S}_w = \sum_{i=1}^{c} \sum_{\bx \in \mathcal{X}_i} (\bx - \bmu_i)(\bx - \bmu_i)^T \\
+\text{类间散度矩阵} &: \mathbf{S}_b = \sum_{i=1}^{c} N_i (\bmu_i - \bmu)(\bmu_i - \bmu)^T \\[6pt]
+\text{Fisher 准则} &: J(\bw) = \frac{\bw^T \mathbf{S}_b \bw}{\bw^T \mathbf{S}_w \bw} \quad \text{(广义 Rayleigh 商)}
+\end{align*}
+\end{formulabox}
+
+\begin{formulabox}[LDA 最优投影方向]
+最优投影方向 $\bw^*$ 满足：
+\[
+\mathbf{S}_b \bw^* = \lambda \mathbf{S}_w \bw^*
+\]
+对于二分类：$\bw^* \propto \mathbf{S}_w^{-1}(\bmu_1 - \bmu_2)$。
+\end{formulabox}
+
+\subsection{感知机 (Perceptron)}
+
+\begin{keybox}[感知机算法]
+\textbf{模型}：$f(\bx) = \text{sign}(\bw^T \bx + b)$
+
+\textbf{损失函数}：$\ell(\bw, b) = -\sum_{\bx_i \in M} y_i (\bw^T \bx_i + b)$，$M$ 为误分类点集
+
+\textbf{更新规则}（SGD）：
+\begin{itemize}
+  \item 若 $y_i(\bw^T \bx_i + b) \le 0$（分类错误）：
+  \[
+  \bw \leftarrow \bw + \eta y_i \bx_i, \quad b \leftarrow b + \eta y_i
+  \]
+\end{itemize}
+
+\textbf{收敛性}：数据线性可分时，感知机算法在有限步内收敛（Novikoff 定理）。
+\end{keybox}
+
+\subsection{罗杰斯特回归 (Logistic Regression)}
+
+\begin{formulabox}[Logistic 回归]
+\textbf{模型}（二分类）：
+\[
+P(y=1|\bx) = \sigma(\bw^T \bx) = \frac{1}{1 + e^{-\bw^T \bx}}
+\]
+
+\textbf{损失函数}（二值交叉熵）：
+\[
+\ell(\bw) = -\sum_{i=1}^{N} \Big[ y_i \log \sigma(\bw^T \bx_i) + (1-y_i) \log(1 - \sigma(\bw^T \bx_i)) \Big]
+\]
+
+\textbf{梯度下降更新}：
+\[
+\bw \leftarrow \bw - \eta \sum_{i=1}^{N} \big( \sigma(\bw^T \bx_i) - y_i \big) \bx_i
+\]
+\end{formulabox}
+
+\subsection{线性支持向量机 (Linear SVM)}
+
+\begin{formulabox}[硬间隔 SVM]
+\textbf{原始问题}（最大间隔分类）：
+\begin{align*}
+\min_{\bw, b} \quad & \frac{1}{2} \|\bw\|^2 \\
+\text{s.t.} \quad & y_i (\bw^T \bx_i + b) \ge 1, \quad i=1,\dots,N
+\end{align*}
+
+\textbf{对偶问题}：
+\begin{align*}
+\max_{\boldsymbol{\alpha}} \quad & \sum_{i=1}^{N} \alpha_i - \frac{1}{2} \sum_{i=1}^{N} \sum_{j=1}^{N} \alpha_i \alpha_j y_i y_j \bx_i^T \bx_j \\
+\text{s.t.} \quad & \sum_{i=1}^{N} \alpha_i y_i = 0, \quad \alpha_i \ge 0
+\end{align*}
+
+最优解：$\bw^* = \sum_{i=1}^{N} \alpha_i^* y_i \bx_i$，支持向量对应 $\alpha_i^* > 0$。
+\end{formulabox}
+
+\subsection{多类线性分类器}
+
+\begin{table}[h]
+\centering
+\caption{多类分类策略}
+\begin{tabular}{lll}
+\toprule
+\textbf{策略} & \textbf{原理} & \textbf{分类器数} \\
+\midrule
+One-vs-Rest (OvR) & 每类 vs 其余类 & $c$ 个 \\
+One-vs-One (OvO) & 每对类别之间 & $c(c-1)/2$ 个 \\
+多类判别函数 & 定义 $c$ 个函数，取最大 & $c$ 个 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+% ============================================================
+%  第4章：非线性模型
+% ============================================================
+\section{第4章：非线性模型}
+
+\subsection{引言}
+
+非线性分类器解决的是样本在特征空间中\textbf{线性不可分}的情况。核心方法分为两大类：
+
+\begin{keybox}[非线性分类的两条路径]
+\begin{enumerate}
+  \item \textbf{生成式方法}：假设每类概率分布（如正态分布），导出非线性判别函数（如 QDF）
+  \item \textbf{判别式方法}：直接优化分类损失，如 MLP、SVM（核方法）
+\end{enumerate}
+\end{keybox}
+
+\subsection{分段线性判别函数}
+
+\begin{keybox}[分段线性判别]
+用多个线性分类器片段实现非线性分类。一类样本为多峰分布时尤其适用。
+
+简单形式：$\bx \in \omega_1$ if $\min(g_1(\bx), g_2(\bx)) > 0$
+
+分段线性\textbf{距离分类器}：将每类划分为若干子类，用最近邻规则分类。
+\end{keybox}
+
+\subsection{二次判别函数 (QDF)}
+
+\begin{formulabox}[多元正态下的判别函数]
+假设 $p(\bx|\omega_i) \sim \mathcal{N}(\bmu_i, \bSigma_i)$，取对数后验得二次判别函数：
+\[
+g_i(\bx) = -\frac{1}{2} (\bx - \bmu_i)^T \bSigma_i^{-1} (\bx - \bmu_i) - \frac{1}{2} \ln |\bSigma_i| + \ln P(\omega_i)
+\]
+
+当各类协方差矩阵相等 $\bSigma_i = \bSigma$ 时，退化为\textbf{线性判别函数}。
+\end{formulabox}
+
+\subsection{多层感知机 (MLP) 神经网络}
+
+\begin{keybox}[MLP 结构]
+\begin{itemize}
+  \item \textbf{输入层}：特征维度 $d$
+  \item \textbf{隐藏层}：非线性激活函数（Sigmoid、Tanh、ReLU）
+  \item \textbf{输出层}：分类时用 Softmax，回归时用线性输出
+\end{itemize}
+\end{keybox}
+
+\begin{formulabox}[反向传播算法 (Backpropagation)]
+前向传播：$a^{(l)} = \sigma(W^{(l)} a^{(l-1)} + b^{(l)})$
+
+反向传播（链式法则）：
+\[
+\frac{\partial \ell}{\partial W^{(l)}} = \delta^{(l)} (a^{(l-1)})^T, \quad
+\delta^{(l)} = (W^{(l+1)})^T \delta^{(l+1)} \odot \sigma'(z^{(l)})
+\]
+
+常用激活函数：
+\begin{align*}
+\text{Sigmoid} &: \sigma(x) = \frac{1}{1+e^{-x}}, \quad \sigma'(x) = \sigma(x)(1-\sigma(x)) \\
+\text{Tanh}    &: \tanh(x) = \frac{e^x - e^{-x}}{e^x + e^{-x}} \\[2pt]
+\text{ReLU}    &: \text{ReLU}(x) = \max(0, x)
+\end{align*}
+\end{formulabox}
+
+\subsection{支持向量机与核函数}
+
+\subsubsection{软间隔 SVM}
+
+\begin{formulabox}[软间隔 SVM — 原始问题]
+引入松弛变量 $\xi_i \ge 0$，允许一定程度的误分类：
+\begin{align*}
+\min_{\bw, b, \boldsymbol{\xi}} \quad & \frac{1}{2} \|\bw\|^2 + C \sum_{i=1}^{N} \xi_i \\
+\text{s.t.} \quad & y_i (\bw^T \bx_i + b) \ge 1 - \xi_i, \quad \xi_i \ge 0
+\end{align*}
+$C$ 为惩罚参数：$C$ 越大，对误分类惩罚越大；$C \to \infty$ 退化为硬间隔。
+\end{formulabox}
+
+\subsubsection{核技巧 (Kernel Trick)}
+
+\begin{formulabox}[核函数]
+将原始特征 $\bx$ 通过映射 $\phi(\bx)$ 映射到高维空间，在高维空间中线性可分。
+
+\textbf{核函数}直接计算高维空间内积，无需显式计算 $\phi$：
+\[
+K(\bx_i, \bx_j) = \langle \phi(\bx_i), \phi(\bx_j) \rangle
+\]
+
+SVM 对偶问题中的 $\bx_i^T \bx_j$ 替换为 $K(\bx_i, \bx_j)$。
+
+\textbf{常用核函数}：
+\begin{align*}
+\text{线性核}    &: K(\bx_i, \bx_j) = \bx_i^T \bx_j \\
+\text{多项式核}  &: K(\bx_i, \bx_j) = (\bx_i^T \bx_j + c)^d \\
+\text{RBF（高斯）核} &: K(\bx_i, \bx_j) = \exp\left(-\frac{\|\bx_i - \bx_j\|^2}{2\sigma^2}\right) \\
+\text{Sigmoid 核} &: K(\bx_i, \bx_j) = \tanh(\gamma \bx_i^T \bx_j + c)
+\end{align*}
+\end{formulabox}
+
+\begin{warnbox}[核函数选择]
+\begin{itemize}
+  \item \textbf{RBF 核}：最常用，参数 $\sigma$（或 $\gamma = 1/2\sigma^2$）控制局部影响范围
+  \item \textbf{多项式核}：参数 $d$ 控制复杂度，$d$ 过大易过拟合
+  \item Mercer 条件：核函数对应的 Gram 矩阵必须半正定
+\end{itemize}
+\end{warnbox}
+
+% ============================================================
+%  第5章：统计决策方法
+% ============================================================
+\section{第5章：统计决策方法}
+
+\subsection{分类器设计的两种方式}
+
+\begin{keybox}[生成模型 vs 判别模型]
+\begin{center}
+\begin{tabular}{p{5cm}|p{5cm}}
+\textbf{生成模型（间接法）} & \textbf{判别模型（直接法）} \\
+\hline
+估计类条件概率 $p(\bx|\omega_i)$ & 直接估计后验 $P(\omega_i|\bx)$ \\
+通过贝叶斯公式得到后验概率 & 直接定义判别函数 \\
+Density-based, Bayes decision & discriminant/decision function \\
+\hline
+参数法：Gaussian, Dirichlet & 线性方法、神经网络 \\
+非参数法：Parzen窗, $k$-NN & Logistic回归, 决策树 \\
+半参数法：高斯混合模型 & SVM, Boosting \\
+\end{tabular}
+\end{center}
+\end{keybox}
+
+\subsection{最小错误率贝叶斯决策}
+
+\begin{formulabox}[贝叶斯公式]
+\[
+P(\omega_i | \bx) = \frac{p(\bx | \omega_i) P(\omega_i)}{p(\bx)} = \frac{p(\bx | \omega_i) P(\omega_i)}{\sum_{j=1}^{c} p(\bx | \omega_j) P(\omega_j)}
+\]
+\end{formulabox}
+
+\begin{formulabox}[最大后验概率 (MAP) 决策]
+\[
+P(\omega_i | \bx) = \max_{j=1,\dots,c} P(\omega_j | \bx) \quad \Longrightarrow \quad \bx \in \omega_i
+\]
+
+等价形式：$p(\bx|\omega_i) P(\omega_i) = \max_j p(\bx|\omega_j) P(\omega_j) \Rightarrow \bx \in \omega_i$
+\end{formulabox}
+
+\begin{formulabox}[最小错误率]
+使用 MAP 决策的错误率（$\mathcal{R}_i$ 为决策区域）：
+\[
+P(\text{error}) = \sum_{i=1}^{c} \int_{\mathcal{R}_i} \sum_{j \neq i} p(\bx|\omega_j) P(\omega_j) \, d\bx
+\]
+\end{formulabox}
+
+\subsection{最小风险贝叶斯决策}
+
+\begin{definition}[决策代价]
+定义决策代价 $\lambda(\alpha_i, \omega_j) = \lambda_{ij}$，表示将真实类别为 $\omega_j$ 的样本决策为 $\alpha_i$ 的损失。
+\end{definition}
+
+\begin{formulabox}[条件风险与最小风险决策]
+决策 $\alpha_i$ 的条件风险：
+\[
+R(\alpha_i | \bx) = \sum_{j=1}^{c} \lambda(\alpha_i, \omega_j) \, P(\omega_j | \bx)
+\]
+
+最小风险决策：
+\[
+\alpha^* = \argmin_{i=1,\dots,k} R(\alpha_i | \bx)
+\]
+\end{formulabox}
+
+\begin{keybox}[特殊情况]
+\begin{itemize}
+  \item \textbf{0-1 损失}：$\lambda_{ij} = 0$（$i=j$），$\lambda_{ij} = 1$（$i\neq j$）$\to$ 最小风险 = 最小错误率（MAP）
+  \item \textbf{带拒识决策}（$k=c+1$）：设置拒识代价 $\lambda_r < 1$，后验概率低于阈值时拒识
+\end{itemize}
+\end{keybox}
+
+\subsection{正态分布时的统计决策}
+
+\begin{formulabox}[多元正态分布]
+\[
+p(\bx | \omega_i) = \frac{1}{(2\pi)^{d/2} |\bSigma_i|^{1/2}} \exp\left( -\frac{1}{2} (\bx - \bmu_i)^T \bSigma_i^{-1} (\bx - \bmu_i) \right)
+\]
+
+代入 Bayes 判别函数，取对数得：
+\[
+g_i(\bx) = -\frac{1}{2} (\bx - \bmu_i)^T \bSigma_i^{-1} (\bx - \bmu_i) - \frac{d}{2} \ln 2\pi - \frac{1}{2} \ln |\bSigma_i| + \ln P(\omega_i)
+\]
+\end{formulabox}
+
+\begin{table}[h]
+\centering
+\caption{协方差矩阵假设与判别函数类型}
+\label{tab:cov}
+\begin{tabular}{lll}
+\toprule
+\textbf{假设} & \textbf{判别函数} & \textbf{决策面} \\
+\midrule
+$\bSigma_i = \sigma^2 \mathbf{I}$ & 线性（最小距离分类器） & 超平面 \\
+$\bSigma_i = \bSigma$（各类相同） & 线性 & 超平面 \\
+$\bSigma_i$ 任意 & 二次（QDF） & 超二次曲面 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{错误率的计算}
+
+\begin{itemize}
+  \item \textbf{两类正态等协方差}（Bhattacharyya 界）：
+  \[
+  P(\text{error}) \le \sqrt{P(\omega_1) P(\omega_2)} \, e^{-k(1/2)}
+  \]
+  其中 $k(1/2)$ 为 Bhattacharyya 距离。
+  \item \textbf{Chernoff 界}：$P(\text{error}) \le P(\omega_1)^\beta P(\omega_2)^{1-\beta} e^{-k(\beta)}$
+\end{itemize}
+
+\subsection{概率密度估计}
+
+\subsubsection{参数方法}
+
+\begin{formulabox}[极大似然估计 (MLE)]
+给定独立同分布样本 $\mathcal{X} = \{\bx_1, \dots, \bx_N\}$，选择参数 $\btheta$ 最大化似然函数：
+\[
+\hat{\btheta}_{\text{ML}} = \argmax_{\btheta} \prod_{i=1}^{N} p(\bx_i | \btheta)
+\]
+等价于最大化对数似然：$\hat{\btheta}_{\text{ML}} = \argmax_{\btheta} \sum_{i=1}^{N} \ln p(\bx_i | \btheta)$
+\end{formulabox}
+
+\begin{formulabox}[贝叶斯估计]
+将参数 $\btheta$ 视为随机变量，引入先验 $p(\btheta)$，计算后验：
+\[
+p(\btheta | \mathcal{X}) = \frac{p(\mathcal{X} | \btheta) \, p(\btheta)}{\int p(\mathcal{X} | \btheta) \, p(\btheta) \, d\btheta}
+\]
+
+预测分布：$p(\bx | \mathcal{X}) = \int p(\bx | \btheta) \, p(\btheta | \mathcal{X}) \, d\btheta$
+\end{formulabox}
+
+\subsubsection{非参数方法}
+
+\begin{keybox}[Parzen 窗方法]
+用核函数平滑估计概率密度：
+\[
+\hat{p}_N(\bx) = \frac{1}{N} \sum_{i=1}^{N} \frac{1}{h_N^d} \, K\!\left( \frac{\bx - \bx_i}{h_N} \right)
+\]
+$h_N$ 为窗宽（平滑参数），$K(\cdot)$ 为核函数（如高斯核、方窗）。
+
+窗宽 $h_N$ 的选择是偏差-方差权衡：$h$ 大 $\to$ 平滑（高偏差），$h$ 小 $\to$ 波动（高方差）。
+\end{keybox}
+
+\subsection{近邻分类器 ($k$-NN)}
+
+\begin{keybox}[$k$ 近邻分类器]
+\begin{itemize}
+  \item \textbf{原理}：对测试样本 $\bx$，在训练集中找 $k$ 个最近邻，按多数投票决定类别
+  \item \textbf{非参数}：不需要训练过程（惰性学习）
+  \item \textbf{距离度量}：欧氏距离最常用
+  \item \textbf{$k=1$ 时}：渐近错误率不超过 Bayes 最优错误率的 2 倍
+\end{itemize}
+\end{keybox}
+
+% ============================================================
+%  第6章：决策树
+% ============================================================
+\section{第6章：决策树}
+
+\subsection{决策树模型}
+
+\begin{definition}[决策树]
+决策树是一种\textbf{非参数监督}的分类与回归方法，由结点和有向边组成：
+\begin{itemize}
+  \item \textbf{根结点}：包含全部样本
+  \item \textbf{内部结点}：对应一个属性测试
+  \item \textbf{叶结点}：对应一个决策结果（类别）
+  \item \textbf{路径}：从根到叶的判定测试序列，对应一条 if-then 规则
+\end{itemize}
+\end{definition}
+
+\begin{keybox}[决策树特点]
+\begin{itemize}
+  \item if-then 规则集合是\textbf{互斥且完备}的
+  \item 决策边界为\textbf{轴平行}的矩形区域
+  \item 可解释性强，模拟人类分类机制
+  \item 表示给定特征条件下类的条件概率分布
+\end{itemize}
+\end{keybox}
+
+\subsection{划分选择}
+
+\subsubsection{信息增益 (ID3)}
+
+\begin{formulabox}[信息熵与信息增益]
+信息熵（度量样本集合纯度）：
+\[
+\text{Ent}(D) = -\sum_{k=1}^{|\mathcal{Y}|} p_k \log_2 p_k
+\]
+
+属性 $a$ 对数据集 $D$ 的信息增益：
+\[
+\text{Gain}(D, a) = \text{Ent}(D) - \sum_{v=1}^{V} \frac{|D^v|}{|D|} \, \text{Ent}(D^v)
+\]
+$V$ 为属性 $a$ 的取值个数，$D^v$ 为 $a$ 取第 $v$ 个值的样本子集。
+\end{formulabox}
+
+\subsubsection{增益率 (C4.5)}
+
+\begin{formulabox}[增益率]
+为解决信息增益偏好多值属性的问题，引入增益率：
+\[
+\text{Gain\_ratio}(D, a) = \frac{\text{Gain}(D, a)}{\text{IV}(a)}
+\]
+其中固有值 (Intrinsic Value)：
+\[
+\text{IV}(a) = -\sum_{v=1}^{V} \frac{|D^v|}{|D|} \log_2 \frac{|D^v|}{|D|}
+\]
+
+C4.5 的做法：先从候选属性中找出信息增益高于平均水平的，再从中选择增益率最高的。
+\end{formulabox}
+
+\subsubsection{基尼指数 (CART)}
+
+\begin{formulabox}[基尼指数]
+基尼值衡量数据集纯度：
+\[
+\text{Gini}(D) = \sum_{k=1}^{|\mathcal{Y}|} \sum_{k' \neq k} p_k p_{k'} = 1 - \sum_{k=1}^{|\mathcal{Y}|} p_k^2
+\]
+
+属性 $a$ 的基尼指数：
+\[
+\text{Gini\_index}(D, a) = \sum_{v=1}^{V} \frac{|D^v|}{|D|} \, \text{Gini}(D^v)
+\]
+选择\textbf{基尼指数最小}的属性作为划分属性。
+\end{formulabox}
+
+\begin{table}[h]
+\centering
+\caption{三种划分准则对比}
+\label{tab:split_criteria}
+\begin{tabular}{llll}
+\toprule
+\textbf{算法} & \textbf{准则} & \textbf{选择方向} & \textbf{特点} \\
+\midrule
+ID3   & 信息增益     & 最大 & 偏好取值多的属性 \\
+C4.5  & 增益率       & 最大 & 对 ID3 的改进，减少偏好 \\
+CART  & 基尼指数     & 最小 & 可用于分类和回归 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{剪枝处理}
+
+\begin{keybox}[剪枝策略]
+\textbf{预剪枝 (Pre-pruning)}：在结点划分前估计，若划分不能带来泛化性能提升则停止。
+
+\textbf{后剪枝 (Post-pruning)}：先完整生成决策树，再自底向上考察非叶结点，若替换为叶结点能提升泛化性能则剪枝。
+
+\textbf{比较}：
+\begin{itemize}
+  \item 预剪枝训练快，但可能\textbf{欠拟合}（贪心停止）
+  \item 后剪枝训练慢，但\textbf{泛化性能更好}（欠拟合风险小）
+\end{itemize}
+\end{keybox}
+
+\subsection{特殊值处理}
+
+\begin{itemize}
+  \item \textbf{连续值}：二分法（bi-partition），对连续属性所有可能的划分点计算信息增益/基尼指数
+  \item \textbf{缺失值}：
+  \begin{itemize}
+    \item 划分选择时：仅用该属性无缺失的样本，按比例加权
+    \item 样本划分时：缺失属性样本以不同概率划入所有子结点
+  \end{itemize}
+\end{itemize}
+
+\subsection{决策树扩展}
+
+\begin{keybox}[集成学习扩展]
+\begin{itemize}
+  \item \textbf{随机森林 (Random Forest)}：Bagging + 随机属性选择
+  \item \textbf{GBDT / XGBoost}：梯度提升决策树
+\end{itemize}
+\end{keybox}
+
+% ============================================================
+%  附录A：核心公式速查
+% ============================================================
+\newpage
+\appendix
+\section{附录A：核心公式速查}
+
+\subsection*{贝叶斯决策}
+
+\begin{formulabox}[]
+\begin{align*}
+\text{贝叶斯公式} &: P(\omega_i|\bx) = \frac{p(\bx|\omega_i)P(\omega_i)}{\sum_j p(\bx|\omega_j)P(\omega_j)} \\[4pt]
+\text{MAP 决策} &: \bx \in \omega_i \;\text{if}\; P(\omega_i|\bx) = \max_j P(\omega_j|\bx) \\[4pt]
+\text{最小风险}   &: \alpha^* = \argmin_{i} \sum_{j} \lambda_{ij} P(\omega_j|\bx) \\[4pt]
+\text{正态判别}   &: g_i(\bx) = -\frac{1}{2}(\bx-\bmu_i)^T \bSigma_i^{-1}(\bx-\bmu_i) - \frac{1}{2}\ln|\bSigma_i| + \ln P(\omega_i)
+\end{align*}
+\end{formulabox}
+
+\subsection*{线性模型}
+
+\begin{formulabox}[]
+\begin{align*}
+\text{OLS}   &: \hat{\bw} = (\mathbf{X}^T\mathbf{X})^{-1}\mathbf{X}^T\mathbf{y} \\[4pt]
+\text{LDA}   &: J(\bw) = \frac{\bw^T\mathbf{S}_b\bw}{\bw^T\mathbf{S}_w\bw}, \quad \bw^* \propto \mathbf{S}_w^{-1}(\bmu_1-\bmu_2) \\[4pt]
+\text{Logistic} &: P(y=1|\bx) = \frac{1}{1+e^{-\bw^T\bx}}, \quad \nabla\ell = \sum (\sigma(\bw^T\bx_i)-y_i)\bx_i \\[4pt]
+\text{SVM 原始}  &: \min \frac{1}{2}\|\bw\|^2 \;\text{s.t.}\; y_i(\bw^T\bx_i+b) \ge 1 \\[4pt]
+\text{SVM 软间隔} &: \min \frac{1}{2}\|\bw\|^2 + C\sum \xi_i \;\text{s.t.}\; y_i(\bw^T\bx_i+b) \ge 1-\xi_i,\; \xi_i \ge 0
+\end{align*}
+\end{formulabox}
+
+\subsection*{密度估计}
+
+\begin{formulabox}[]
+\begin{align*}
+\text{MLE}    &: \hat{\btheta} = \argmax_{\btheta} \prod_i p(\bx_i|\btheta) \\[4pt]
+\text{Parzen} &: \hat{p}_N(\bx) = \frac{1}{Nh_N^d} \sum_{i=1}^{N} K\!\left(\frac{\bx-\bx_i}{h_N}\right) \\[4pt]
+\text{$k$-NN 密度} &: \hat{p}(\bx) \approx \frac{k}{N \cdot V_k(\bx)}
+\end{align*}
+\end{formulabox}
+
+\subsection*{决策树}
+
+\begin{formulabox}[]
+\begin{align*}
+\text{信息熵}    &: \text{Ent}(D) = -\sum_k p_k \log_2 p_k \\[4pt]
+\text{信息增益}  &: \text{Gain}(D,a) = \text{Ent}(D) - \sum_v \frac{|D^v|}{|D|}\text{Ent}(D^v) \\[4pt]
+\text{增益率}    &: \text{Gain\_ratio}(D,a) = \frac{\text{Gain}(D,a)}{\text{IV}(a)} \\[4pt]
+\text{基尼值}    &: \text{Gini}(D) = 1 - \sum_k p_k^2
+\end{align*}
+\end{formulabox}
+
+\subsection*{性能度量}
+
+\begin{formulabox}[]
+\begin{align*}
+\text{错误率} &: E = \frac{1}{N_t} \sum_{i=1}^{N_t} \mathbb{I}(f(\bx_i) \neq y_i) \\[4pt]
+\text{F1}    &: F_1 = \frac{2\text{TP}}{2\text{TP} + \text{FP} + \text{FN}} \\[4pt]
+\text{泛化误差} &: \text{Error} = \text{Bias}^2 + \text{Variance} + \text{Noise}
+\end{align*}
+\end{formulabox}
+
+% ============================================================
+%  附录B：方法对比总表
+% ============================================================
+\newpage
+\section{附录B：方法对比总表}
+
+\begin{table}[h]
+\centering
+\caption{线性分类方法对比}
+\label{tab:linear_compare}
+\small
+\begin{tabularx}{\textwidth}{p{1.8cm} p{2.2cm} p{2.5cm} X}
+\toprule
+\textbf{方法} & \textbf{优化目标} & \textbf{求解方法} & \textbf{特点} \\
+\midrule
+最小二乘 (OLS) & $\min \|\mathbf{X}\bw - \mathbf{y}\|^2$ & 闭式解 & 回归任务；对异常值敏感 \\
+Fisher LDA & $\max \frac{\bw^T S_b \bw}{\bw^T S_w \bw}$ & 广义特征值 & 降维+分类；假设各类正态 \\
+感知机 & $\min -\sum y_i \bw^T \bx_i$ & SGD & 仅线性可分收敛；简单 \\
+Logistic 回归 & $\min -\sum [y\log\hat{y}+(1-y)\log(1-\hat{y})]$ & 梯度下降 & 输出概率；可解释 \\
+Linear SVM & $\min \frac{1}{2}\|\bw\|^2$ s.t. margin & 二次规划/SMO & 最大间隔；支持向量稀疏 \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\begin{table}[h]
+\centering
+\caption{非线性分类方法对比}
+\label{tab:nonlinear_compare}
+\small
+\begin{tabularx}{\textwidth}{p{2cm} p{2.5cm} p{2cm} X}
+\toprule
+\textbf{方法} & \textbf{核心思想} & \textbf{参数} & \textbf{特点} \\
+\midrule
+分段线性 & 多段线性逼近 & 分段数 & 适合多峰分布；需确定分段 \\
+QDF & 正态假设+Bayes & $\bmu_i, \bSigma_i$ & 椭圆/抛物面决策面；参数多 \\
+MLP & 多层非线性变换 & $W^{(l)}, b^{(l)}$ & 万能逼近；需大量数据 \\
+Kernel SVM & 核函数隐式映射 & $C, \gamma$ & 小样本好；核选择关键 \\
+决策树 & 递归划分特征空间 & 树深度 & 可解释；易过拟合 \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\begin{table}[h]
+\centering
+\caption{概率密度估计方法对比}
+\label{tab:density_compare}
+\small
+\begin{tabularx}{\textwidth}{lllX}
+\toprule
+\textbf{类别} & \textbf{方法} & \textbf{核心思想} & \textbf{特点} \\
+\midrule
+参数法 & MLE & $\hat{\btheta} = \argmax_{\btheta} \prod_i p(\bx_i|\btheta)$ & 无偏、渐近有效；需假设分布形式 \\
+参数法 & 贝叶斯估计 & $p(\btheta|\mathcal{X}) \propto p(\mathcal{X}|\btheta)p(\btheta)$ & 引入先验；避免过拟合 \\
+\midrule
+非参数法 & 直方图 & 分箱统计频率 & 简单；维数灾难 \\
+非参数法 & Parzen 窗 & $\hat{p}(\bx)=\frac{1}{Nh^{d}}\sum_{i=1}^{N}K(\frac{\bx-\bx_{i}}{h})$ & 平滑估计；窗宽选择关键 \\
+非参数法 & $k$-NN & $k/(N \cdot V_k)$ 密度估计 & 自适应窗宽；惰性学习 \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+% ============================================================
+%  附录C：缺失章节大纲
+% ============================================================
+\newpage
+\section{附录C：缺失章节大纲（第7--12章）}
+
+\begin{warnbox}[注意]
+以下章节的讲义文件不在本仓库中，仅根据课程大纲列出标题供参考。建议另行获取完整讲义后补充复习。
+\end{warnbox}
+
+\subsection*{第7章：集成学习（2学时）}
+\begin{itemize}
+  \item Bagging（Bootstrap Aggregating）
+  \item Boosting（AdaBoost, Gradient Boosting）
+  \item 随机森林 (Random Forest)
+  \item Stacking / 模型融合
+\end{itemize}
+
+\subsection*{第8章：无监督学习与聚类（4学时）}
+\begin{itemize}
+  \item $K$-means 聚类
+  \item 层次聚类（凝聚/分裂）
+  \item 高斯混合模型 (GMM) 与 EM 算法
+  \item DBSCAN / 谱聚类
+\end{itemize}
+
+\subsection*{第9章：半监督学习（2学时）}
+\begin{itemize}
+  \item 自训练 (Self-training)
+  \item 协同训练 (Co-training)
+  \item 半监督 SVM (S3VM)
+  \item 图半监督学习
+\end{itemize}
+
+\subsection*{第10章：特征提取与降维（4学时）}
+\begin{itemize}
+  \item 主成分分析 (PCA)
+  \item 线性判别分析 (LDA) 的降维视角
+  \item 多维缩放 (MDS) / t-SNE
+  \item 特征选择方法（过滤式、包裹式、嵌入式）
+\end{itemize}
+
+\subsection*{第11章：深度学习（8学时）}
+\begin{itemize}
+  \item CNN / RNN / Transformer 架构
+  \item 训练技巧：BatchNorm, Dropout, 学习率调度
+  \item 表示学习与迁移学习
+  \item 生成模型：GAN, VAE, 扩散模型
+  \item 大模型 (LLM) 概述
+\end{itemize}
+
+\subsection*{第12章：前沿概述与总结（2学时）}
+\begin{itemize}
+  \item 课程知识体系回顾
+  \item 学科前沿方向：多模态、自监督、AI for Science
+  \item 考试复习要点
+\end{itemize}
+
+\end{document}

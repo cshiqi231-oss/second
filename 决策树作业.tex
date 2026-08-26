@@ -1,0 +1,528 @@
+% ============================================================
+%  模式识别作业 —— 决策树
+% ============================================================
+\documentclass[UTF8,a4paper,12pt]{ctexart}
+
+% ---------- 页面布局 ----------
+\usepackage[top=2.5cm, bottom=2.5cm, left=2.5cm, right=2.5cm]{geometry}
+
+% ---------- 数学与公式 ----------
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{mathtools}
+
+% ---------- 表格 ----------
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{array}
+\usepackage{multirow}
+\usepackage{makecell}
+
+% ---------- 图形 ----------
+\usepackage{graphicx}
+\usepackage{tikz}
+\usepackage{float}
+
+% ---------- 颜色与框 ----------
+\usepackage{xcolor}
+\usepackage{tcolorbox}
+\tcbuselibrary{skins, breakable}
+
+% ---------- 超链接 ----------
+\usepackage[colorlinks=true, linkcolor=blue, urlcolor=cyan]{hyperref}
+
+% ---------- 列表 ----------
+\usepackage{enumitem}
+\setlist{nosep, leftmargin=*}
+
+% ---------- 页眉页脚 ----------
+\usepackage{fancyhdr}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small 模式识别作业·决策树}
+\fancyhead[R]{\small}
+\fancyfoot[C]{\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+
+% ---------- 自定义命令 ----------
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\E}{\mathbb{E}}
+\newcommand{\argmax}{\arg\max}
+\newcommand{\argmin}{\arg\min}
+\newcommand{\bx}{\boldsymbol{x}}
+\newcommand{\bw}{\boldsymbol{w}}
+
+% ---------- 中文字体设置 ----------
+\setCJKmainfont{SimSun}[BoldFont=SimHei, ItalicFont=KaiTi]
+\setCJKsansfont{Microsoft YaHei}
+\setCJKmonofont{SimHei}
+
+\begin{document}
+
+% ---------- 标题 ----------
+\begin{center}
+{\LARGE\bfseries 模式识别作业 —— 决策树}
+\end{center}
+\vspace{0.8cm}
+
+% ============================================================
+%  题目一
+% ============================================================
+\section{题目一：信息增益、增益率与基尼指数计算}
+
+讲义中西瓜分类数据集共包含 17 个样本，8 个正例（好瓜）与 9 个反例（坏瓜），各属性的取值分布如下表所示：
+
+\begin{table}[H]
+\centering
+\caption{西瓜分类数据集}
+\label{tab:watermelon}
+\small
+\begin{tabular}{cccccccc}
+\toprule
+编号 & 色泽 & 根蒂 & 敲声 & 纹理 & 脐部 & 触感 & 好瓜 \\
+\midrule
+1  & 青绿 & 蜷缩 & 浊响 & 清晰 & 凹陷 & 硬滑 & 是 \\
+2  & 乌黑 & 蜷缩 & 沉闷 & 清晰 & 凹陷 & 硬滑 & 是 \\
+3  & 乌黑 & 蜷缩 & 浊响 & 清晰 & 凹陷 & 硬滑 & 是 \\
+4  & 青绿 & 蜷缩 & 沉闷 & 清晰 & 凹陷 & 硬滑 & 是 \\
+5  & 浅白 & 蜷缩 & 浊响 & 清晰 & 凹陷 & 硬滑 & 是 \\
+6  & 青绿 & 稍蜷 & 浊响 & 清晰 & 稍凹 & 软粘 & 是 \\
+7  & 乌黑 & 稍蜷 & 浊响 & 稍糊 & 稍凹 & 软粘 & 是 \\
+8  & 乌黑 & 稍蜷 & 浊响 & 清晰 & 稍凹 & 硬滑 & 是 \\
+9  & 乌黑 & 稍蜷 & 沉闷 & 稍糊 & 稍凹 & 硬滑 & 否 \\
+10 & 青绿 & 硬挺 & 清脆 & 清晰 & 平坦 & 软粘 & 否 \\
+11 & 浅白 & 硬挺 & 清脆 & 模糊 & 平坦 & 硬滑 & 否 \\
+12 & 浅白 & 蜷缩 & 浊响 & 模糊 & 平坦 & 软粘 & 否 \\
+13 & 青绿 & 稍蜷 & 浊响 & 稍糊 & 凹陷 & 硬滑 & 否 \\
+14 & 浅白 & 稍蜷 & 沉闷 & 稍糊 & 凹陷 & 硬滑 & 否 \\
+15 & 乌黑 & 稍蜷 & 浊响 & 清晰 & 稍凹 & 软粘 & 否 \\
+16 & 浅白 & 蜷缩 & 浊响 & 模糊 & 平坦 & 硬滑 & 否 \\
+17 & 青绿 & 蜷缩 & 沉闷 & 稍糊 & 稍凹 & 硬滑 & 否 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{根结点信息熵}
+
+首先计算根结点的信息熵。设好瓜为正例 $p=8$，坏瓜为反例 $n=9$，总样本数 $|D|=17$：
+
+\begin{equation}
+\begin{aligned}
+\mathrm{Ent}(D) &= -\sum_{k=1}^{2} p_k \log_2 p_k
+= -\frac{8}{17}\log_2\frac{8}{17} - \frac{9}{17}\log_2\frac{9}{17} \\[4pt]
+&= -0.4706 \times (-1.0875) - 0.5294 \times (-0.9175) \\[4pt]
+&= 0.5118 + 0.4857 \approx 0.9975
+\end{aligned}
+\end{equation}
+
+\subsection{以纹理为划分属性}
+
+属性"纹理"有三个取值：清晰、稍糊、模糊。各取值下的样本分布如下：
+
+\begin{itemize}
+    \item \textbf{清晰}：样本 $\{1,2,3,4,5,6,8,10,15\}$，共 9 个（7 正 2 反）
+    \item \textbf{稍糊}：样本 $\{7,9,13,14,17\}$，共 5 个（1 正 4 反）
+    \item \textbf{模糊}：样本 $\{11,12,16\}$，共 3 个（0 正 3 反）
+\end{itemize}
+
+\subsubsection{(1) ID3 算法——信息增益}
+
+计算各分支结点的信息熵：
+
+\begin{equation}
+\begin{aligned}
+\mathrm{Ent}(D^{\text{清晰}})
+&= -\frac{7}{9}\log_2\frac{7}{9} - \frac{2}{9}\log_2\frac{2}{9} \\
+&= -0.7778 \times (-0.3626) - 0.2222 \times (-2.1699) \\
+&= 0.2820 + 0.4822 \approx 0.7642
+\end{aligned}
+\end{equation}
+
+\begin{equation}
+\begin{aligned}
+\mathrm{Ent}(D^{\text{稍糊}})
+&= -\frac{1}{5}\log_2\frac{1}{5} - \frac{4}{5}\log_2\frac{4}{5} \\
+&= -0.2 \times (-2.3219) - 0.8 \times (-0.3219) \\
+&= 0.4644 + 0.2575 \approx 0.7219
+\end{aligned}
+\end{equation}
+
+\begin{equation}
+\mathrm{Ent}(D^{\text{模糊}})
+= -\frac{0}{3}\log_2\frac{0}{3} - \frac{3}{3}\log_2\frac{3}{3} = 0
+\end{equation}
+
+则纹理的信息增益为：
+
+\begin{equation}
+\begin{aligned}
+\mathrm{Gain}(D, \text{纹理})
+&= \mathrm{Ent}(D) - \sum_{v \in \{\text{清晰},\text{稍糊},\text{模糊}\}} \frac{|D^v|}{|D|}\,\mathrm{Ent}(D^v) \\[4pt]
+&= 0.9975 - \left(\frac{9}{17} \times 0.7642 + \frac{5}{17} \times 0.7219 + \frac{3}{17} \times 0\right) \\[4pt]
+&= 0.9975 - (0.4046 + 0.2123 + 0) \\[4pt]
+&\approx \boxed{0.3806}
+\end{aligned}
+\end{equation}
+
+\subsubsection{(2) C4.5 算法——增益率}
+
+首先计算属性纹理的"固有值"（Intrinsic Value）：
+
+\begin{equation}
+\begin{aligned}
+\mathrm{IV}(\text{纹理})
+&= -\sum_{v} \frac{|D^v|}{|D|} \log_2 \frac{|D^v|}{|D|} \\[4pt]
+&= -\frac{9}{17}\log_2\frac{9}{17}
+   -\frac{5}{17}\log_2\frac{5}{17}
+   -\frac{3}{17}\log_2\frac{3}{17} \\[4pt]
+&= -0.5294 \times (-0.9175)
+   -0.2941 \times (-1.7655)
+   -0.1765 \times (-2.5021) \\[4pt]
+&= 0.4858 + 0.5193 + 0.4416 \approx 1.4467
+\end{aligned}
+\end{equation}
+
+增益率为：
+
+\begin{equation}
+\mathrm{Gain\_ratio}(D, \text{纹理})
+= \frac{\mathrm{Gain}(D, \text{纹理})}{\mathrm{IV}(\text{纹理})}
+= \frac{0.3806}{1.4467}
+\approx \boxed{0.2631}
+\end{equation}
+
+\subsubsection{(3) CART 算法——基尼指数}
+
+首先计算根结点的基尼值：
+
+\begin{equation}
+\mathrm{Gini}(D) = 1 - \sum_{k=1}^{2} p_k^2
+= 1 - \left(\frac{8}{17}\right)^2 - \left(\frac{9}{17}\right)^2
+= 1 - \frac{64}{289} - \frac{81}{289}
+= \frac{144}{289} \approx 0.4983
+\end{equation}
+
+各分支结点的基尼值：
+
+\begin{equation}
+\begin{aligned}
+\mathrm{Gini}(D^{\text{清晰}})
+&= 1 - \left(\frac{7}{9}\right)^2 - \left(\frac{2}{9}\right)^2
+ = 1 - \frac{49}{81} - \frac{4}{81}
+ = \frac{28}{81} \approx 0.3457 \\[6pt]
+\mathrm{Gini}(D^{\text{稍糊}})
+&= 1 - \left(\frac{1}{5}\right)^2 - \left(\frac{4}{5}\right)^2
+ = 1 - \frac{1}{25} - \frac{16}{25}
+ = \frac{8}{25} = 0.32 \\[6pt]
+\mathrm{Gini}(D^{\text{模糊}})
+&= 1 - \left(\frac{0}{3}\right)^2 - \left(\frac{3}{3}\right)^2 = 0
+\end{aligned}
+\end{equation}
+
+则属性纹理的基尼指数（加权平均）为：
+
+\begin{equation}
+\begin{aligned}
+\mathrm{Gini\_index}(D, \text{纹理})
+&= \sum_{v} \frac{|D^v|}{|D|}\,\mathrm{Gini}(D^v) \\[4pt]
+&= \frac{9}{17} \times \frac{28}{81} + \frac{5}{17} \times \frac{8}{25} + \frac{3}{17} \times 0 \\[4pt]
+&= 0.1830 + 0.0941 \\[4pt]
+&\approx \boxed{0.2771}
+\end{aligned}
+\end{equation}
+
+\subsubsection{(4) 纹理 vs 色泽：划分属性比较}
+
+为判断纹理是否比色泽更好，计算色泽的信息增益、增益率和基尼指数。
+
+\textbf{色泽的取值分布}：
+\begin{itemize}
+    \item \textbf{青绿}：样本 $\{1,4,6,10,13,17\}$，3 正 3 反（6 个）
+    \item \textbf{乌黑}：样本 $\{2,3,7,8,9,15\}$，4 正 2 反（6 个）
+    \item \textbf{浅白}：样本 $\{5,11,12,14,16\}$，1 正 4 反（5 个）
+\end{itemize}
+
+计算各分支信息熵：
+
+\[
+\begin{aligned}
+\mathrm{Ent}(D^{\text{青绿}}) &= 1.0000 \quad (\text{正反各半，纯度最低}) \\
+\mathrm{Ent}(D^{\text{乌黑}}) &= 0.9183 \\
+\mathrm{Ent}(D^{\text{浅白}}) &= 0.7219
+\end{aligned}
+\]
+
+色泽的信息增益：
+
+\[
+\mathrm{Gain}(D, \text{色泽}) = 0.9975 - \frac{6}{17} \times 1.0 - \frac{6}{17} \times 0.9183 - \frac{5}{17} \times 0.7219 \approx 0.1083
+\]
+
+色泽的固有值：
+
+\[
+\mathrm{IV}(\text{色泽}) = -\frac{6}{17}\log_2\frac{6}{17} \times 2 - \frac{5}{17}\log_2\frac{5}{17} \approx 1.5801
+\]
+
+增益率：
+
+\[
+\mathrm{Gain\_ratio}(D, \text{色泽}) = \frac{0.1083}{1.5801} \approx 0.0685
+\]
+
+基尼指数：
+
+\[
+\mathrm{Gini\_index}(D, \text{色泽}) = \frac{6}{17} \times 0.5 + \frac{6}{17} \times 0.4444 + \frac{5}{17} \times 0.32 \approx 0.4275
+\]
+
+\begin{table}[H]
+\centering
+\caption{纹理与色泽的划分指标对比}
+\label{tab:comparison}
+\begin{tabular}{lccc}
+\toprule
+属性 & 信息增益（越高越好） & 增益率（越高越好） & 基尼指数（越低越好） \\
+\midrule
+纹理 & 0.3806 & 0.2631 & 0.2771 \\
+色泽 & 0.1083 & 0.0685 & 0.4275 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\textbf{结论}：纹理在信息增益、增益率、基尼指数三项指标上均显著优于色泽，因此纹理是比色泽更优的划分属性。直观上看，纹理的三个取值（清晰/稍糊/模糊）分别对应了截然不同的纯度分布——清晰分支以好瓜为主、模糊分支全是坏瓜——划分后子结点的纯度提升远大于色泽的划分效果。
+
+
+% ============================================================
+%  题目二
+% ============================================================
+\section{题目二：预剪枝与后剪枝}
+
+\subsection{预剪枝（Pre-pruning）}
+
+\textbf{定义}：在决策树生成过程中，对每个结点在划分前先进行评估。若当前结点的划分不能带来决策树泛化性能的提升（如在验证集上的精度不增甚至下降），则停止划分并将当前结点标记为叶结点。
+
+\textbf{优点}：
+\begin{itemize}
+    \item 减少了训练时间开销——避免了生成完整的决策树后再回溯修剪；
+    \item 降低了过拟合风险，生成的决策树通常更简洁；
+    \item 边生成边判断，内存开销相对较小。
+\end{itemize}
+
+\textbf{缺点}：
+\begin{itemize}
+    \item \textbf{欠拟合风险}：基于"贪心"策略，某些当前看似不能提升泛化性能的划分，其后续的划分却可能带来显著提升，预剪枝可能过早停止，导致欠拟合；
+    \item 视野局限：只看到当前结点，无法预判更深层划分的价值。
+\end{itemize}
+
+\subsection{后剪枝（Post-pruning）}
+
+\textbf{定义}：先让决策树充分生长（训练出一棵完整的、可能过拟合的树），然后自底向上考察非叶结点。若将该结点对应的子树替换为叶结点能提升泛化性能，则执行剪枝。
+
+\textbf{优点}：
+\begin{itemize}
+    \item 保留了更多分支的可能性，欠拟合风险远小于预剪枝；
+    \item 通常获得比预剪枝更好的泛化性能。
+\end{itemize}
+
+\textbf{缺点}：
+\begin{itemize}
+    \item 需要先生成完整决策树再自底向上考察，训练时间开销更大；
+    \item 完整决策树可能很大，内存开销较大。
+\end{itemize}
+
+\subsection{泛化性能差异}
+
+后剪枝的泛化性能通常优于预剪枝。原因在于预剪枝的贪心性质使其可能"只见树木不见森林"——某些当前得不偿失的划分可能在更深层次产生收益，而预剪枝直接终止了这些可能。后剪枝先生成一棵完整树，再通过自底向上的回溯纠正局部的错误决策，因而保留了更多有效划分路径。
+
+
+% ============================================================
+%  题目三
+% ============================================================
+\section{题目三：连续属性与缺失值处理}
+
+\subsection{为什么连续属性不能直接用于决策树划分？}
+
+决策树的基本划分方式是"对每个属性的每个取值生成一个分支"。对于离散属性，取值是有限且可枚举的，可以直接按取值分支。但对于连续属性（如实数），取值是无限的——无法为每个可能的实数值生成一个分支结点。
+
+\textbf{解决方法——二分法（Bi-partition）}：将连续属性离散化。给定连续属性 $a$ 在样本集 $D$ 上的 $n$ 个取值 $\{a^1, a^2, \ldots, a^n\}$（从小到大排序），考察所有 $n-1$ 个候选划分点：
+
+\[
+t_i = \frac{a^i + a^{i+1}}{2}, \quad i = 1, 2, \ldots, n-1
+\]
+
+每个划分点将 $D$ 分为 $a \leq t_i$ 和 $a > t_i$ 两部分，然后像离散属性一样计算各候选划分点的信息增益（或增益率、基尼指数），选择最优者。
+
+\subsection{为什么不直接丢弃缺失样本？}
+
+当数据集存在缺失值时，不能简单地丢弃缺失样本，原因有三：
+
+\begin{enumerate}
+    \item \textbf{数据宝贵性}：在现实场景中，数据获取成本高、样本量有限。简单丢弃含缺失值的样本会进一步减少可用训练数据，可能导致模型信息利用不足、泛化性能下降。
+
+    \item \textbf{信息非随机缺失}：数据的缺失往往并非完全随机（MNAR——Missing Not At Random）。例如，某类西瓜的外观特征不典型导致部分属性无法判断。此时丢弃缺失样本会引入选择偏差，模型学到的分布与真实分布存在系统性偏差。
+
+    \item \textbf{测试阶段同样面临缺失}：如果在训练时丢弃缺失样本，训练出的模型无法处理测试数据中的缺失情况——模型从未"学习"过在有缺失时如何决策。实际部署时测试样本同样可能出现缺失值，模型需要具备鲁棒处理的能力。
+\end{enumerate}
+
+\textbf{常见处理方法}：C4.5 采用基于权重的处理方案——在计算信息增益时，仅使用该属性上无缺失的样本子集，并根据无缺失样本比例对信息增益进行加权调整；划分时将缺失样本以不同权重同时划入所有分支。
+
+
+% ============================================================
+%  题目四
+% ============================================================
+\section{题目四：无冲突数据集必存在一致决策树的证明}
+
+\textbf{命题}：对于不含冲突数据（即不存在特征向量完全相同但类别标记不同的样本）的训练集 $D$，必存在一棵训练误差为 0 的决策树。
+
+\textbf{证明}（构造性证明）：
+
+设训练集 $D = \{(x_1, y_1), (x_2, y_2), \ldots, (x_m, y_m)\}$，其中 $x_i \in \mathcal{X}$ 为 $d$ 维特征向量，$y_i \in \mathcal{Y}$ 为类别标签。无冲突条件为：
+
+\[
+\forall i \neq j,\; \text{若 } x_i = x_j, \text{ 则必有 } y_i = y_j
+\]
+
+即相同的特征向量必然属于同一类别。
+
+采用递归构造法：
+
+\begin{enumerate}
+    \item 若当前结点所含样本全部属于同一类别 $c$，则该结点为叶结点，标记为 $c$。
+
+    \item 若当前结点含多个类别，则存在两个样本 $(x_i, y_i)$ 和 $(x_j, y_j)$ 使得 $y_i \neq y_j$。由无冲突条件，$x_i \neq x_j$，故至少存在一个属性 $a_k$ 使得 $x_i$ 与 $x_j$ 在属性 $a_k$ 上的取值不同。
+
+    \item 选择该属性 $a_k$ 作为当前结点的划分属性（或用任意属性选择准则），按 $a_k$ 的取值将样本划分为若干子集 $D_1, D_2, \ldots, D_{|a_k|}$。由于 $x_i$ 和 $x_j$ 在 $a_k$ 上取值不同，它们必然被分入不同的子集。
+
+    \item 对每个非空子集 $D_v$ 递归执行步骤 1--3。
+
+    \item 由于每次划分都至少将一对不同类别的样本分入不同子集，且样本数 $m$ 有限，该递归过程必然在有限步内终止。
+\end{enumerate}
+
+\textbf{终止条件分析}：在最坏情况下，每个叶结点仅包含一个训练样本，此时叶结点标记为该样本的类别，训练误差为 0。因此，必然存在一棵与训练集一致的决策树。
+
+\textbf{补充说明}：上述构造过程并不保证生成"最优"（结点最少）的决策树，但确实证明了存在一棵训练误差为 0 的决策树。实际上，任何不包含冲突数据的有限训练集都存在一致的决策树，但"最优决策树"的学习是 NP 完全问题。
+
+
+% ============================================================
+%  题目五
+% ============================================================
+\section{题目五：划分选择准则比较}
+
+\subsection{(1) 三种划分选择准则的基本原理}
+
+\subsubsection{信息增益（Information Gain）——ID3}
+
+信息增益基于信息论中的"熵"（Entropy）概念。熵衡量了数据集的不确定性（纯度）：熵越大，数据越混杂；熵越小，数据越纯。划分前后熵的减少量即为信息增益：
+
+\[
+\mathrm{Gain}(D, a) = \mathrm{Ent}(D) - \sum_{v} \frac{|D^v|}{|D|} \mathrm{Ent}(D^v)
+\]
+
+信息增益越大，意味着使用属性 $a$ 划分后子结点纯度的提升越大。
+
+\textbf{偏好}：信息增益对取值数目较多的属性有偏好（如"编号"属性每个样本取值唯一，信息增益最大但无泛化能力）。
+
+\subsubsection{增益率（Gain Ratio）——C4.5}
+
+增益率在信息增益的基础上除以属性的"固有值"（Intrinsic Value），以惩罚取值数目过多的属性：
+
+\[
+\mathrm{Gain\_ratio}(D, a) = \frac{\mathrm{Gain}(D, a)}{\mathrm{IV}(a)},
+\quad \mathrm{IV}(a) = -\sum_{v} \frac{|D^v|}{|D|} \log_2 \frac{|D^v|}{|D|}
+\]
+
+属性的取值数目越多，IV 值越大，增益率被相应地压低。C4.5 并非直接选择增益率最大的属性，而是先从候选属性中选出信息增益高于平均水平的属性，再从中选择增益率最高者——兼顾了对取值数目的纠偏。
+
+\subsubsection{基尼指数（Gini Index）——CART}
+
+基尼值衡量从数据集中随机抽取两个样本，其类别标记不一致的概率：
+
+\[
+\mathrm{Gini}(D) = 1 - \sum_{k=1}^{|\mathcal{Y}|} p_k^2
+\]
+
+基尼值越小，数据集纯度越高。划分后各子结点基尼值的加权平均即为基尼指数：
+
+\[
+\mathrm{Gini\_index}(D, a) = \sum_{v} \frac{|D^v|}{|D|} \mathrm{Gini}(D^v)
+\]
+
+CART 选择基尼指数最小的属性作为划分属性。与信息熵不同，基尼值不涉及对数运算，计算效率更高。
+
+\subsection{(2) "最小训练误差"作为划分选择准则的缺陷}
+
+若以"最小训练误差"（即划分后训练集上的分类错误率最小）作为划分选择准则，存在以下严重缺陷：
+
+\begin{enumerate}
+    \item \textbf{严重过拟合}：训练误差的最小化等价于尽可能拟合训练数据中的每一个细节（包括噪声）。决策树会生长得极为复杂，几乎"记忆"了整个训练集，但在测试集上的泛化性能极差。
+
+    \item \textbf{完全忽略了模型复杂度}：训练误差无法反映模型的复杂度代价。一棵包含大量叶结点的复杂树训练误差可能为 0，但远不如一棵适当剪枝的简单树泛化得好。奥卡姆剃刀原则（Occam's Razor）在此完全被忽视。
+
+    \item \textbf{无法区分划分质量}：信息增益等准则关注的是"划分带来的纯度提升"，即使划分后训练误差不变，纯度的改变也能被捕捉；但最小训练误差准则缺乏这一分辨能力——多种不同的划分可能产生相同的训练误差，却导致截然不同的泛化效果。
+
+    \item \textbf{缺乏概率解释}：信息增益和基尼指数均有扎实的信息论和概率论基础，能够合理度量不确定性；而训练误差是一个过于粗糙的指标，掩盖了类别分布中的重要信息。
+\end{enumerate}
+
+
+% ============================================================
+%  题目六
+% ============================================================
+\section{题目六：多变量决策树的节点划分准则设计}
+
+\subsection{问题分析}
+
+传统的单变量决策树每次只用一个属性进行划分，分类边界呈轴平行（axis-parallel）的分段常数形式。对于真实世界中倾斜的分类边界，单变量决策树需要通过大量分段来逼近，导致树结构复杂、泛化能力下降。
+
+多变量决策树在每个非叶结点使用多个属性的线性组合 $\bw^{\top}\bx + b$ 进行测试，分类边界变为分段线性，表达能力更强。但这也意味着不能再简单沿用针对单属性的信息增益／增益率／基尼指数，而需要设计适合线性组合划分的准则。
+
+\subsection{设计方案：基于 Fisher 准则的线性划分}
+
+\textbf{基本思路}：将每个非叶结点看作一个二分类问题，在该结点所含样本集上寻找最优的线性投影方向，使投影后不同类别的样本尽可能分离。
+
+\subsubsection{划分准则的数学形式}
+
+设当前结点样本集为 $D$，含 $c$ 个类别。定义投影方向 $\bw$ 下的类间散度 $S_B$ 和类内散度 $S_W$：
+
+\[
+S_B(\bw) = \sum_{k=1}^{c} n_k (\mu_k - \mu)^2, \quad
+S_W(\bw) = \sum_{k=1}^{c} \sum_{x \in D_k} (x - \mu_k)^2
+\]
+
+其中 $\mu_k$ 为第 $k$ 类在投影方向上的均值，$\mu$ 为全体样本在投影方向上的均值，$n_k$ 为第 $k$ 类的样本数。
+
+定义 \textbf{Fisher 准则}：
+
+\[
+J(\bw) = \frac{S_B(\bw)}{S_W(\bw)}
+\]
+
+选择 $J(\bw)$ 最大的方向 $\bw^*$ 作为最优投影方向，该方向使类间分离度最大而类内散度最小。
+
+\subsubsection{划分纯度评估}
+
+在获得最优投影方向 $\bw^*$ 后，寻找最优划分阈值 $t^*$，使划分后的加权基尼指数（或信息增益）最小：
+
+\[
+t^* = \arg\min_{t} \left[ \frac{|D_{\bw^{\top}\bx \leq t}|}{|D|} \mathrm{Gini}(D_{\bw^{\top}\bx \leq t}) + \frac{|D_{\bw^{\top}\bx > t}|}{|D|} \mathrm{Gini}(D_{\bw^{\top}\bx > t}) \right]
+\]
+
+\subsubsection{完整算法流程}
+
+\begin{enumerate}
+    \item 在当前结点样本集上求解 Fisher 准则下的最优投影方向 $\bw^*$；
+    \item 将所有样本投影到 $\bw^*$ 方向上：$z_i = {\bw^*}^{\top} x_i$；
+    \item 将 $\{z_i\}$ 排序，在每对相邻值的中点处候选划分阈值，选择使基尼指数（或信息增益）最小的 $t^*$；
+    \item 以 ${\bw^*}^{\top}\bx \leq t^*$（左分支）和 ${\bw^*}^{\top}\bx > t^*$（右分支）划分样本；
+    \item 递归执行上述步骤。
+\end{enumerate}
+
+\subsubsection{设计理由}
+
+\begin{itemize}
+    \item \textbf{Fisher 准则直接优化分离度}：类间散度/类内散度的比值天然度量了线性可分离程度，比单纯用信息增益更适合线性划分场景；
+    \item \textbf{与 CART 兼容}：确定投影方向后，划分阈值的选取仍可用基尼指数，保持了与经典决策树框架的一致性；
+    \item \textbf{计算可行}：Fisher 准则的求解可转化为广义特征值问题，有解析解；
+    \item \textbf{避免盲目搜索}：相比在 $d$ 维空间中直接搜索任意超平面，先固定方向再选阈值的两步策略将复杂度从指数级降至多项式级。
+\end{itemize}
+
+\end{document}

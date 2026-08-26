@@ -1,0 +1,252 @@
+% -*- coding: utf-8 -*-
+\documentclass[UTF8,a4paper,12pt]{ctexart}
+
+% 页面
+\usepackage{geometry}\geometry{margin=2.5cm}
+% 数学
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+% 表格
+\usepackage{booktabs,tabularx,array,multirow,makecell}
+% 图片
+\usepackage{graphicx,float}
+% 颜色
+\usepackage{xcolor,tcolorbox}
+% 链接
+\usepackage{hyperref}
+% 列表
+\usepackage{enumitem}
+% 页眉
+\usepackage{fancyhdr}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{模式识别与机器学习课程设计}
+\fancyhead[R]{题目二：ML vs DL}
+\fancyfoot[C]{\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+% 代码
+\usepackage{listings}
+\lstset{basicstyle=\ttfamily\small,breaklines=true,frame=single,numbers=left,numberstyle=\tiny,language=Python}
+% 字体
+\setCJKmainfont{SimSun}[BoldFont=SimHei, ItalicFont=KaiTi]
+
+\title{\textbf{模式识别与机器学习课程设计报告}\\[5pt]\large 题目二：机器学习真的被深度学习替代了吗？}
+\author{}
+\date{2026年春季学期}
+
+\begin{document}
+\maketitle\thispagestyle{fancy}
+
+%==============================================================
+\section{引言}
+%==============================================================
+
+近年来，深度学习在计算机视觉、自然语言处理等领域取得了突破性进展。端到端的神经网络模型似乎正在接管一切，传统机器学习算法（如朴素贝叶斯、逻辑回归、SVM等）是否已经过时？深度学习又究竟赢在哪里？本实验通过两个真实场景的数据集，系统对比机器学习（ML）与深度学习（DL）方法在准确性、数据效率、计算资源等方面的表现，试图回答这一问题。
+
+\subsection{实验设计}
+
+选择两个不同领域的数据集，分别训练 ML 和 DL 模型，并在不同训练数据量（10\%, 25\%, 50\%, 100\%）下进行系统对比。评估指标包括：
+
+\begin{enumerate}[label=(\arabic*)]
+    \item \textbf{模型准确率}：Accuracy、F1-score、AUC
+    \item \textbf{数据效率}：不同训练数据量下的性能变化
+    \item \textbf{计算资源}：训练时间、推理延迟、模型大小、内存占用
+\end{enumerate}
+
+%==============================================================
+\section{数据集与模型}
+%==============================================================
+
+\subsection{数据集一：SMS Spam Collection（文本分类）}
+
+\begin{itemize}
+    \item \textbf{来源}：UCI Machine Learning Repository
+    \item \textbf{样本量}：5,574 条短信（4,827 ham / 747 spam，类别不平衡 13.4\%）
+    \item \textbf{任务}：二分类（垃圾短信检测）
+    \item \textbf{划分}：80\% 训练 / 20\% 测试（分层采样）
+\end{itemize}
+
+\textbf{ML 模型}：TF-IDF 特征提取（max\_features=5000, 1-2 gram）+ 多项式朴素贝叶斯（MultinomialNB, $\alpha=0.1$）。
+
+\textbf{DL 模型}：DistilBERT-base-uncased（66M 参数），2 轮微调，学习率 $2\times10^{-5}$，batch\_size=16。
+
+\subsection{数据集二：German Credit（表格分类）}
+
+\begin{itemize}
+    \item \textbf{来源}：UCI Statlog German Credit Data
+    \item \textbf{样本量}：1,000 条（700 good / 300 bad，类别比 70:30）
+    \item \textbf{特征}：20 维（13 个类别特征 + 7 个数值特征）
+    \item \textbf{任务}：二分类（信用风险评估）
+    \item \textbf{划分}：80\% 训练 / 20\% 测试（分层采样）
+\end{itemize}
+
+\textbf{ML 模型}：Label Encoding + StandardScaler + Logistic Regression（LBFGS, max\_iter=2000）。
+
+\textbf{DL 模型}：三层 MLP（[128, 64, 32] + BatchNorm + Dropout=0.3），50 轮训练，Adam 优化器。
+
+%==============================================================
+\section{实验结果}
+%==============================================================
+
+\subsection{准确性对比}
+
+\begin{table}[H]
+\centering
+\caption{SMS Spam 分类结果}
+\begin{tabular}{c|c|c|c|c|c|c}
+\toprule
+\textbf{数据量} & \textbf{模型} & \textbf{Accuracy} & \textbf{F1} & \textbf{AUC} & \textbf{训练时间} & \textbf{模型大小} \\
+\midrule
+10\% (445)  & TF-IDF+NB   & 0.9713 & 0.8857 & 0.9815 & 0.03 s  & 0.33 MB \\
+            & DistilBERT  & \textbf{0.9874} & \textbf{0.9527} & \textbf{0.9959} & 116.6 s & 255.4 MB \\
+\midrule
+25\% (1114) & TF-IDF+NB   & 0.9758 & 0.9039 & 0.9843 & 0.04 s  & 0.34 MB \\
+            & DistilBERT  & \textbf{0.9857} & \textbf{0.9474} & \textbf{0.9967} & 291.1 s & 255.4 MB \\
+\midrule
+50\% (2229) & TF-IDF+NB   & 0.9848 & 0.9416 & 0.9862 & 0.14 s  & 0.34 MB \\
+            & DistilBERT  & \textbf{0.9901} & \textbf{0.9632} & \textbf{0.9974} & 673.0 s & 255.4 MB \\
+\midrule
+100\% (4459)& TF-IDF+NB   & 0.9857 & 0.9441 & 0.9916 & 0.15 s  & 0.33 MB \\
+            & DistilBERT  & \textbf{0.9901} & \textbf{0.9622} & \textbf{0.9969} & 1349.8 s& 255.4 MB \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[H]
+\centering
+\caption{German Credit 分类结果}
+\begin{tabular}{c|c|c|c|c|c|c}
+\toprule
+\textbf{数据量} & \textbf{模型} & \textbf{Accuracy} & \textbf{F1} & \textbf{AUC} & \textbf{训练时间} & \textbf{模型大小} \\
+\midrule
+10\% (80)   & Logistic Reg. & \textbf{0.7500} & 0.5614 & \textbf{0.7610} & 0.02 s  & 0.002 MB \\
+            & MLP           & 0.7250 & \textbf{0.5669} & 0.7207 & 0.47 s  & 0.062 MB \\
+\midrule
+25\% (200)  & Logistic Reg. & \textbf{0.7650} & \textbf{0.5607} & \textbf{0.7874} & 0.004 s & 0.002 MB \\
+            & MLP           & 0.7250 & 0.4762 & 0.7560 & 0.75 s  & 0.062 MB \\
+\midrule
+50\% (400)  & Logistic Reg. & 0.7750 & 0.5946 & \textbf{0.8110} & 0.004 s & 0.002 MB \\
+            & MLP           & 0.7750 & \textbf{0.6087} & 0.7818 & 1.39 s  & 0.062 MB \\
+\midrule
+100\% (800) & Logistic Reg. & 0.7650 & 0.5766 & 0.7905 & 0.004 s & 0.002 MB \\
+            & MLP           & \textbf{0.7750} & \textbf{0.5946} & \textbf{0.7999} & 2.70 s  & 0.062 MB \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{图表分析}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{figures/accuracy_vs_data.png}
+\caption{准确率随训练数据量变化曲线。左：SMS Spam；右：German Credit}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{figures/training_time.png}
+\caption{训练时间对比。注意 SMS Spam 的 DL 训练时间远超 ML（对数尺度差异）}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{figures/model_comparison.png}
+\caption{模型大小与推理时间对比（100\% 数据）。ML 模型在两项指标上均远优于 DL}
+\end{figure}
+
+%==============================================================
+\section{结果分析}
+%==============================================================
+
+\subsection{准确性：DL 略胜但不显著}
+
+在 SMS Spam 文本分类任务上，DistilBERT 的准确率（99.0\%）比 TF-IDF+NB（98.6\%）高出约 0.5 个百分点，F1 高出约 2 个百分点。差异具有统计意义但幅度不大——传统 ML 在文本分类上仍具有很强的竞争力。
+
+在 German Credit 表格分类任务上，结果更加有趣：
+\begin{itemize}
+    \item 小数据量（10\%, 25\%）时，Logistic Regression 的 AUC 明显高于 MLP（0.761 vs 0.721，0.787 vs 0.756），说明 ML 在小样本场景下泛化能力更强；
+    \item 大数据量（50\%, 100\%）时，MLP 逐渐追上并在某些指标上略超 LR，但差距始终在 1-2 个百分点以内；
+    \item 在 50\% 数据量时，两者 Accuracy 持平（0.775），说明在这个问题上数据的边际收益已经递减。
+\end{itemize}
+
+\subsection{数据效率：ML 在小样本场景下表现更优}
+
+从准确率-数据量曲线可以清晰看到：
+\begin{itemize}
+    \item \textbf{SMS Spam}：DL 从 10\% 数据开始就全面领先，且随着数据增加性能持续提升；ML 在 50\% 数据后趋于饱和。
+    \item \textbf{German Credit}：ML 在小数据量下明显优于 DL。MLP 需要更多数据才能发挥其表达能力优势。在仅有 80 个训练样本（10\%）时，MLP 的 AUC 比 LR 低 4 个百分点——这正是传统 ML 的优势场景。
+\end{itemize}
+
+\subsection{计算资源：ML 全面碾压}
+
+\begin{table}[H]
+\centering
+\caption{计算资源对比（100\% 数据）}
+\begin{tabular}{l|c|c|c|c}
+\toprule
+\textbf{指标} & \textbf{TF-IDF+NB} & \textbf{DistilBERT} & \textbf{Logistic Reg.} & \textbf{MLP} \\
+\midrule
+模型大小 (MB)    & 0.33      & 255.4     & 0.002     & 0.062 \\
+训练时间 (s)     & 0.15      & 1349.8    & 0.004     & 2.70  \\
+推理时间 (ms)    & 19.1      & 13016.9   & 0.95      & 2.67  \\
+参数量           & $\sim$5K  & 66M       & 20        & $\sim$30K \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+计算资源的差距是惊人的：
+\begin{itemize}
+    \item 模型大小相差 \textbf{774 倍}（255.4 MB vs 0.33 MB）—— 一个 TF-IDF+NB 模型只有 330KB，可以嵌入任何移动设备；
+    \item 训练时间相差 \textbf{9,000 倍}（1349.8 s vs 0.15 s）—— DistilBERT 在 CPU 上训练需要 22 分钟，而 Naive Bayes 只需 0.15 秒；
+    \item 推理延迟相差 \textbf{682 倍}（13,017 ms vs 19 ms）—— 对于实时应用，ML 的推理速度是决定性的优势；
+    \item 对于 German Credit，Logistic Regression 模型仅 \textbf{0.002 MB（2KB）}，推理仅需 \textbf{1ms}。
+\end{itemize}
+
+\subsection{为什么 ML 在某些场景下仍是更好的选择？}
+
+基于实验结果，可以归纳出以下场景：
+
+\begin{enumerate}[label=(\arabic*)]
+    \item \textbf{小样本场景}：当训练数据有限时（如 German Credit 的 80-200 条），ML 的简单模型更不容易过拟合，泛化性能更好；
+    \item \textbf{表格数据}：对于结构化的表格数据，深度学习并不总是优于传统的线性模型和树模型。特征工程（如 WOE 编码）往往比增加网络深度更有效；
+    \item \textbf{资源受限环境}：在边缘设备、移动端、实时系统中，ML 模型的极小体积和极快推理速度是不可替代的优势；
+    \item \textbf{可解释性要求}：金融风控、医疗诊断等场景需要对模型决策进行解释。Logistic Regression 的系数直接反映特征重要性，而深度网络是“黑箱”；
+    \item \textbf{快速原型验证}：ML 模型的训练时间以秒计，DL 以分钟甚至小时计。在需要快速迭代的场景下，ML 的效率优势显著。
+\end{enumerate}
+
+%==============================================================
+\section{结论}
+%==============================================================
+
+\textbf{机器学习并没有被深度学习替代}——两者是互补的工具，各有适用场景。
+
+\begin{itemize}
+    \item \textbf{深度学习的优势}：在非结构化数据（文本、图像、语音）上，端到端学习可以自动提取高质量特征，准确率通常更高。随着数据量增加，性能持续提升。
+    \item \textbf{机器学习的优势}：在结构化表格数据、小样本场景、资源受限环境下，传统 ML 不仅不输 DL，甚至在效率和泛化性上更优。尤其值得注意的是，ML 模型比 DL 轻量 100-1000 倍，推理速度快 100-1000 倍。
+    \item \textbf{实践建议}：不应该盲目追求深度学习。对于表格数据，应该先尝试 Logistic Regression / XGBoost 等 ML 基线；只有在数据量充足（$>$10,000 条）且特征为原始非结构化数据时，才考虑深度学习方法。
+\end{itemize}
+
+\section*{附录：运行说明}
+
+\subsection*{环境}
+Python 3.13, PyTorch 2.12 (CPU), scikit-learn 1.6, transformers 4.x
+
+\subsection*{运行命令}
+\begin{lstlisting}[language=bash]
+# 完整实验（约30分钟，主要在BERT训练）
+python experiment.py
+
+# 仅生成图表
+python generate_figures.py
+\end{lstlisting}
+
+\subsection*{文件结构}
+\begin{lstlisting}[basicstyle=\ttfamily\footnotesize]
+课程设计/
+  experiment.py          # 主实验脚本
+  generate_figures.py    # 图表生成
+  run_sms.py / run_credit.py  # 单独运行
+  实验报告.pdf           # 本报告
+  results/               # CSV 结果文件
+  figures/               # PNG 图表
+\end{lstlisting}
+
+\end{document}

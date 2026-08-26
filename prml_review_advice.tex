@@ -1,0 +1,514 @@
+% ============================================================
+%  模式识别与机器学习 — 复习建议（基于课堂录音分析）
+%  中国科学院大学人工智能学院 · 2026 年春季
+%  来源：2026年06月25日 18:45 复习课录音（56分钟）
+% ============================================================
+\documentclass[UTF8,a4paper,12pt]{ctexart}
+
+% ---------- 页面布局 ----------
+\usepackage[top=2.5cm, bottom=2.5cm, left=2.5cm, right=2.5cm]{geometry}
+
+% ---------- 数学与公式 ----------
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{mathtools}
+
+% ---------- 表格 ----------
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{array}
+\usepackage{multirow}
+\usepackage{makecell}
+
+% ---------- 图形 ----------
+\usepackage{graphicx}
+\usepackage{tikz}
+\usepackage{float}
+
+% ---------- 颜色与框 ----------
+\usepackage{xcolor}
+\usepackage{tcolorbox}
+\tcbuselibrary{skins, breakable}
+
+\definecolor{defcolor}{RGB}{240,248,255}
+\definecolor{formulacolor}{RGB}{255,250,240}
+\definecolor{warncolor}{RGB}{255,245,238}
+\definecolor{tipcolor}{RGB}{240,255,240}
+\definecolor{examcolor}{RGB}{255,235,235}
+
+\newtcolorbox{keybox}[1][]{
+  colback=defcolor, colframe=blue!40, fonttitle=\bfseries,
+  title=#1, sharp corners, breakable
+}
+
+\newtcolorbox{warnbox}[1][]{
+  colback=warncolor, colframe=red!40, fonttitle=\bfseries,
+  title=#1, sharp corners, breakable
+}
+
+\newtcolorbox{tipbox}[1][]{
+  colback=tipcolor, colframe=green!40, fonttitle=\bfseries,
+  title=#1, sharp corners, breakable
+}
+
+\newtcolorbox{exambox}[1][]{
+  colback=examcolor, colframe=red!60, fonttitle=\bfseries,
+  title=#1, sharp corners, breakable
+}
+
+% ---------- 超链接 ----------
+\usepackage[colorlinks=true, linkcolor=blue, urlcolor=cyan]{hyperref}
+
+% ---------- 列表 ----------
+\usepackage{enumitem}
+\setlist{nosep, leftmargin=*}
+
+% ---------- 页眉页脚 ----------
+\usepackage{fancyhdr}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small PRML 复习建议（录音分析）}
+\fancyhead[R]{\small CAS-UCAS 2026}
+\fancyfoot[C]{\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+
+\begin{document}
+
+% ============================================================
+%  封面
+% ============================================================
+\begin{titlepage}
+\centering
+\vspace*{3cm}
+
+{\Huge\bfseries 模式识别与机器学习}\\[1cm]
+{\LARGE 复习建议 —— 基于课堂录音分析}\\[2cm]
+
+{\large 中国科学院大学人工智能学院}\\[0.5cm]
+{\large 2026 年春季学期}\\[2cm]
+
+\begin{tabular}{rl}
+\textbf{录音来源} & 2026年06月25日 18:45 复习课录音（56 分钟）\\
+\textbf{分析方式} & faster-whisper 语音转录 + 人工校对\\
+\textbf{授课教师} & 刘成林（第1--5章）、张兆翔（第6章）\\
+\textbf{任课助教} & 录音中回答考试相关问题\\
+\textbf{生成日期} & \today\\
+\end{tabular}
+
+\vfill
+{\small 本文件基于期末复习课录音的完整转录文本（共 1413 段），\\
+提取助教明确指出的考试范围、重点与不考内容，\\
+并与已有复习文档 \texttt{review.pdf} 交叉对照。\\
+\textbf{标注 \faStar~= 来自录音的新增关键信息。}}
+\end{titlepage}
+
+% ============================================================
+%  目录
+% ============================================================
+\newpage
+\tableofcontents
+\newpage
+
+% ============================================================
+%  使用说明
+% ============================================================
+\section{使用说明}
+
+\begin{keybox}[本文档定位]
+本文档是\textbf{补充性复习指南}，不应替代原有 \texttt{review.pdf}。建议复习顺序：
+\begin{enumerate}
+  \item 先通读 \texttt{review.pdf} 掌握第1--6章核心公式和概念
+  \item 再阅读本文档，重点关注标注 \textbf{★★★} 的考试重点和 \textbf{不考} 标记
+  \item 对照作业题 (\texttt{决策树作业.pdf}、\texttt{集成学习作业.pdf}、\texttt{无监督学习作业.pdf}) 熟悉题型
+  \item 对第7--12章，本文档提供了比 \texttt{review.pdf} 附录C更详细的考试指导
+\end{enumerate}
+\end{keybox}
+
+\begin{warnbox}[信息来源说明]
+以下所有考试范围判断均来自 2026年6月25日复习课中\textbf{助教口头陈述}，具有较高参考价值，但最终以考试实际内容为准。助教明确表示：\textbf{所有考题均在所划范围之内}。
+\end{warnbox}
+
+% ============================================================
+%  总体考试信息
+% ============================================================
+\section{总体考试信息（来自录音）}
+
+\begin{exambox}[考试形式]
+\begin{itemize}
+  \item \textbf{AB 卷}：刘成林老师出 A 卷（第1--5章），张兆翔老师出 B 卷（第6章及后续）
+  \item \textbf{题型}：计算题 + 简答题（混合出题，不分开）
+  \item \textbf{无推导证明题}：助教明确回答"没有推导、没有证明"
+  \item \textbf{代码改错题}：可能有 Python 代码片段，指出概念性错误并说明如何修改（\textbf{不需写改正后的代码}）；3 处错误挑 2 个
+  \item \textbf{难度}：与作业接近（"作业长什么样子，考题就长什么样子"）
+  \item \textbf{马尔可夫毯 (Markov blanket)}：\textbf{不考}（原计划考，被张老师否定后改为改错题）
+\end{itemize}
+\end{exambox}
+
+% ============================================================
+%  第1章：绪论
+% ============================================================
+\section{第1章：绪论（3 学时）}
+
+\begin{tipbox}[录音中未特别提及]
+录音中未对第1章单独讨论考试内容。\texttt{review.pdf} 对本章的覆盖（课程定位、内容安排、教材对比）已充分。建议掌握：
+\begin{itemize}
+  \item 模式识别系统的基本组成（预处理 $\to$ 特征提取 $\to$ 分类 $\to$ 后处理）
+  \item 监督学习 vs 无监督学习 vs 半监督学习的概念区分
+  \item 教材与课程顺序差异（统计决策方法延后至第5章）
+\end{itemize}
+\end{tipbox}
+
+% ============================================================
+%  第2章：模型评估与选择
+% ============================================================
+\section{第2章：模型评估与选择（3 学时）}
+
+\begin{tipbox}[录音中未特别提及]
+录音中未对第2章单独讨论，但\texttt{review.pdf} 中以下内容为常规考点：
+\begin{itemize}
+  \item 经验风险最小化 (ERM) 与结构风险最小化 (SRM)
+  \item 数据集划分：留出法、交叉验证 ($k$-fold CV)、自助法 (Bootstrap)
+  \item 性能度量：准确率、精确率、召回率、$F_1$ 值、ROC 曲线与 AUC
+  \item 过拟合与欠拟合的识别与应对（正则化、早停、数据增强）
+  \item 比较检验：McNemar 检验、交叉验证 $t$ 检验
+\end{itemize}
+\end{tipbox}
+
+% ============================================================
+%  第3章：线性模型
+% ============================================================
+\section{第3章：线性模型（5 学时）}
+
+\begin{tipbox}[录音中未特别提及]
+录音中未对第3章单独讨论考试范围。\texttt{review.pdf} 已覆盖核心内容：
+\begin{itemize}
+  \item 线性判别函数与决策面
+  \item 线性回归的最小二乘法 (OLS) 及正则化 (Ridge)
+  \item Fisher 线性判别分析 (LDA)：类内散度矩阵 $\mathbf{S}_w$、类间散度矩阵 $\mathbf{S}_b$、广义 Rayleigh 商
+  \item 感知机 (Perceptron)：更新规则、收敛条件 (Novikoff 定理)
+  \item 罗杰斯特回归 (Logistic Regression)：Sigmoid 函数、交叉熵损失
+  \item 线性 SVM（硬间隔）：原始问题与对偶问题、支持向量
+  \item 多类分类策略：OvR、OvO、多类判别函数
+\end{itemize}
+
+\textbf{注意}：录音中助教提到 Ch3 的 LDA 与 Ch10 的 LDA 是\textbf{同一回事}，没有区别。
+\end{tipbox}
+
+% ============================================================
+%  第4章：非线性模型 ★★★
+% ============================================================
+\section{第4章：非线性模型（5 学时） ★★★}
+
+\begin{exambox}[考试重点（来自录音）]
+\begin{itemize}
+  \item \textbf{核函数}：\textbf{不考计算，只考概念}。需理解核技巧的基本思想（映射到高维空间，隐式计算内积），但不要求手算核函数
+  \item \textbf{二次判别函数 (QDF)}：\textbf{会考}。需掌握多元正态假设下的判别函数推导，以及 $\bSigma_i = \bSigma$ 时退化为线性判别函数的条件
+  \item \textbf{BP 算法（反向传播）}：\textbf{★★★ 重点，会单独出一道题}。需掌握前向传播计算、链式法则求梯度、常见激活函数及其导数（Sigmoid、Tanh、ReLU）
+\end{itemize}
+\end{exambox}
+
+\begin{warnbox}[复习建议]
+BP 算法是录音中唯一被明确标注"会单独出一道题"的考点。建议：
+\begin{itemize}
+  \item 熟练掌握给定网络结构和输入，手工计算前向传播输出
+  \item 熟练掌握反向传播中每一层梯度 $\delta^{(l)}$ 的递推公式
+  \item 掌握 Sigmoid 导数 $\sigma'(x) = \sigma(x)(1-\sigma(x))$ 和 ReLU 导数
+  \item 参考作业中的 BP 计算题，难度相当
+\end{itemize}
+\end{warnbox}
+
+% ============================================================
+%  第5章：统计决策方法 ★★★
+% ============================================================
+\section{第5章：统计决策方法（6 学时） ★★★}
+
+\begin{exambox}[考试重点（来自录音）]
+\begin{itemize}
+  \item \textbf{贝叶斯判别}：\textbf{肯定考}。助教明确说"贝叶斯公式那两个大家都要懂，不是很简单，是超级简单"。需掌握贝叶斯公式、最小错误率决策、最小风险决策
+  \item \textbf{最大似然估计 (MLE)}：\textbf{不一定考}。助教原话"最大似然估计一共也不一定会考"
+  \item \textbf{非参数方法}：\textbf{K 近邻 (k-NN) 和 Parzen 窗都会考}。需掌握两种方法的密度估计公式和窗宽/近邻数选择的影响
+  \item \textbf{参数估计（贝叶斯估计）}：录音中未提及，但 \texttt{review.pdf} 中有覆盖
+\end{itemize}
+\end{exambox}
+
+\begin{warnbox}[复习建议]
+贝叶斯判别是本章最核心考点。建议：
+\begin{itemize}
+  \item 熟练掌握先验概率 $P(\omega_i)$、类条件概率 $p(\bx|\omega_i)$、后验概率 $P(\omega_i|\bx)$ 的关系
+  \item 掌握最小错误率决策规则：$\bx \in \omega_i$ if $P(\omega_i|\bx) = \max_j P(\omega_j|\bx)$
+  \item 掌握最小风险决策：引入损失函数 $\lambda(\alpha_i|\omega_j)$，选择使条件风险最小的决策
+  \item K 近邻密度估计：$\hat{p}(\bx) = k/(N \cdot V_k)$
+  \item Parzen 窗密度估计：$\hat{p}(\bx) = \frac{1}{Nh^d}\sum_{i=1}^N K(\frac{\bx-\bx_i}{h})$，窗宽 $h$ 的选择
+\end{itemize}
+\end{warnbox}
+
+% ============================================================
+%  第6章：决策树 ★★★
+% ============================================================
+\section{第6章：决策树（2 学时） ★★★}
+
+\begin{exambox}[考试重点（来自录音）]
+\begin{itemize}
+  \item \textbf{三种划分准则}：\textbf{肯定考}。"信息增益、增益率、基尼指数这三个，肯定会考到"
+  \item \textbf{剪枝}：\textbf{会考}，但助教表示剪枝很难出大规模计算题。预剪枝与后剪枝的概念必须清楚
+  \item \textbf{连续值处理}：二分法 (bi-partition)，需要会对连续属性找最优划分点
+  \item \textbf{缺失值处理}：信息增益计算时的样本加权、样本划分时的概率分配
+\end{itemize}
+\end{exambox}
+
+\begin{warnbox}[复习建议]
+决策树的三种划分准则是计算题高频考点。建议：
+\begin{itemize}
+  \item ID3（信息增益）：$\text{Gain}(D, a) = \text{Ent}(D) - \sum_v \frac{|D^v|}{|D|}\text{Ent}(D^v)$，偏好取值多的属性
+  \item C4.5（增益率）：$\text{Gain\_ratio}(D,a) = \text{Gain}(D,a)/\text{IV}(a)$，先选信息增益高于平均的，再选增益率最高的
+  \item CART（基尼指数）：$\text{Gini\_index}(D,a) = \sum_v \frac{|D^v|}{|D|}\text{Gini}(D^v)$，选基尼指数最小的
+  \item 参考决策树作业中的计算题
+\end{itemize}
+\end{warnbox}
+
+% ============================================================
+%  第7章：集成学习 ★★★
+% ============================================================
+\section{第7章：集成学习（2 学时） ★★★}
+
+\begin{exambox}[考试重点（来自录音）]
+\begin{itemize}
+  \item \textbf{AdaBoost}：\textbf{唯一重点，会考}。助教原话"集成学习的重点是 AdaBoost，除了 AdaBoost 之外都不重要，说得很明白"
+  \item \textbf{不考内容}：Bagging、随机森林、GBDT/XGBoost、Stacking/模型融合等\textbf{均不考}
+\end{itemize}
+\end{exambox}
+
+\begin{warnbox}[复习建议]
+\texttt{review.pdf} 附录C 仅列出大纲，无详细内容。建议：
+\begin{itemize}
+  \item 掌握 AdaBoost 的算法流程：初始化样本权重 $\to$ 训练弱分类器 $\to$ 计算分类器权重 $\alpha_t$ $\to$ 更新样本权重 $\to$ 加权投票
+  \item 掌握分类器权重公式：$\alpha_t = \frac{1}{2}\ln\frac{1-\epsilon_t}{\epsilon_t}$
+  \item 掌握样本权重更新规则：错误分类样本权重增加，正确分类样本权重减少
+  \item 理解 AdaBoost 为什么是"自适应"的（关注被之前分类器分错的样本）
+  \item 参考集成学习作业 (\texttt{ensemble\_hw.pdf})
+\end{itemize}
+\end{warnbox}
+
+% ============================================================
+%  第8章：无监督学习与聚类 ★★★
+% ============================================================
+\section{第8章：无监督学习与聚类（4 学时） ★★★}
+
+\begin{exambox}[考试重点（来自录音）]
+\begin{itemize}
+  \item \textbf{K-means 聚类}：\textbf{重点，会出一题}。需掌握算法流程、目标函数、收敛性
+  \item \textbf{高斯混合模型 (GMM)}：\textbf{重点}。与 EM 算法密切相关
+  \item \textbf{不考内容}：层次聚类（凝聚/分裂）\textbf{不考}；DBSCAN、谱聚类等未提及
+\end{itemize}
+\end{exambox}
+
+\begin{warnbox}[复习建议]
+\texttt{review.pdf} 附录C 仅列出大纲。建议：
+\begin{itemize}
+  \item K-means：掌握算法步骤（初始化质心 $\to$ 分配样本 $\to$ 更新质心 $\to$ 迭代），目标函数 $J = \sum_{i=1}^k \sum_{\bx \in C_i} \|\bx - \bmu_i\|^2$，$k$ 值选择（肘部法则）
+  \item GMM：理解混合模型 $p(\bx) = \sum_{k=1}^K \pi_k \mathcal{N}(\bx|\bmu_k, \bSigma_k)$，EM 算法估计参数
+  \item EM 算法核心步骤：E 步（计算后验概率/责任值 $\gamma_{ik}$）、M 步（最大化期望，更新参数）
+  \item 参考无监督学习作业 (\texttt{unsupervised\_hw.pdf})
+\end{itemize}
+\end{warnbox}
+
+% ============================================================
+%  第9章：半监督学习
+% ============================================================
+\section{第9章：半监督学习（2 学时）}
+
+\begin{exambox}[考试范围（来自录音）]
+\begin{itemize}
+  \item 助教原话"整张课件都不好"，"不主要"
+  \item 原本想考 EM 算法，但因为属于 Ch8 内容，未单独命题
+  \item 半监督学习 (Semi-supervised Learning) 的基本概念：利用少量标注数据 + 大量未标注数据提升模型性能
+\end{itemize}
+\end{exambox}
+
+\begin{tipbox}[复习建议]
+本章可能以概念题形式出现，不要求手算。了解以下基本方法名称和思想即可：
+\begin{itemize}
+  \item 自训练 (Self-training)：用标注数据训练初始模型，预测未标注数据，将高置信度预测加入训练集迭代
+  \item 协同训练 (Co-training)：用两个视图（特征子集）分别训练两个分类器，互相标注未标注数据
+  \item 半监督 SVM (S3VM / TSVM)：同时利用标注和未标注数据寻找最大间隔分界面
+\end{itemize}
+\end{tipbox}
+
+% ============================================================
+%  第10章：特征提取与降维 ★★★
+% ============================================================
+\section{第10章：特征提取与降维（4 学时） ★★★}
+
+\begin{exambox}[考试重点（来自录音）]
+\begin{itemize}
+  \item \textbf{PCA（主成分分析）}：\textbf{重点，会考}。需掌握协方差矩阵特征分解、主成分选取、方差解释率
+  \item \textbf{LDA（线性判别分析，降维视角）}：\textbf{重点，会考}。助教强调与 Ch3 的 Fisher LDA "是一回事，没有区别"
+  \item \textbf{流形学习 (Manifold Learning)}：\textbf{不考}。助教原话"流形学习已经被时代抛弃了，整个都不考"
+  \item \textbf{特征提取}：\textbf{LBP 特征和 SIFT 特征会考一个}（"朱教授说要混淆一下，这两个里面考一个"）
+  \item \textbf{特征选择 (Feature Selection)}：\textbf{不考}（过滤式、包裹式、嵌入式均不考）
+\end{itemize}
+\end{exambox}
+
+\begin{warnbox}[复习建议]
+\texttt{review.pdf} 附录C 仅列出大纲。建议：
+\begin{itemize}
+  \item PCA：掌握协方差矩阵 $\mathbf{C} = \frac{1}{N}\sum_{i=1}^N (\bx_i - \bar{\bx})(\bx_i - \bar{\bx})^T$、特征值分解、按方差解释率选取前 $k$ 个主成分
+  \item LDA（降维）：掌握类内散度矩阵 $\mathbf{S}_w$ 和类间散度矩阵 $\mathbf{S}_b$，广义特征值问题 $\mathbf{S}_b\bw = \lambda\mathbf{S}_w\bw$，最多降维到 $c-1$ 维
+  \item LBP (Local Binary Pattern)：局部二值模式，用于纹理描述的特征提取方法
+  \item SIFT (Scale-Invariant Feature Transform)：尺度不变特征变换，用于关键点检测与描述
+\end{itemize}
+\end{warnbox}
+
+% ============================================================
+%  第11章：深度学习 ★★★
+% ============================================================
+\section{第11章：深度学习（8 学时） ★★★}
+
+\begin{exambox}[特殊情况（来自录音）]
+\begin{itemize}
+  \item \textbf{课件乱，但会考}。助教原话"这个课件乱得不行，我建议你们直接不要看。但是深度学习会考，我只能这么说"
+  \item \textbf{只有 Transformer 值得看}。"课件里面只有 Transformer 是值得看的，Transformer 之外那堆东西都没有必要"
+  \item \textbf{会给示例}。"几乎可以说，会给你示例的，你只要对着示例做"
+  \item \textbf{具体参数和超参数不考}。"不会考什么具体的超参数那些东西"
+  \item \textbf{读题就会做，送分题}。"你们只要读题，就会做。这道题是朱教授后四道题里我觉得最简单的。读题就会，送分，真的就是送分"
+\end{itemize}
+\end{exambox}
+
+\begin{warnbox}[复习建议]
+虽然课件质量不高，但深度学习是考试内容。建议：
+\begin{itemize}
+  \item Transformer 架构：自注意力机制 (Self-Attention)、多头注意力 (Multi-Head Attention)、位置编码 (Positional Encoding)、编码器-解码器结构
+  \item 基本概念：CNN（卷积、池化）、RNN/LSTM（循环结构、门控机制）、Batch Normalization、Dropout
+  \item 重点理解 Transformer 的 Self-Attention 公式：$\text{Attention}(Q,K,V) = \text{softmax}(\frac{QK^T}{\sqrt{d_k}})V$
+  \item 不需要记忆训练超参数（学习率、batch size 等），但需要理解关键概念
+\end{itemize}
+\end{warnbox}
+
+% ============================================================
+%  第12章：前沿概述与总结
+% ============================================================
+\section{第12章：前沿概述与总结（2 学时）}
+
+\begin{tipbox}[录音中未特别提及]
+录音中未对第12章单独讨论考试内容。\texttt{review.pdf} 附录C 列出的大纲供参考：
+\begin{itemize}
+  \item 课程知识体系回顾
+  \item 学科前沿方向：多模态学习、自监督学习、AI for Science
+  \item 考试复习要点
+\end{itemize}
+\end{tipbox}
+
+% ============================================================
+%  代码改错题专项说明
+% ============================================================
+\section{附录A：代码改错题专项说明}
+
+\begin{exambox}[代码改错题特征（来自录音）]
+\begin{itemize}
+  \item Python 代码，不是完整的程序，而是一个\textbf{函数片段}
+  \item 错误是\textbf{概念性}的，不需要真的读懂代码语法
+  \item 代码中有 3 处错误，要求挑出 2 个
+  \item 答题方式：\textbf{指出错误在哪}，\textbf{简单说明如何修改}
+  \item \textbf{不需要写出改正后的完整代码}
+  \item 助教原话："就看那个代码里面写的什么…至少在助教看来有三个错误，让你们挑两个"
+\end{itemize}
+\end{exambox}
+
+\begin{tipbox}[可能涉及的概念错误类型]
+根据课程内容推测，代码改错题可能涉及：
+\begin{itemize}
+  \item 激活函数使用错误（如分类输出层未用 Softmax）
+  \item 损失函数选择错误（如二分类用了 MSE 而非交叉熵）
+  \item 梯度更新方向或符号错误
+  \item 数据归一化/标准化遗漏
+  \item 训练与测试时行为不一致（如 Dropout 未关闭）
+  \item 特征提取流程不一致
+\end{itemize}
+\end{tipbox}
+
+% ============================================================
+%  复习优先级总表
+% ============================================================
+\section{附录B：复习优先级总表}
+
+\begin{table}[H]
+\centering
+\caption{各章节考试优先级（基于录音分析）}
+\label{tab:priority}
+\small
+\begin{tabularx}{\textwidth}{c>{\raggedright\arraybackslash}p{2.5cm}l>{\raggedright\arraybackslash}X}
+\toprule
+\textbf{优先级} & \textbf{章节} & \textbf{学时} & \textbf{考试重点（录音标注）} \\
+\midrule
+★★★ & Ch4 非线性模型 & 5h & BP 算法（单独出题）；QDF 会考；核函数只考概念 \\
+★★★ & Ch5 统计决策 & 6h & 贝叶斯判别肯定考；K-NN \& Parzen 窗都会考 \\
+★★★ & Ch6 决策树 & 2h & 三种划分准则肯定考（ID3/C4.5/CART）；剪枝概念 \\
+★★★ & Ch7 集成学习 & 2h & 只有 AdaBoost 考 \\
+★★★ & Ch8 聚类 & 4h & K-means \& GMM 重点，会出一题 \\
+★★★ & Ch10 降维 & 4h & PCA \& LDA 重点；LBP/SIFT 特征考一个 \\
+\cmidrule{2-4}
+★★ & Ch3 线性模型 & 5h & LDA、SVM、Logistic 回归（常规重点） \\
+★★ & Ch11 深度学习 & 8h & Transformer；给示例，读题就会做 \\
+\cmidrule{2-4}
+★ & Ch1 绪论 & 3h & 基础概念 \\
+★ & Ch2 模型评估 & 3h & 常规考点 \\
+★ & Ch9 半监督 & 2h & 概念了解即可 \\
+★ & Ch12 前沿 & 2h & 大纲了解 \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\vspace{1cm}
+
+\begin{table}[H]
+\centering
+\caption{明确不考的内容（来自录音）}
+\label{tab:notest}
+\begin{tabularx}{\textwidth}{lX}
+\toprule
+\textbf{内容} & \textbf{说明} \\
+\midrule
+核函数计算 & 只考概念，不考计算 \\
+MLE 参数估计 & 助教说"不一定考"（概率较低） \\
+马尔可夫毯 (Markov blanket) & 原计划考，被张老师否定，不考 \\
+集成学习中 AdaBoost 以外的方法 & Bagging、随机森林、GBDT、Stacking 均不考 \\
+层次聚类 & 不考 \\
+DBSCAN / 谱聚类 & 未提及（大概率不考） \\
+流形学习 (Manifold Learning) & "已经被时代抛弃了"，不考 \\
+特征选择（过滤/包裹/嵌入） & 不考 \\
+深度学习超参数细节 & 不考具体参数 \\
+推导证明题 & 不考 \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+% ============================================================
+%  复习策略建议
+% ============================================================
+\section{附录C：复习策略建议}
+
+\begin{tipbox}[推荐复习顺序（按投入产出比）]
+\begin{enumerate}
+  \item \textbf{第5章 贝叶斯判别}（肯定考，概念简单，性价比高）
+  \item \textbf{第6章 决策树}（三种划分准则计算题，必出）
+  \item \textbf{第4章 BP 算法}（单独出题，必有计算）
+  \item \textbf{第7章 AdaBoost}（唯一考点，范围窄，容易准备）
+  \item \textbf{第8章 K-means + GMM}（重点，会出一题）
+  \item \textbf{第10章 PCA + LDA}（重点，LDA 与 Ch3 重复可一起复习）
+  \item \textbf{第11章 Transformer}（给示例，送分题）
+  \item \textbf{第3章 线性模型}（常规重点，量大但稳妥）
+  \item \textbf{第1--2章}（概念为主，快速过）
+  \item \textbf{第9、12章}（了解性复习即可）
+\end{enumerate}
+\end{tipbox}
+
+\begin{warnbox}[关键提醒]
+\begin{itemize}
+  \item \textbf{作业题是最佳模拟题}：助教原话"计算题就看作业，作业长什么样子考题就长什么样子"
+  \item \textbf{不要花时间在推导证明上}：明确不考
+  \item \textbf{不要花时间在已标注"不考"的内容上}：如流形学习、层次聚类、特征选择等
+  \item \textbf{深度学习课件不可靠}：助教自己说课件乱，建议用其他资料（如西瓜书第5--7章、花书相关章节）学习 Transformer
+  \item \textbf{所有考题在划的范围内}：助教反复强调"一定都在助教画的范围内，没有例外"
+\end{itemize}
+\end{warnbox}
+
+\end{document}

@@ -1,0 +1,516 @@
+% ============================================================
+%  模式识别作业 — 集成学习
+% ============================================================
+\documentclass[UTF8,a4paper,12pt]{ctexart}
+
+% ---------- 页面布局 ----------
+\usepackage[top=2.5cm, bottom=2.5cm, left=2.5cm, right=2.5cm]{geometry}
+
+% ---------- 数学与公式 ----------
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{mathtools}
+
+% ---------- 表格 ----------
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{array}
+\usepackage{multirow}
+\usepackage{makecell}
+
+% ---------- 图形 ----------
+\usepackage{graphicx}
+\usepackage{tikz}
+\usepackage{float}
+
+% ---------- 颜色与框 ----------
+\usepackage{xcolor}
+\usepackage{tcolorbox}
+\tcbuselibrary{skins, breakable}
+
+% ---------- 超链接 ----------
+\usepackage[colorlinks=true, linkcolor=blue, urlcolor=cyan]{hyperref}
+
+% ---------- 列表 ----------
+\usepackage{enumitem}
+\setlist{nosep, leftmargin=*}
+
+% ---------- 页眉页脚 ----------
+\usepackage{fancyhdr}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small 模式识别作业·集成学习}
+\fancyhead[R]{\small }
+\fancyfoot[C]{\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+
+% ---------- 代码 ----------
+\usepackage{listings}
+\definecolor{codebg}{RGB}{245,245,245}
+\lstset{
+  basicstyle=\small\ttfamily,
+  backgroundcolor=\color{codebg},
+  frame=single,
+  breaklines=true,
+  numbers=left,
+  numberstyle=\tiny,
+  commentstyle=\color{gray},
+  keywordstyle=\color{blue},
+  stringstyle=\color{red},
+}
+
+% ---------- 自定义命令 ----------
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\E}{\mathbb{E}}
+\newcommand{\argmax}{\arg\max}
+\newcommand{\argmin}{\arg\min}
+\newcommand{\bx}{\boldsymbol{x}}
+\newcommand{\bw}{\boldsymbol{w}}
+\newcommand{\btheta}{\boldsymbol{\theta}}
+\DeclareMathOperator{\sign}{sign}
+
+% ---------- 中文字体设置 ----------
+\setCJKmainfont{SimSun}[BoldFont=SimHei, ItalicFont=KaiTi]
+\setCJKsansfont{Microsoft YaHei}
+\setCJKmonofont{SimHei}
+
+\begin{document}
+
+\begin{center}
+{\LARGE\bfseries 模式识别作业 — 集成学习}
+\end{center}
+\vspace{1cm}
+
+\section{题目一：Bagging 与 Boosting 的对比}
+
+Bagging（Bootstrap Aggregating）和 Boosting 是两类最重要的集成学习方法，它们通过不同的策略组合多个基学习器来提升整体性能。下面从五个维度进行详细对比。
+
+\subsection{样本选择}
+
+\begin{itemize}
+    \item \textbf{Bagging}：采用自助采样法（Bootstrap sampling），从原始训练集中有放回地随机抽取 $m$ 个样本（$m$ 为原始训练集大小），形成 $T$ 个不同的训练子集。每个基学习器在其对应的自助样本上独立训练。由于是有放回抽样，每个训练子集中约包含原始数据集 $63.2\%$ 的样本（因为 $(1-1/m)^m \to 1/e \approx 0.368$ 的样本未被抽中），未被抽中的样本可用作袋外估计（Out-of-Bag estimation）。
+    \item \textbf{Boosting}：每一轮迭代使用全部训练样本，但根据上一轮基学习器的分类结果调整样本的权重分布。初始时所有样本权重相等，之后每一轮增加被错误分类样本的权重，使后续基学习器更"关注"这些困难样本。各轮训练集是相同的，但样本的"重要性"不同。
+\end{itemize}
+
+\subsection{样本权重}
+
+\begin{itemize}
+    \item \textbf{Bagging}：所有训练样本在每一轮中具有相同的权重（均匀分布），不根据分类结果调整样本权重。
+    \item \textbf{Boosting}：样本权重随着迭代轮次动态调整。以 AdaBoost 为例，第 $t$ 轮样本权重分布为 $D_t$，被上一轮弱分类器错误分类的样本在下一轮中获得更大的权重，而正确分类的样本权重减小。权重更新公式为：
+    \begin{equation}
+        D_{t+1}(i) = \frac{D_t(i) \cdot \exp(-\alpha_t y_i h_t(x_i))}{Z_t}
+    \end{equation}
+    其中 $Z_t$ 为规范化因子。
+\end{itemize}
+
+\subsection{预测函数}
+
+\begin{itemize}
+    \item \textbf{Bagging}：对 $T$ 个基学习器的预测结果采用\textbf{简单平均投票}（分类任务为多数投票，回归任务为简单平均）。每个基学习器具有相同的投票权重，即：
+    \begin{equation}
+        H(x) = \argmax_{y} \sum_{t=1}^{T} \mathbb{I}(h_t(x) = y)
+    \end{equation}
+    \item \textbf{Boosting}：采用\textbf{加权投票}策略。每个基学习器根据其分类性能（错误率）被赋予不同的权重 $\alpha_t$，最终预测为加权投票结果：
+    \begin{equation}
+        H(x) = \sign\left( \sum_{t=1}^{T} \alpha_t h_t(x) \right)
+    \end{equation}
+\end{itemize}
+
+\subsection{并行计算}
+
+\begin{itemize}
+    \item \textbf{Bagging}：各基学习器之间\textbf{完全独立}，没有依赖关系。因此所有基学习器可以完全并行地训练和预测，非常适合于大规模并行计算环境。
+    \item \textbf{Boosting}：基学习器之间\textbf{严格串行}。第 $t+1$ 个基学习器的训练依赖于第 $t$ 个基学习器的分类结果（通过样本权重分布 $D_t$ 传递）。这种串行依赖使得 Boosting 无法并行化训练过程。
+\end{itemize}
+
+\subsection{偏差-方差}
+
+\begin{itemize}
+    \item \textbf{Bagging}：主要\textbf{降低方差}而不显著影响偏差。由于各个基学习器在不同的自助样本上独立训练，它们之间的差异性较大，通过平均可以有效地平滑个体预测的波动（方差）。因此 Bagging 对不稳定的学习器（如决策树、神经网络）效果尤为显著。原始基学习器的偏差约等于集成后的偏差。
+    \item \textbf{Boosting}：同时\textbf{降低偏差和方差}，但以降低偏差为主。AdaBoost 通过序贯地关注被错误分类的样本，逐步修正模型的系统偏差，因此即便使用很简单的弱学习器（如决策树桩），也能获得很低的偏差。同时，Boosting 在一定程度上也能降低方差，尤其是在迭代轮数较大时可能导致过拟合（但在实践中 AdaBoost 表现出较好的泛化能力）。
+\end{itemize}
+
+\begin{table}[H]
+\centering
+\caption{Bagging 与 Boosting 对比总结}
+\label{tab:bagging_boosting}
+\begin{tabular}{p{3cm}p{5.5cm}p{5.5cm}}
+\toprule
+\textbf{对比维度} & \textbf{Bagging} & \textbf{Boosting} \\
+\midrule
+样本选择 & 有放回自助采样，各轮训练子集不同 & 使用全部样本，通过权重调整分布 \\
+\hline
+样本权重 & 均匀分布，不调整 & 动态调整，错误样本权重增大 \\
+\hline
+预测函数 & 简单平均/多数投票，等权重 & 加权投票，权重 $\alpha_t$ 与错误率相关 \\
+\hline
+并行计算 & 完全并行（各基学习器独立） & 严格串行（依赖前一轮结果） \\
+\hline
+偏差-方差 & 主要降低方差，偏差基本不变 & 主要降低偏差，兼顾降低方差 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+
+% ============================================================
+\section{题目二：Bagging、随机子空间与随机森林}
+
+\subsection{基本定义}
+
+\begin{itemize}
+    \item \textbf{Bagging（Bootstrap Aggregating）}：通过对原始训练集进行有放回自助采样（Bootstrap）生成多个训练子集，在每个子集上独立训练基学习器，最后通过投票（分类）/ 平均（回归）进行集成。Bagging 仅从"样本空间"引入多样性。
+    
+    \item \textbf{随机子空间（Random Subspace）}：在每次训练基学习器时，从全部 $d$ 个特征中随机选取 $k$（$k < d$）个特征子集来训练，基学习器在不同特征子空间上学习。随机子空间仅从"特征空间"引入多样性。
+    
+    \item \textbf{随机森林（Random Forest）}：以决策树为基学习器，在 Bagging 的基础上进一步引入随机特征选择。在每棵决策树的每个分裂节点，先从全部特征中随机选取一个特征子集（通常大小为 $\sqrt{d}$ 或 $\log_2 d$），然后在该子集中选择最优分裂特征。随机森林同时从"样本空间"和"特征空间"两个层面引入随机性。
+\end{itemize}
+
+\subsection{区别与关系}
+
+\subsubsection{核心区别}
+
+\begin{enumerate}
+    \item \textbf{多样性来源}：
+    \begin{itemize}
+        \item Bagging：仅通过样本扰动（Bootstrap）引入多样性。
+        \item 随机子空间：仅通过属性扰动（特征采样）引入多样性。
+        \item 随机森林：同时通过样本扰动（Bootstrap）和属性扰动（节点级特征采样）引入双重多样性。
+    \end{itemize}
+    
+    \item \textbf{基学习器类型}：
+    \begin{itemize}
+        \item Bagging：对任意基学习器通用（决策树、神经网络等均可），但常用决策树。
+        \item 随机子空间：对任意基学习器通用，尤其适合高维小样本问题。
+        \item 随机森林：专门针对决策树设计，其随机特征选择嵌入在决策树的生长过程中。
+    \end{itemize}
+    
+    \item \textbf{特征采样粒度}：
+    \begin{itemize}
+        \item 随机子空间：在整个训练阶段固定使用同样的特征子集（全局特征采样）。
+        \item 随机森林：在每个树节点分裂时动态进行特征采样（局部特征采样），每棵树的不同节点可能使用不同的特征子集。
+    \end{itemize}
+\end{enumerate}
+
+\subsubsection{递进关系}
+
+三者之间体现了集成学习中多样性引入策略的逐步演进：
+
+\begin{center}
+\begin{tikzpicture}[node distance=2cm, auto]
+    \node[draw, rectangle, rounded corners, fill=blue!10] (bagging) {Bagging\\（样本扰动）};
+    \node[draw, rectangle, rounded corners, fill=green!10, right=of bagging, xshift=1cm] (subspace) {随机子空间\\（属性扰动）};
+    \node[draw, rectangle, rounded corners, fill=red!10, below=of bagging, yshift=-1cm, xshift=2.5cm] (rf) {随机森林\\（样本扰动 + 属性扰动）};
+    \draw[->, thick] (bagging) -- node[above, sloped] {结合} (rf);
+    \draw[->, thick] (subspace) -- node[above, sloped] {结合} (rf);
+\end{tikzpicture}
+\end{center}
+
+\textbf{随机森林} = \textbf{Bagging}（Bootstrap 样本采样）$+$ \textbf{随机子空间思想}（节点级特征采样）$+$ \textbf{决策树}。它在继承 Bagging 降低方差能力的同时，通过属性扰动进一步降低了树之间的相关性，使方差降低更为显著，提升了泛化性能。
+
+\subsection{泛化性能比较}
+
+\begin{itemize}
+    \item \textbf{Bagging}：主要对不稳定的基学习器（高方差）有效，对稳定学习器（如 $k$-NN、朴素贝叶斯）提升有限。
+    \item \textbf{随机子空间}：在特征维度远大于样本数（$d \gg n$）的场景下特别有效，如基因表达数据分析。
+    \item \textbf{随机森林}：代表了三者中最优的泛化性能，在许多实际任务中与 Boosting 并列为最常用的集成方法。其"样本+属性"的双重随机性使得它在不剪枝的情况下也不易过拟合。
+\end{itemize}
+
+
+% ============================================================
+\section{题目三：AdaBoost 算法的数学原理}
+
+\subsection{规范化因子 $Z_t$ 与加权错误率上界的关系}
+
+设第 $t$ 轮的样本权重分布为 $D_t$，弱分类器 $h_t$ 的加权错误率为：
+\begin{equation}
+    \varepsilon_t = P_{i \sim D_t}\big(h_t(x_i) \neq y_i\big) = \sum_{i=1}^{m} D_t(i) \cdot \mathbb{I}\big(h_t(x_i) \neq y_i\big)
+\end{equation}
+
+规范化因子 $Z_t$ 定义为：
+\begin{equation}
+    Z_t = \sum_{i=1}^{m} D_t(i) \cdot \exp\big(-\alpha_t y_i h_t(x_i)\big)
+\end{equation}
+
+其中 $\alpha_t = \frac{1}{2}\ln\frac{1-\varepsilon_t}{\varepsilon_t}$ 为第 $t$ 个弱分类器的权重。
+
+利用指数损失函数，AdaBoost 最小化的是指数损失 $\sum_{i=1}^{m} \exp\big(-y_i f(x_i)\big)$，其中 $f(x) = \sum_{t=1}^{T} \alpha_t h_t(x)$。
+
+\textbf{关键关系}：可以证明：
+\begin{equation}
+    Z_t = 2\sqrt{\varepsilon_t (1-\varepsilon_t)}
+\end{equation}
+
+进一步地，最终集成分类器的训练错误率满足上界：
+\begin{equation}
+    \frac{1}{m} \sum_{i=1}^{m} \mathbb{I}\big(H(x_i) \neq y_i\big) \leq \prod_{t=1}^{T} Z_t
+\end{equation}
+
+由于 $\varepsilon_t < 0.5$（弱分类器优于随机猜测），$Z_t = 2\sqrt{\varepsilon_t(1-\varepsilon_t)} < 1$，因此 $\prod_{t=1}^{T} Z_t$ 随 $T$ 增大而指数级减小，训练错误率的上界指数级下降至零。
+
+\subsection{弱分类器权重 $\alpha_t$ 的计算原理}
+
+$\alpha_t$ 的计算基于指数损失函数的最小化原则。在第 $t$ 轮迭代中，我们希望找到最优的 $\alpha_t$ 来最小化指数损失：
+
+\begin{equation}
+    \alpha_t = \argmin_{\alpha} \sum_{i=1}^{m} D_t(i) \cdot \exp\big(-\alpha y_i h_t(x_i)\big)
+\end{equation}
+
+将正确分类和错误分类分开：
+\begin{align}
+    \sum_{i=1}^{m} D_t(i) \cdot e^{-\alpha y_i h_t(x_i)} &= \sum_{y_i = h_t(x_i)} D_t(i) \cdot e^{-\alpha} + \sum_{y_i \neq h_t(x_i)} D_t(i) \cdot e^{\alpha} \\
+    &= (1-\varepsilon_t) e^{-\alpha} + \varepsilon_t e^{\alpha}
+\end{align}
+
+对 $\alpha$ 求导并令导数为零：
+\begin{equation}
+    \frac{\partial}{\partial \alpha}\big[(1-\varepsilon_t)e^{-\alpha} + \varepsilon_t e^{\alpha}\big] = -(1-\varepsilon_t)e^{-\alpha} + \varepsilon_t e^{\alpha} = 0
+\end{equation}
+
+解得：
+\begin{equation}
+    \varepsilon_t e^{\alpha} = (1-\varepsilon_t) e^{-\alpha} \quad\Rightarrow\quad e^{2\alpha} = \frac{1-\varepsilon_t}{\varepsilon_t} \quad\Rightarrow\quad \boxed{\alpha_t = \frac{1}{2} \ln \frac{1-\varepsilon_t}{\varepsilon_t}}
+\end{equation}
+
+\textbf{性质分析}：
+\begin{itemize}
+    \item 当 $\varepsilon_t \to 0$（分类器完全正确），$\alpha_t \to +\infty$，该弱分类器获得极大的投票权。
+    \item 当 $\varepsilon_t = 0.5$（随机猜测），$\alpha_t = 0$，该弱分类器无投票权。
+    \item 当 $\varepsilon_t \to 1$（完全错误），$\alpha_t \to -\infty$，但实际中要求 $\varepsilon_t < 0.5$。
+    \item 分类错误率越小，$\alpha_t$ 越大，该弱分类器在最终集成中的话语权越强。
+\end{itemize}
+
+\subsection{样本权重调整的原理和过程}
+
+样本权重的调整也是基于指数损失最小化的前向分步加法模型。更新规则为：
+
+\begin{equation}
+    D_{t+1}(i) = \frac{D_t(i) \cdot \exp\big(-\alpha_t y_i h_t(x_i)\big)}{Z_t}
+\end{equation}
+
+其中 $Z_t$ 是规范化因子，确保 $D_{t+1}$ 是一个概率分布（$\sum_i D_{t+1}(i)=1$）。
+
+\textbf{原理分析}：
+
+当 $y_i = h_t(x_i)$（预测正确）时，$y_i h_t(x_i) = +1$，$D_{t+1}(i) \propto D_t(i) \cdot e^{-\alpha_t}$。由于 $\alpha_t > 0$，$e^{-\alpha_t} < 1$，正确分类的样本权重减小。
+
+当 $y_i \neq h_t(x_i)$（预测错误）时，$y_i h_t(x_i) = -1$，$D_{t+1}(i) \propto D_t(i) \cdot e^{\alpha_t}$。由于 $\alpha_t > 0$，$e^{\alpha_t} > 1$，错误分类的样本权重增大。
+
+\textbf{完整过程}：
+
+\begin{enumerate}
+    \item \textbf{初始化}：$D_1(i) = 1/m$（$i=1,\ldots,m$），所有样本等权重。
+    \item \textbf{第 $t$ 轮迭代}：
+    \begin{enumerate}
+        \item 在当前分布 $D_t$ 上训练弱分类器 $h_t$；
+        \item 计算加权错误率 $\varepsilon_t = \sum_i D_t(i) \cdot \mathbb{I}(h_t(x_i) \neq y_i)$；
+        \item 计算权重 $\alpha_t = \frac{1}{2} \ln\frac{1-\varepsilon_t}{\varepsilon_t}$；
+        \item 更新分布：$D_{t+1}(i) = D_t(i) \cdot \exp(-\alpha_t y_i h_t(x_i)) / Z_t$。
+    \end{enumerate}
+    \item \textbf{重复}直到达到预设轮数 $T$。
+    \item \textbf{输出}：$H(x) = \sign(\sum_{t=1}^{T} \alpha_t h_t(x))$。
+\end{enumerate}
+
+\textbf{直观理解}：被前一轮弱分类器分错的样本在下一轮中获得更高的"关注度"，迫使后续弱分类器集中精力处理这些困难样本，从而序贯地提升整体分类性能。
+
+
+% ============================================================
+\section{题目四：编程实验 — USPS 数据集上的集成学习}
+
+\subsection{实验设置}
+
+实验在 USPS（US Postal Service）手写数字数据集上进行。该数据集包含 0--9 共 10 类手写数字图像，每幅图像为 $16 \times 16$ 像素的灰度图（256 维特征）。
+
+\textbf{数据划分}：随机留出 20\% 作为测试集，剩余 80\% 作为训练集。
+
+\textbf{基分类器}（共 5 个）：
+\begin{enumerate}
+    \item 线性分类器（Logistic Regression）
+    \item 二次判别函数（Quadratic Discriminant Function, QDF）
+    \item 决策树（CART 算法）
+    \item 多层感知机 MLP\textsubscript{1}（较小隐层）
+    \item 多层感知机 MLP\textsubscript{2}（较大隐层）
+\end{enumerate}
+
+\subsection{单个分类器性能}
+
+首先在训练集上训练 5 个基分类器，在测试集上评估各自的分类准确率。
+
+\begin{table}[H]
+\centering
+\caption{各基分类器在测试集上的准确率}
+\label{tab:single_perf}
+\begin{tabular}{lcc}
+\toprule
+\textbf{分类器} & \textbf{准确率 (\%)} & \textbf{参数} \\
+\midrule
+Logistic Regression & 94.57 & $C=1.0$, multinomial \\
+QDF (Quadratic Discriminant) & 94.25 & reg\_param=0.1 \\
+Decision Tree (CART) & 86.99 & max\_depth=10 \\
+MLP\textsubscript{1} (hidden=64) & 95.43 & activation=ReLU \\
+MLP\textsubscript{2} (hidden=128,64) & 96.40 & activation=ReLU \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{实验一：5 个分类器集成}
+
+\subsubsection{简单平均法}
+
+对 5 个基分类器的后验概率输出进行简单算术平均：
+\begin{equation}
+    \hat{y} = \argmax_k \frac{1}{5} \sum_{j=1}^{5} P_j(k \mid x)
+\end{equation}
+
+% --- 5 分类器简单平均法结果 ---
+\begin{table}[H]
+\centering
+\caption{简单平均法集成结果（5 个分类器）}
+\label{tab:avg5}
+\begin{tabular}{lc}
+\toprule
+\textbf{方法} & \textbf{准确率 (\%)} \\
+\midrule
+简单平均（5 分类器） & 96.45 \\
+最佳单分类器（MLP\textsubscript{2}） & 96.40 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsubsection{加权平均法（Stacking 学习权值）}
+
+采用 Stacking（堆叠泛化）方法学习各基分类器的最优组合权重。具体做法：将 5 个基分类器的输出（后验概率或预测标签）作为元特征，在验证集上训练一个元学习器（通常为 Logistic Regression）来学习加权组合，然后在测试集上评估。
+
+% --- 5 分类器 Stacking 结果 ---
+\begin{table}[H]
+\centering
+\caption{Stacking 加权平均法集成结果（5 个分类器）}
+\label{tab:stack5}
+\begin{tabular}{lc}
+\toprule
+\textbf{方法} & \textbf{准确率 (\%)} \\
+\midrule
+Stacking 加权（5 分类器） & 96.88 \\
+简单平均（5 分类器） & 96.45 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{实验二：基于 Double Fault 度量选择最优 3 分类器集成}
+
+\subsubsection{Double Fault 度量}
+
+Double Fault 度量衡量两个分类器同时分类错误的联合概率。对于分类器 $C_i$ 和 $C_j$，在 $N$ 个样本上的 Double Fault 定义为：
+\begin{equation}
+    DF_{ij} = \frac{N^{00}}{N}
+\end{equation}
+其中 $N^{00}$ 表示两个分类器同时分类错误的样本数量。Double Fault 值越低，表示两个分类器同时出错的概率越小，互补性越强。
+
+通过穷举搜索所有 $C_5^3 = 10$ 个可能的三分类器组合，计算每个组合的平均 Double Fault，选择两两 Double Fault 均值最小的组合作为互补性最好的 3 个分类器集合。
+
+\begin{table}[H]
+\centering
+\caption{Double Fault 度量矩阵（训练集）}
+\label{tab:df}
+\begin{tabular}{lccccc}
+\toprule
+& LR & QDF & CART & MLP\textsubscript{1} & MLP\textsubscript{2} \\
+\midrule
+LR      & 0.0000 & 0.0081 & 0.0069 & 0.0116 & 0.0015 \\
+QDF     & 0.0081 & 0.0000 & 0.0082 & 0.0097 & 0.0012 \\
+CART    & 0.0069 & 0.0082 & 0.0000 & 0.0090 & 0.0015 \\
+MLP\textsubscript{1} & 0.0116 & 0.0097 & 0.0090 & 0.0000 & 0.0016 \\
+MLP\textsubscript{2} & 0.0015 & 0.0012 & 0.0015 & 0.0016 & 0.0000 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+对全部 $C_5^3 = 10$ 个三分类器组合计算平均 Double Fault，结果如表~\ref{tab:df_combos} 所示。最优组合为 \{LR, CART, MLP\textsubscript{2}\}，平均 Double Fault 为 0.0033，表明这三个分类器同时出错的概率最低，互补性最强。
+
+\begin{table}[H]
+\centering
+\caption{三分类器组合的平均 Double Fault（训练集）}
+\label{tab:df_combos}
+\begin{tabular}{lcc}
+\toprule
+\textbf{分类器组合} & \textbf{平均 DF} & \textbf{排名} \\
+\midrule
+\{LR, CART, MLP\textsubscript{2}\} & 0.0033 & 1 \\
+\{LR, QDF, MLP\textsubscript{2}\} & 0.0036 & 2 \\
+\{QDF, CART, MLP\textsubscript{2}\} & 0.0036 & 2 \\
+\{CART, MLP\textsubscript{1}, MLP\textsubscript{2}\} & 0.0040 & 4 \\
+\{QDF, MLP\textsubscript{1}, MLP\textsubscript{2}\} & 0.0042 & 5 \\
+\{LR, MLP\textsubscript{1}, MLP\textsubscript{2}\} & 0.0049 & 6 \\
+\{LR, QDF, CART\} & 0.0077 & 7 \\
+\{QDF, CART, MLP\textsubscript{1}\} & 0.0090 & 8 \\
+\{LR, CART, MLP\textsubscript{1}\} & 0.0091 & 9 \\
+\{LR, QDF, MLP\textsubscript{1}\} & 0.0098 & 10 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[H]
+\centering
+\caption{最优 3 分类器组合的集成性能}
+\label{tab:best3}
+\begin{tabular}{lcc}
+\toprule
+\textbf{方法} & \textbf{分类器组合} & \textbf{准确率 (\%)} \\
+\midrule
+简单平均（3 分类器） & LR + CART + MLP\textsubscript{2} & 96.34 \\
+Stacking 加权（3 分类器） & LR + CART + MLP\textsubscript{2} & 96.51 \\
+简单平均（5 分类器） & 全部 5 个 & 96.45 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{结果分析}
+
+\subsubsection{单个分类器性能分析}
+
+从表~\ref{tab:single_perf} 可以看出，五个基分类器在 USPS 数据集上表现各异：
+\begin{itemize}
+    \item \textbf{MLP\textsubscript{2}（96.40\%）}和\textbf{MLP\textsubscript{1}（95.43\%）}表现最佳，体现了深度神经网络在图像识别任务上的强大拟合能力。MLP\textsubscript{2} 的双隐层结构（128-64）相对于 MLP\textsubscript{1} 的浅层结构（64），能够学习到更丰富的层次化特征表示。
+    \item \textbf{Logistic Regression（94.57\%）}作为一个简单的线性模型，在 USPS 数据集上表现不俗，说明该数据集中存在较为明显的线性可分结构。
+    \item \textbf{QDF（94.25\%）}利用二阶统计信息进行判别，在正则化（$\text{reg\_param}=0.1$）后同样取得了良好的分类效果。
+    \item \textbf{CART 决策树（86.99\%）}的准确率明显低于其他分类器，这是因为单棵决策树容易过拟合且对高维数据的表达能力受限。
+\end{itemize}
+
+\subsubsection{集成学习效果分析}
+
+\textbf{5 分类器集成结果}（表~\ref{tab:avg5}、表~\ref{tab:stack5}）：
+\begin{itemize}
+    \item \textbf{简单平均法（96.45\%）}超越了最佳单分类器 MLP\textsubscript{2}（96.40\%），验证了集成学习通过组合多个弱相关分类器可以有效降低泛化误差的理论预期。
+    \item \textbf{Stacking 加权平均法（96.88\%）}进一步提升了性能，比简单平均法高出 0.43 个百分点，表明通过学习最优组合权值可以更有效地利用不同分类器的互补信息。Stacking 的元学习器（Logistic Regression）能够识别哪些基分类器在哪些样本上更可靠，从而实现自适应加权。
+\end{itemize}
+
+\textbf{Double Fault 分析与最优 3 分类器选择}：
+\begin{itemize}
+    \item 从 Double Fault 矩阵（表~\ref{tab:df}）可以看出，MLP\textsubscript{2} 与其他所有分类器的 Double Fault 值都很低（0.0012--0.0016），这是因为 MLP\textsubscript{2} 本身的分类错误率极低，自然同时出错的概率就小。
+    \item MLP\textsubscript{1} 与其他分类器的 Double Fault 值较高（0.0090--0.0116），表明它倾向于在与他人不同的样本上犯错。
+    \item 通过穷举所有 10 种三分类器组合（表~\ref{tab:df_combos}），最优组合为 \{\textbf{LR, CART, MLP\textsubscript{2}}\}（平均 DF = 0.0033）。值得注意的是，QDF 在单分类器中排名第二，但并未进入最优三组合，这说明原始准确率高的分类器组合在一起未必互补性最强。
+\end{itemize}
+
+\textbf{3 分类器集成 vs 5 分类器集成}（表~\ref{tab:best3}）：
+\begin{itemize}
+    \item 最优 3 分类器的简单平均（96.34\%）略低于 5 分类器的简单平均（96.45\%），但差距仅为 0.11 个百分点，说明 3 个互补性强的分类器可以达到接近 5 个分类器的集成效果。
+    \item 最优 3 分类器的 Stacking 加权（96.51\%）同样略低于 5 分类器的 Stacking（96.88\%），但与简单平均相比仍有提升。
+\end{itemize}
+
+\subsubsection{总体结论}
+
+本实验验证了以下集成学习核心结论：
+\begin{enumerate}
+    \item \textbf{集成学习有效性}：简单平均法可以稳定地超越最佳单分类器，特别是当基分类器之间存在差异时。
+    \item \textbf{Stacking 优势}：通过学习权重的加权平均法相比简单平均法具有一致的性能提升，但代价是额外的训练开销。
+    \item \textbf{分类器互补性}：Double Fault 度量能够有效衡量分类器的互补程度。选择互补性强的少量分类器可以达到接近全体集成的效果，这在计算资源受限场景下具有重要实践意义。
+    \item \textbf{多样性-准确性权衡}：集成学习不仅需要考虑基分类器的个体准确性，还需要考虑它们之间的多样性。CART 虽然单分类器准确率最低，但由于其与其他分类器的决策边界差异大，能够在集成中提供有价值的互补信息。
+\end{enumerate}
+
+
+% ============================================================
+\section*{附录：源代码}
+
+本作业的完整 Python 源代码见附件，运行环境为 Python 3.x，依赖库包括 numpy, scipy, scikit-learn, pandas 等。代码包含详细注释，覆盖全部实验流程。
+
+\lstinputlisting[language=Python, caption={集成学习实验完整代码}, label={lst:code}, basicstyle=\footnotesize\ttfamily]{ensemble_experiment.py}
+
+\end{document}
