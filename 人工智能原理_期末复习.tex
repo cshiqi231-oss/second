@@ -1,0 +1,406 @@
+\documentclass[12pt,a4paper]{ctexart}
+
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{geometry}
+\usepackage{booktabs}
+\usepackage{enumitem}
+\usepackage{hyperref}
+
+\geometry{left=1.8cm,right=1.8cm,top=1.8cm,bottom=1.8cm}
+\setlist{nosep,leftmargin=*}
+
+\title{\heiti\Large 人工智能原理 --- 期末复习资料}
+\author{}
+\date{2026年6月}
+
+\begin{document}
+\maketitle
+
+\begin{center}
+\small 基于授课PPT（第2--14章 + 习题课）整理。\textbf{不考第15章（样例学习）}。\\
+考试：2026年6月18日（周四）10:25--12:00，教三楼304，闭卷，95分钟。
+\end{center}
+
+\vspace{4pt}\hrule\vspace{4pt}
+
+\section*{考试题型}
+
+\begin{center}
+\begin{tabular}{cccc}
+\toprule
+题型 & 题数 & 分值 & 说明 \\
+\midrule
+单选 & 9 & $3\times 9=27$ & 基础概念 \\
+判断 & 6 & $3\times 6=18$ & 概念辨析 \\
+综合题 & 3 & 55 & \textbf{模块二+三（第7--12章）是重点} \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\section*{重要性分级}
+
+\begin{center}
+\begin{tabular}{ccl}
+\toprule
+星级 & 章节 & 依据 \\
+\midrule
+★★★ & \textbf{第7--12章（模块二+三）} & 综合题重点；习题课大量演练 \\
+★★ & 第2--6章（模块一）、第13--14章 & 单选/判断为主；有概念辨析题 \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\noindent\textbf{⚠ 第15章不考，无需准备。}
+
+% ============================================================
+\section{模块一：智能体与搜索（第2--6章）★★}
+% ============================================================
+
+\subsection{第2章 智能体 ★★}
+
+\textbf{考察重点}（习题课）：
+\begin{itemize}
+\item PEAS描述框架（Performance, Environment, Actuators, Sensors）
+\item 任务环境类型判断：完全/部分可观测、确定/随机、片段/延续、静态/动态/半动态、离散/连续、单/多智能体
+\item Agent类型区别：简单反射、基于模型、基于目标、基于效用、学习型
+\item \textbf{理性} $\neq$ 全知：``理性行为是取得最佳期望结果的行为''
+\end{itemize}
+
+\textbf{易错点}：
+\begin{itemize}
+\item Agent函数的输入是\textbf{感知序列}，不是单个当前感知
+\item PEAS描述的是任务环境，不是算法设计
+\item \textbf{半动态环境}：环境状态不变，但性能度量随时间变化
+\end{itemize}
+
+\textbf{例题}：对足球/网球/拍卖等任务给出PEAS描述和环境性质分析。
+
+\subsection{第3章 通过搜索进行问题求解 ★★}
+
+\textbf{考察重点}（习题课）：
+\begin{itemize}
+\item 问题形式化：初始状态、动作、转移模型、目标测试、路径代价
+\item 无信息搜索：BFS、DFS、DLS、IDDFS、UCS的完备性/最优性/复杂度
+\item 启发式搜索：贪婪最佳优先、A*（$f = g + h$）
+\item 启发式性质：\textbf{可采纳性}（不高估）、\textbf{一致性}（单调性）
+\end{itemize}
+
+\textbf{易错点}：
+\begin{itemize}
+\item A*与贪婪最佳优先\textbf{不是同一种算法}
+\item 可采纳性不自动保证最优（树搜索可，图搜索需一致性）
+\end{itemize}
+
+\begin{center}
+\begin{tabular}{ccccc}
+\toprule
+算法 & 完备 & 最优 & 时间 & 空间 \\
+\midrule
+BFS & $\checkmark$ & $\checkmark$(等代价) & $O(b^d)$ & $O(b^d)$ \\
+IDS & $\checkmark$ & $\checkmark$(等代价) & $O(b^d)$ & $O(bd)$ \\
+UCS & $\checkmark$ & $\checkmark$ & $O(b^{1+\lfloor C^*/\epsilon\rfloor})$ & 同时间 \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\textbf{例题}：传教士与野人问题——形式化、状态空间图、求解。
+
+\subsection{第4章 复杂环境中的搜索 ★★}
+
+\textbf{考察重点}：
+\begin{itemize}
+\item 局部搜索 vs 系统搜索：不保留路径，只关注解状态，常数内存
+\item 爬山法局限：局部最优、平台、山脊
+\item 模拟退火：以概率 $e^{\Delta E/T}$ 接受差解，$T$ 逐渐下降
+\item 遗传算法、AND-OR搜索、信念状态
+\end{itemize}
+
+\textbf{易错点}：模拟退火\textbf{不是}永远只接受更优状态；AND-OR搜索不是普通单路径搜索。
+
+\subsection{第5章 对抗博弈 ★★}
+
+\textbf{考察重点}：
+\begin{itemize}
+\item 博弈形式化：$S_0$、Player($s$)、Actions($s$)、Result($s,a$)、Terminal-Test($s$)、Utility($s,p$)
+\item \textbf{Minimax}：MAX取最大、MIN取最小
+\item \textbf{$\alpha$-$\beta$剪枝}：$\alpha$=MAX下界，$\beta$=MIN上界
+\item \textbf{Expectiminimax}：机会节点 = 概率加权期望
+\end{itemize}
+
+\textbf{易错点}：机会节点\textbf{不能}简单等同于MIN节点；$\alpha$-$\beta$剪枝效果与展开顺序相关。
+
+\subsection{第6章 约束满足问题 ★★}
+
+\textbf{考察重点}：
+\begin{itemize}
+\item CSP三要素：变量$X$、定义域$D$、约束$C$
+\item 回溯搜索：\textbf{MRV}（选变量）、\textbf{LCV}（选值）、度启发式、前向检验
+\item 约束传播：弧一致性(AC-3)、$k$-相容性
+\item \textbf{MRV vs LCV}：MRV选变量（最小剩余值），LCV选值（最少约束值）
+\end{itemize}
+
+\textbf{易错点}：弧一致性 $\neq$ 问题一定有解；MRV和LCV作用对象不同。
+
+\textbf{例题}：澳大利亚地图着色（三色）= \textbf{18}个解；三元约束$\to$二元约束；5所房子谜题$\to$CSP。
+
+% ============================================================
+\section{模块二：逻辑与推理（第7--9章）★★★}
+% ============================================================
+
+\begin{center}
+\fbox{\textbf{⚠ 综合题重点模块！FOL语句书写和推理练习是必考题。}}
+\end{center}
+
+\subsection{第7章 逻辑Agent ★★★}
+
+\textbf{考察重点}：
+\begin{itemize}
+\item \textbf{KB $\models \alpha$}（语义蕴含）vs 推理算法推出（语法推导）
+\item \textbf{可靠性 (Soundness)}：推出的都正确；\textbf{完备性 (Completeness)}：正确的都能推出
+\item Wumpus世界：TELL/ASK，基于感知更新KB选择行动
+\end{itemize}
+
+\textbf{命题逻辑}：
+\begin{itemize}
+\item 语法：$\neg, \land, \lor, \Rightarrow, \Leftrightarrow$
+\item \textbf{蕴含式的真值}：前件为假则整个蕴含式为\textbf{真}
+\item \textbf{CNF转换}：消去$\Rightarrow$和$\Leftrightarrow$ $\to$ $\neg$内移 $\to$ 分配$\lor$到$\land$
+\item \textbf{归结 (Resolution)}：互补文字消去 $\to$ 导出空子句则$KB\models\alpha$
+\item Horn子句/确定子句 $\to$ 前向/后向链接（线性时间）
+\end{itemize}
+
+\subsection{第8章 一阶逻辑 (FOL) ★★★}
+
+\textbf{考察重点}：
+\begin{itemize}
+\item FOL基本元素：常量、谓词、函数、变量、$\forall$、$\exists$
+\item \textbf{量词顺序}：$\forall x \exists y \neq \exists y \forall x$（不可随意交换！）
+\item 用$\Rightarrow$表达``如果\ldots''，用$\land$表达``存在\ldots''
+\end{itemize}
+
+\textbf{易错点}：$\forall x \exists y$ 与 $\exists y \forall x$ \textbf{含义不同}；类别限制需用谓词明确写出；存在变量可能依赖外层全称变量。
+
+\textbf{例题（必练！）}：用给定符号写出FOL语句：
+\begin{enumerate}[nosep]
+\item Emily要么是外科医生，要么是律师。
+\item Joe是演员，但还有另一个工作。
+\item 所有外科医生都是医生。
+\item Joe没有律师（不是任何律师的客户）。
+\item Emily的老板是律师。
+\item 有个律师的客户全都是医生。
+\item 每个外科医生都有律师。
+\end{enumerate}
+
+\subsection{第9章 一阶逻辑的推理 (FOL Inference) ★★★}
+
+\textbf{考察重点}：
+
+\textbf{合一 (Unification)}：替换 $\theta = \{x/\text{term}, \ldots\}$；MGU（最一般合一子）；Occurs Check：防止 $x/f(x)$。
+
+\textbf{归结证明步骤（必考流程！）}：
+\begin{enumerate}[nosep]
+\item 将KB + 目标否定写成FOL语句
+\item 消去$\Rightarrow$和$\Leftrightarrow$
+\item 将$\neg$内移
+\item \textbf{标准化变量}（不同量词用不同变量名）
+\item \textbf{Skolem化}：存在量词 $\to$ Skolem函数（注意依赖外层$\forall$变量）
+\item 去掉全称量词
+\item 分配$\lor$到$\land$ $\to$ CNF子句
+\item 归结推导空子句
+\end{enumerate}
+
+\textbf{易错点（必看！）}：
+\begin{itemize}
+\item \textbf{Skolem化保持可满足性，不保持逻辑等价性}
+\item 存在变量若在$\forall$作用域内 $\to$ 用\textbf{Skolem函数}，不是简单常量
+\item MGU要同时满足\textbf{所有位置}的约束
+\item 归结证明中加入的是\textbf{目标结论的否定}
+\item 变量名相同\textbf{不一定}表示同一对象 $\to$ 标准化变量避免冲突
+\end{itemize}
+
+% ============================================================
+\section{模块三：知识、规划与不确定性（第10--12章）★★★}
+% ============================================================
+
+\begin{center}
+\fbox{\textbf{⚠ 综合题重点模块！第12章有明确的概率计算题型。}}
+\end{center}
+
+\subsection{第10章 知识表示 ★★★}
+
+\textbf{考察重点}：
+\begin{itemize}
+\item 知识表示 = 支持推理，不是简单存储
+\item \textbf{类别 vs 实例}：``属于某类'' $\neq$ ``是某类的子类''
+\item 类别层次与继承：属性传递，例外情况需额外处理
+\item \textbf{本体 (Ontology)}：组织概念、关系和层次结构
+\item 表达能力 vs 推理复杂度：\textbf{表达能力越强，推理成本可能越高}
+\item 非单调推理：新信息可推翻原有默认结论
+\end{itemize}
+
+\subsection{第11章 自动规划 ★★★}
+
+\textbf{考察重点}：
+
+\textbf{经典规划假设}：离散、确定、静态、完全可观测、单智能体
+
+\textbf{STRIPS表示}：
+\begin{itemize}
+\item 状态 = fluent的合取
+\item 动作 = 前提条件 + 效果
+\item \textbf{Add list}：动作后变为真；\textbf{Delete list}：动作后不再为真
+\end{itemize}
+
+\textbf{状态更新}：
+\[
+\text{Result}(s,a) = (s - \text{Del}(a)) \cup \text{Add}(a)
+\]
+
+\textbf{易错点}：动作只有前提满足时才能执行；未显式改变的fluent保持不变（\textbf{frame assumption}）；不能把目标状态和动作效果混为一谈。
+
+\textbf{考察形式}：提取初始/目标状态、动作集合 $\to$ 写前提和效果 $\to$ 逐步更新状态 $\to$ 判断能否达到目标。
+
+\subsection{第12章 不确定性的量化 ★★★}
+
+\textbf{考察重点}：
+
+\textbf{概率基础}：
+\begin{itemize}
+\item \textbf{贝叶斯公式}：$\displaystyle P(A|B) = \frac{P(B|A)P(A)}{P(B)}$
+\item \textbf{边缘化}：$P(A) = \sum_b P(A, B=b)$
+\item \textbf{归一化}：后验分布必须和为1
+\item \textbf{独立}：$P(A|B) = P(A)$；\textbf{条件独立}：$P(A|B,C) = P(A|C)$
+\end{itemize}
+
+\textbf{易错点（必看！）}：
+\begin{itemize}
+\item $P(A|B)$ 与 $P(A,B)$ \textbf{不是同一概念}
+\item 归一化不是可有可无
+\item 独立 $\neq$ 条件独立
+\item 边缘化时对\textbf{所有可能取值}求和
+\end{itemize}
+
+\textbf{例题}：
+
+\textbf{题1（命题判断）}：
+(1) $P(a|b,c)=P(b|a,c) \Rightarrow P(a|c)=P(b|c)$ — \textbf{真}\\
+(2) $P(a|b,c)=P(a) \Rightarrow P(b|c)=P(b)$ — \textbf{假}\\
+(3) $P(a|b)=P(a) \Rightarrow P(a|b,c)=P(a|c)$ — \textbf{假}
+
+\textbf{题2（联合分布计算）}：已知 Toothache、Cavity、Catch 完全联合分布：
+\begin{center}
+\begin{tabular}{ccc}
+\toprule
+& toothache & $\neg$toothache \\
+\midrule
+cavity, catch      & 0.108 & 0.012 \\
+cavity, $\neg$catch & 0.072 & 0.008 \\
+$\neg$cavity, catch & 0.016 & 0.064 \\
+$\neg$cavity, $\neg$catch & 0.144 & 0.576 \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\begin{itemize}[nosep]
+\item $P(\text{toothache}) = 0.20$
+\item $P(\text{cavity}) = 0.20$
+\item $P(\text{toothache}|\text{cavity}) = 0.60$
+\item $P(\text{cavity}|\text{toothache} \land \text{catch}) = 27/31 \approx 0.871$
+\end{itemize}
+
+% ============================================================
+\section{模块四：概率推理（第13--14章）★★}
+% ============================================================
+
+\subsection{第13章 概率推理（贝叶斯网络）★★}
+
+\textbf{考察重点}：
+
+\textbf{贝叶斯网络}：有向无环图，\textbf{联合分解}：
+$\displaystyle P(x_1,\ldots,x_n) = \prod_i P(x_i|\text{parents}(X_i))$
+
+\textbf{D-分离}——判断条件独立：
+\begin{enumerate}[nosep]
+\item \textbf{串行} ($X\to Y\to Z$)：给定$Y$，$X \perp\!\!\!\perp Z$
+\item \textbf{发散} ($X\leftarrow Y\to Z$)：给定$Y$，$X \perp\!\!\!\perp Z$
+\item \textbf{收敛/V结构} ($X\to Y\leftarrow Z$)：给定$Y$，$X \not\!\perp\!\!\!\perp Z$（explaining away！）
+\end{enumerate}
+
+\textbf{易错点}：V结构中\textbf{未观测}碰撞节点时两端独立；\textbf{观测}后可能相关。
+
+\textbf{警铃网络}：
+\[
+P(B,E,A,J,M) = P(B)P(E)P(A|B,E)P(J|A)P(M|A)
+\]
+
+\subsection{第14章 时间上的概率推理 ★★}
+
+\textbf{考察重点}：
+
+\textbf{HMM}：$X_t$=隐藏状态，$E_t$=观测；\textbf{马尔可夫假设}：$P(X_t|X_{0:t-1}) = P(X_t|X_{t-1})$
+
+\textbf{四类推理}：
+\begin{center}
+\begin{tabular}{cl}
+\toprule
+任务 & 含义 \\
+\midrule
+滤波 (Filtering) & $P(X_t|\mathbf{e}_{1:t})$ 用历史推断当前 \\
+预测 (Prediction) & $P(X_{t+k}|\mathbf{e}_{1:t})$ 推断未来 \\
+平滑 (Smoothing) & $P(X_k|\mathbf{e}_{1:t}), k<t$ 用未来修正过去 \\
+最可能解释 & $\arg\max P(\mathbf{x}_{1:t}|\mathbf{e}_{1:t})$ \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\textbf{滤波递推}：预测（转移模型）$\to$ 更新（传感器模型）$\to$ 归一化
+
+\textbf{易错点}：马尔可夫假设 $\neq$ 状态间独立；递推每步需归一化。
+
+% ============================================================
+\section{习题精选（来自习题课PPT）}
+% ============================================================
+
+\subsection*{Ch2 PEAS} 对足球/网球/拍卖/跳高等8个任务，写PEAS四要素，判断环境性质。
+
+\subsection*{Ch3 传教士与野人} 形式化 + 状态空间图 + 求解。
+
+\subsection*{Ch5 博弈树} 含机会节点的expectiminimax计算 + 叶节点剪枝判断。
+
+\subsection*{Ch6 CSP} 5所房子谜题形式化为CSP并求解；澳大利亚地图着色=18个解。
+
+\subsection*{Ch8 FOL语句 ★★★} 用给定谓词写7条FOL语句（Emily/Joe的职业/客户/老板关系）。
+
+\subsection*{Ch9 归结证明 ★★★} KB+目标否定 $\to$ CNF $\to$ Skolem化 $\to$ 归结 $\to$ 空子句。
+
+\subsection*{Ch12 概率计算 ★★★} 给定联合分布表 $\to$ 边缘/条件/后验概率。
+
+\subsection*{Ch13 变量消元} 警铃网络CPT $\to$ 计算 $P(B|\text{JohnCalls}, \neg\text{MaryCalls})$。
+
+% ============================================================
+\section*{勘误表 (Errata)}
+% ============================================================
+
+本资料基于PPT文本提取和习题课内容整理。若发现与授课内容不符，请在此记录。
+
+\begin{center}
+\begin{tabular}{ccccc}
+\toprule
+编号 & 位置 & 原内容 & 修正 & 备注 \\
+\midrule
+--- & --- & --- & --- & 初版待验证（已根据习题课PPT校准） \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\vspace{10pt}
+
+\begin{center}
+\fbox{
+\begin{minipage}{0.85\textwidth}
+\textbf{备考策略}：单选/判断（45分）——重点复习各章``易错点''；综合题（55分）集中在第7--12章——\textbf{FOL语句书写（Ch8）、归结证明步骤（Ch9）、概率计算（Ch12）}是最高概率出题方向。
+\end{minipage}
+}
+\end{center}
+
+\end{document}
