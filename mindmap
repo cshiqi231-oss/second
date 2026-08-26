@@ -1,0 +1,87 @@
+digraph mindmap {
+	bgcolor="#FAFAFA" fontname="Microsoft YaHei" nodesep=0.4 pad=0.5 rankdir=LR ranksep=0.6 splines=polyline
+	node [fontname="Microsoft YaHei" fontsize=11 shape=box style="filled,rounded"]
+	edge [arrowsize=0.7 color="#888888"]
+	n0 [label=mindmap fillcolor="#4A90D9" fontcolor=white]
+	n1 [label="root((学习方法))" fillcolor="#4A90D9" fontcolor=white]
+	n2 [label="遗忘生态系统" fillcolor="#4A90D9" fontcolor=white]
+	n3 [label="高效能忘记" fillcolor="#4A90D9" fontcolor=white]
+	n4 [label="森林落叶分解" fillcolor="#4A90D9" fontcolor=white]
+	n5 [label="滋养思维土壤" fillcolor="#4A90D9" fontcolor=white]
+	n6 [label="观测者效应" fillcolor="#4A90D9" fontcolor=white]
+	n7 [label="笔记扭曲知识" fillcolor="#4A90D9" fontcolor=white]
+	n8 [label="不记录学习" fillcolor="#4A90D9" fontcolor=white]
+	n9 [label="伪知识风险" fillcolor="#4A90D9" fontcolor=white]
+	n10 [label="艺术品收藏室" fillcolor="#4A90D9" fontcolor=white]
+	n11 [label="刻意干扰" fillcolor="#4A90D9" fontcolor=white]
+	n12 [label="随机重组顺序" fillcolor="#4A90D9" fontcolor=white]
+	n13 [label="嘈杂环境激活" fillcolor="#4A90D9" fontcolor=white]
+	n14 [label="军事战略" fillcolor="#4A90D9" fontcolor=white]
+	n15 [label="诱敌深入" fillcolor="#4A90D9" fontcolor=white]
+	n16 [label="引入错误观念" fillcolor="#4A90D9" fontcolor=white]
+	n17 [label="纠错机制防线" fillcolor="#4A90D9" fontcolor=white]
+	n18 [label="生物共生" fillcolor="#4A90D9" fontcolor=white]
+	n19 [label="毒蛙警示色" fillcolor="#4A90D9" fontcolor=white]
+	n20 [label="边缘性习得" fillcolor="#4A90D9" fontcolor=white]
+	n21 [label="环境信息观察" fillcolor="#4A90D9" fontcolor=white]
+	n22 [label="即兴演奏" fillcolor="#4A90D9" fontcolor=white]
+	n23 [label="情绪谐振" fillcolor="#4A90D9" fontcolor=white]
+	n24 [label="失恋时刻学习" fillcolor="#4A90D9" fontcolor=white]
+	n25 [label="直觉烙印" fillcolor="#4A90D9" fontcolor=white]
+	n26 [label="失败崇拜" fillcolor="#4A90D9" fontcolor=white]
+	n27 [label="自我饥荒" fillcolor="#4A90D9" fontcolor=white]
+	n28 [label="学习祭品" fillcolor="#4A90D9" fontcolor=white]
+	n29 [label="危机融资策略" fillcolor="#4A90D9" fontcolor=white]
+	n30 [label="忏悔学习马拉松" fillcolor="#4A90D9" fontcolor=white]
+	n31 [label="认知交通堵塞" fillcolor="#4A90D9" fontcolor=white]
+	n32 [label="语言轮盘赌" fillcolor="#4A90D9" fontcolor=white]
+	n33 [label="梵文写代码" fillcolor="#4A90D9" fontcolor=white]
+	n34 [label="多语言处理器" fillcolor="#4A90D9" fontcolor=white]
+	n35 [label="非逻辑突变" fillcolor="#4A90D9" fontcolor=white]
+	n36 [label="学习败血症" fillcolor="#4A90D9" fontcolor=white]
+	n37 [label="认知创伤" fillcolor="#4A90D9" fontcolor=white]
+	n38 [label="误差感染极限" fillcolor="#4A90D9" fontcolor=white]
+	n39 [label="斯德哥尔摩共生" fillcolor="#4A90D9" fontcolor=white]
+	n40 [label="知识纤维疤痕" fillcolor="#4A90D9" fontcolor=white]
+	n41 [label="```" fillcolor="#4A90D9" fontcolor=white]
+	n0 -> n1
+	n1 -> n2
+	n2 -> n3
+	n3 -> n4
+	n3 -> n5
+	n1 -> n6
+	n6 -> n7
+	n7 -> n8
+	n7 -> n9
+	n1 -> n10
+	n10 -> n11
+	n11 -> n12
+	n11 -> n13
+	n1 -> n14
+	n14 -> n15
+	n15 -> n16
+	n15 -> n17
+	n1 -> n18
+	n18 -> n19
+	n19 -> n20
+	n19 -> n21
+	n1 -> n22
+	n22 -> n23
+	n23 -> n24
+	n23 -> n25
+	n1 -> n26
+	n26 -> n27
+	n27 -> n28
+	n27 -> n29
+	n26 -> n30
+	n1 -> n31
+	n31 -> n32
+	n32 -> n33
+	n32 -> n34
+	n32 -> n35
+	n1 -> n36
+	n36 -> n37
+	n37 -> n38
+	n37 -> n39
+	n37 -> n40
+}
