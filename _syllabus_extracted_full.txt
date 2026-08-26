@@ -1,0 +1,424 @@
+Total pages: 16
+
+===== PAGE 1 =====
+
+===== PAGE 2 =====
+--- TEXT ---
+中国科学院大学 · 人工智能学院
+中国科学院自动化研究所·
+多模态人工智能系统全国重点实验室
+“数据结构与算法”课程大纲
+2026春季学期
+If you give someone a program, you will frustrate them 
+for a day; if you teach them how to program, you will 
+frustrate them for a lifetime.
+weiming.dong@ia.ac.cn
+董未名
+“Everybody in this country shouldlearn how to program 
+a computer..because it teaches you how to think.”
+- Steve Jobs
+
+  [Block 0] at (539,406): 中国科学院大学 · 人工智能学院
+中国科学院自动化研究所·
+多模态人工智能系统全国重点实验室
+  [Block 1] at (473,103): “数据结构与算法”课程大纲
+  [Block 2] at (666,159): 2026春季学期
+  [Block 3] at (76,366): If you give someone a program, you will frustrate them
+  [Block 4] at (76,391): for a day; if you teach them how to program, you will
+  [Block 5] at (76,416): frustrate them for a lifetime.
+  [Block 6] at (611,377): weiming.dong@ia.ac.cn
+  [Block 7] at (706,327): 董未名
+  [Block 8] at (77,282): “Everybody in this country shouldlearn how to program
+  [Block 9] at (77,307): a computer..because it teaches you how to think.”
+  [Block 10] at (401,333): - Steve Jobs
+
+===== PAGE 3 =====
+--- TEXT ---
+主讲教师个人简介
+2
+Data Structures & Algorithms, School of AI, UCAS
+董未名
+学习与工作经历
+中国科学院自动化研究所（2007.9至今）
+• 研究员，博士生导师
+法国亨利·庞加莱南锡第一大学/INRIA（2004.3-2007.6）
+• 获信息学博士学位
+清华大学计算机科学与技术系（1997.9-2004.1）
+• 获工学学士和工学硕士学位
+主要研究方向：生成式人工智能、计算创意
+• 个人主页：https://people.ucas.ac.cn/~wmdong
+• 中国电影美术学会理事、中国计算机学会计算艺术分会常务委员/计算机辅助设计与图形学专委会执行委员
+
+  [Block 0] at (52,18): 主讲教师个人简介
+  [Block 1] at (565,489): 2
+Data Structures & Algorithms, School of AI, UCAS
+  [Block 2] at (63,234): 董未名
+  [Block 3] at (181,68): 学习与工作经历
+  [Block 4] at (192,103): 中国科学院自动化研究所（2007.9至今）
+  [Block 5] at (192,131): • 研究员，博士生导师
+  [Block 6] at (192,157): 法国亨利·庞加莱南锡第一大学/INRIA（2004.3-2007.6）
+  [Block 7] at (192,185): • 获信息学博士学位
+  [Block 8] at (192,211): 清华大学计算机科学与技术系（1997.9-2004.1）
+  [Block 9] at (192,239): • 获工学学士和工学硕士学位
+  [Block 10] at (31,280): 主要研究方向：生成式人工智能、计算创意
+  [Block 11] at (31,308): • 个人主页：https://people.ucas.ac.cn/~wmdong
+  [Block 12] at (31,335): • 中国电影美术学会理事、中国计算机学会计算艺术分会常务委员/计算机辅助设计与图形学专委会执行委员
+
+===== PAGE 4 =====
+--- TEXT ---
+教学团队
+2
+Data Structures & Algorithms, School of AI, UCAS
+董未名（主讲教师）
+自动化所研究员，博导
+国科大优秀本科生指导教师
+骆敏言（助教）
+博士生，AI学院21级本科
+北京市优秀毕业生
+沈菲尔（助教）
+博士生，AI学院21级本科
+国科大校级优秀毕业论文
+
+  [Block 0] at (52,18): 教学团队
+  [Block 1] at (581,489): 2
+Data Structures & Algorithms, School of AI, UCAS
+  [Block 2] at (73,365): 董未名（主讲教师）
+自动化所研究员，博导
+国科大优秀本科生指导教师
+  [Block 3] at (349,365): 骆敏言（助教）
+博士生，AI学院21级本科
+  [Block 4] at (375,411): 北京市优秀毕业生
+  [Block 5] at (618,365): 沈菲尔（助教）
+博士生，AI学院21级本科
+国科大校级优秀毕业论文
+
+===== PAGE 5 =====
+--- TEXT ---
+为什么要学习数据结构？
+3
+Data Structures & Algorithms, School of AI, UCAS
+
+  [Block 0] at (52,18): 为什么要学习数据结构？
+  [Block 1] at (581,489): 3
+Data Structures & Algorithms, School of AI, UCAS
+
+===== PAGE 6 =====
+--- TEXT ---
+为什么要学习数据结构？
+4
+Data Structures & Algorithms, School of AI, UCAS
+
+  [Block 0] at (52,18): 为什么要学习数据结构？
+  [Block 1] at (581,489): 4
+Data Structures & Algorithms, School of AI, UCAS
+
+===== PAGE 7 =====
+--- TEXT ---
+为什么要学习数据结构？
+5
+Data Structures & Algorithms, School of AI, UCAS
+
+  [Block 0] at (52,18): 为什么要学习数据结构？
+  [Block 1] at (581,489): 5
+Data Structures & Algorithms, School of AI, UCAS
+
+===== PAGE 8 =====
+--- TEXT ---
+6
+Data Structures & Algorithms, School of AI, UCAS
+教材
+邓俊辉· 数据结构（C++语言版）：提供电子版，阅读前请下载勘误表，并对照更正
+
+  [Block 0] at (572,489): 6
+Data Structures & Algorithms, School of AI, UCAS
+  [Block 1] at (52,18): 教材
+  [Block 2] at (82,89): 邓俊辉· 数据结构（C++语言版）：提供电子版，阅读前请下载勘误表，并对照更正
+
+===== PAGE 9 =====
+--- TEXT ---
+7
+✓
+Visual Studio 2019格式的60+个工程（与其他环境未必兼容）
+✓
+多通过命令行设置输入，可直接编译执行
+✓
+声明后可用于PA，对可能含有的BUG自己负责
+示例代码
+
+  [Block 0] at (865,486): 7
+  [Block 1] at (57,84): ✓
+Visual Studio 2019格式的60+个工程（与其他环境未必兼容）
+  [Block 2] at (57,121): ✓
+多通过命令行设置输入，可直接编译执行
+  [Block 3] at (57,158): ✓
+声明后可用于PA，对可能含有的BUG自己负责
+  [Block 4] at (52,18): 示例代码
+  --- TABLES: 1 ---
+  Table 1:
+    |  |  |
+    |  |  |
+    |  |  |
+    |  |  |
+    |  |  |
+    |  |  |
+    |  |  |
+    |  | 7 |
+
+===== PAGE 10 =====
+--- TEXT ---
+❖DSA涉及多个学科，但并不意味着必须逐一精通，常用部分只是其中一个不大的子集
+❖C/C++语言: 对象/属性方法、类/构造/析构、继承、重载、重写、虚方法、模板
+❖离散数学: 
+集合、偏序集、良序、数学归纳法、
+级数、递归/递推、排列/组合、Stirling逼近、Fib数、Catalan数
+❖概率与统计: 概率、随机分布、数学期望、期望值的线性率、几何分布、二项式分布
+❖...
+❖关于数学，我们会尽可能使用初等的方法
+8
+Data Structures & Algorithms, School of AI, UCAS
+基础知识
+
+  [Block 0] at (48,92): ❖DSA涉及多个学科，但并不意味着必须逐一精通，常用部分只是其中一个不大的子集
+  [Block 1] at (48,136): ❖C/C++语言: 对象/属性方法、类/构造/析构、继承、重载、重写、虚方法、模板
+  [Block 2] at (48,180): ❖离散数学: 
+集合、偏序集、良序、数学归纳法、
+  [Block 3] at (189,224): 级数、递归/递推、排列/组合、Stirling逼近、Fib数、Catalan数
+  [Block 4] at (48,268): ❖概率与统计: 概率、随机分布、数学期望、期望值的线性率、几何分布、二项式分布
+  [Block 5] at (48,316): ❖...
+  [Block 6] at (48,368): ❖关于数学，我们会尽可能使用初等的方法
+  [Block 7] at (572,489): 8
+Data Structures & Algorithms, School of AI, UCAS
+  [Block 8] at (52,18): 基础知识
+
+===== PAGE 11 =====
+--- TEXT ---
+02.向量
+01.绪论
+09.图
+06.搜索树
+08.词典
+03.列表
+05.二叉树
+04.栈与队列
+10.图应用
+07.高级搜索树
+13.排序
+12.串
+11.优先级队列
+9
+Data Structures & Algorithms, School of AI, UCAS
+知识体系
+
+  [Block 0] at (240,397): 02.向量
+  [Block 1] at (367,436): 01.绪论
+  [Block 2] at (376,199): 09.图
+  [Block 3] at (358,278): 06.搜索树
+  [Block 4] at (367,238): 08.词典
+  [Block 5] at (477,397): 03.列表
+  [Block 6] at (358,317): 05.二叉树
+  [Block 7] at (348,358): 04.栈与队列
+  [Block 8] at (584,199): 10.图应用
+  [Block 9] at (569,279): 07.高级搜索树
+  [Block 10] at (366,79): 13.排序
+  [Block 11] at (375,119): 12.串
+  [Block 12] at (339,159): 11.优先级队列
+  [Block 13] at (572,489): 9
+Data Structures & Algorithms, School of AI, UCAS
+  [Block 14] at (52,18): 知识体系
+
+===== PAGE 12 =====
+--- TEXT ---
+10
+Data Structures & Algorithms, School of AI, UCAS
+AI for HASS（Humanity, Art, Social Science）
+国科大“拔尖创新人才培养”专项建设—“AI for HASS创新人才培养计划”教学实践课程
+❖本课程将融入多个HASS（人文、艺术与社会科学）元素，包括但不限于：《哈利·波特》
+系列小说与电影、中国水墨画、中国舞、卡通画、艺术史、科学史、基础乐理、全唐诗、
+平面设计、电视剧《想见你》、游戏《仙剑奇侠传》、游戏《原神》等
+❖本课程将融入生成式人工智能基本原理与案例：多模态大语言模型、代码生成、文生图、
+文生视频、图像与视频编辑、音频生成等
+❖教学团队将提供AI for HASS相关学习信息（学术论文、科研数据等），后续发布，课余
+推荐观看【李宏毅】《生成式人工智能与机器学习》（B站）
+
+  [Block 0] at (572,489): 10
+Data Structures & Algorithms, School of AI, UCAS
+  [Block 1] at (52,19): AI for HASS（Humanity, Art, Social Science）
+  [Block 2] at (35,95): 国科大“拔尖创新人才培养”专项建设—“AI for HASS创新人才培养计划”教学实践课程
+  [Block 3] at (37,155): ❖本课程将融入多个HASS（人文、艺术与社会科学）元素，包括但不限于：《哈利·波特》
+  [Block 4] at (57,191): 系列小说与电影、中国水墨画、中国舞、卡通画、艺术史、科学史、基础乐理、全唐诗、
+  [Block 5] at (57,227): 平面设计、电视剧《想见你》、游戏《仙剑奇侠传》、游戏《原神》等
+  [Block 6] at (37,284): ❖本课程将融入生成式人工智能基本原理与案例：多模态大语言模型、代码生成、文生图、
+  [Block 7] at (57,320): 文生视频、图像与视频编辑、音频生成等
+  [Block 8] at (37,384): ❖教学团队将提供AI for HASS相关学习信息（学术论文、科研数据等），后续发布，课余
+  [Block 9] at (57,420): 推荐观看【李宏毅】《生成式人工智能与机器学习》（B站）
+
+===== PAGE 13 =====
+--- TEXT ---
+11
+Data Structures & Algorithms, School of AI, UCAS
+考评环节
+项目
+占比
+数量
+提交形式
+编程作业
+20%
+6题
+任选5题，每题100分
+使用头歌OJ系统：
+https://www.educoder.net
+专题实验
+30%
+1题
+任选1题（二选一）, 百分制
+可独立完成或自由组队完成（最多2人一
+组），提交演示程序、源代码和实验报告
+期末考试
+50%
+1次
+最后一周，期末，百分制
+随堂闭卷考试，题型包括选择、判断、填空、
+计算和分析等。
+总评
+MIN(编程作业÷5, 100) ×0.20 + 专题实验×0.3 + 期末考试×0.5 = 总成绩
+
+  [Block 0] at (572,489): 11
+Data Structures & Algorithms, School of AI, UCAS
+  [Block 1] at (52,18): 考评环节
+  [Block 2] at (32,105): 项目
+占比
+数量
+提交形式
+  [Block 3] at (16,150): 编程作业
+20%
+6题
+任选5题，每题100分
+  [Block 4] at (553,150): 使用头歌OJ系统：
+https://www.educoder.net
+  [Block 5] at (16,219): 专题实验
+30%
+1题
+任选1题（二选一）, 百分制
+  [Block 6] at (553,221): 可独立完成或自由组队完成（最多2人一
+组），提交演示程序、源代码和实验报告
+  [Block 7] at (16,304): 期末考试
+50%
+1次
+最后一周，期末，百分制
+  [Block 8] at (553,309): 随堂闭卷考试，题型包括选择、判断、填空、
+计算和分析等。
+  [Block 9] at (34,385): 总评
+MIN(编程作业÷5, 100) ×0.20 + 专题实验×0.3 + 期末考试×0.5 = 总成绩
+  --- TABLES: 1 ---
+  Table 1:
+    | 项目 | 占比 | 数量 |
+    | 编程作业 | 20% | 6题
+任选5题，每题100分 |
+    | 专题实验 | 30% | 1题
+任选1题（二选一）, 百分制 |
+    | 期末考试 | 50% | 1次
+最后一周，期末，百分制 |
+    | 总评 |  |  |
+
+===== PAGE 14 =====
+--- TEXT ---
+12
+Data Structures & Algorithms, School of AI, UCAS
+样卷 + 真题
+提供选择&判断题库和习题解析电子版，作为期末笔试题型和考核内容的参考
+
+  [Block 0] at (572,489): 12
+Data Structures & Algorithms, School of AI, UCAS
+  [Block 1] at (52,18): 样卷 + 真题
+  [Block 2] at (102,411): 提供选择&判断题库和习题解析电子版，作为期末笔试题型和考核内容的参考
+
+===== PAGE 15 =====
+--- TEXT ---
+习题课
+- 讲解编程作业涉及
+的一般性技巧（主
+要是关于测试、调
+试的技巧），以及
+专题实验的设计思
+路及要点
+- 讲解期末考试题型
+和重点考核内容
+辅导及交流
+互动讨论
+- 在头歌互动讨论区
+或课程微信群研讨
+一般的有共性的问
+题
+- 过于具体的技术细
+节，建议通过答疑
+环节来交流
+个别答疑
+- 关于在完成作业过
+程中遇到的问题
+- 关于课程内容
+- 关于学业（科研、
+实习、保研）
+- 线上或线下（课
+后）交流
+交流原则
+- 交流之前，需掌握
+课堂讲授的基本内
+容，已核对过勘误
+表，并已做过足够
+的独立尝试
+- 交流过程中，尽可
+能规范、简洁、全
+面地描述你的问题
+13
+Data Structures & Algorithms, School of AI, UCAS
+
+  [Block 0] at (68,106): 习题课
+  [Block 1] at (77,141): - 讲解编程作业涉及
+  [Block 2] at (94,175): 的一般性技巧（主
+  [Block 3] at (94,208): 要是关于测试、调
+  [Block 4] at (94,242): 试的技巧），以及
+  [Block 5] at (94,276): 专题实验的设计思
+  [Block 6] at (94,309): 路及要点
+  [Block 7] at (77,343): - 讲解期末考试题型
+  [Block 8] at (94,376): 和重点考核内容
+  [Block 9] at (52,18): 辅导及交流
+  [Block 10] at (272,106): 互动讨论
+  [Block 11] at (281,141): - 在头歌互动讨论区
+  [Block 12] at (299,175): 或课程微信群研讨
+  [Block 13] at (299,208): 一般的有共性的问
+  [Block 14] at (299,242): 题
+  [Block 15] at (281,276): - 过于具体的技术细
+  [Block 16] at (299,309): 节，建议通过答疑
+  [Block 17] at (299,343): 环节来交流
+  [Block 18] at (476,106): 个别答疑
+  [Block 19] at (485,141): - 关于在完成作业过
+  [Block 20] at (503,175): 程中遇到的问题
+  [Block 21] at (485,209): - 关于课程内容
+  [Block 22] at (485,244): - 关于学业（科研、
+  [Block 23] at (503,278): 实习、保研）
+  [Block 24] at (485,311): - 线上或线下（课
+  [Block 25] at (503,345): 后）交流
+  [Block 26] at (681,106): 交流原则
+  [Block 27] at (689,141): - 交流之前，需掌握
+  [Block 28] at (707,175): 课堂讲授的基本内
+  [Block 29] at (707,208): 容，已核对过勘误
+  [Block 30] at (707,242): 表，并已做过足够
+  [Block 31] at (707,276): 的独立尝试
+  [Block 32] at (689,309): - 交流过程中，尽可
+  [Block 33] at (707,343): 能规范、简洁、全
+  [Block 34] at (707,376): 面地描述你的问题
+  [Block 35] at (572,489): 13
+Data Structures & Algorithms, School of AI, UCAS
+
+===== PAGE 16 =====
+--- TEXT ---
+14
+Data Structures & Algorithms, School of AI, UCAS
+课程交流微信群
+课程交流微信群（加入后请实名）
+
+  [Block 0] at (572,489): 14
+Data Structures & Algorithms, School of AI, UCAS
+  [Block 1] at (52,18): 课程交流微信群
+  [Block 2] at (583,280): 课程交流微信群（加入后请实名）
+

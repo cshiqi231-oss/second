@@ -1,0 +1,12 @@
+; [1] Box It #2 — 双箱
+; 步数: 16, 推箱: 16次
+RDDLRUULDUULLDDR
+
+; [2] Box It #3 — 三箱入门
+; 步数: 41, 推箱: 41次
+RUULLLULDRRRRDDLURULLLDDLLLUURRDRDLUUURDD
+
+; [3] Box It #4 — 通路推箱
+; 步数: 30, 推箱: 30次
+URRDULLDRDRLUURDRDDLURULDLURUL
+

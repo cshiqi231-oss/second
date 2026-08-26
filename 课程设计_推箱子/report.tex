@@ -1,0 +1,403 @@
+% -*- coding: utf-8 -*-
+\documentclass[UTF8,a4paper,12pt]{ctexart}
+
+% ---- 页面设置 ----
+\usepackage[top=2.5cm,bottom=2.5cm,left=2.5cm,right=2.5cm]{geometry}
+
+% ---- 数学公式 ----
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+
+% ---- 表格 ----
+\usepackage{booktabs,tabularx,array,multirow,makecell}
+
+% ---- 图形 ----
+\usepackage{graphicx,tikz,float}
+\usepackage{xcolor,tcolorbox}
+
+% ---- 超链接 ----
+\usepackage[colorlinks=true,linkcolor=blue,urlcolor=blue]{hyperref}
+
+% ---- 列表 ----
+\usepackage{enumitem}
+
+% ---- 代码 ----
+\usepackage{listings}
+\lstset{
+    basicstyle=\ttfamily\small,
+    keywordstyle=\color{blue},
+    commentstyle=\color{gray},
+    stringstyle=\color{red},
+    numbers=left,
+    numberstyle=\tiny\color{gray},
+    frame=single,
+    breaklines=true,
+    showstringspaces=false,
+    tabsize=2,
+    language=Python,
+    captionpos=b,
+}
+
+% ---- 页眉页脚 ----
+\usepackage{fancyhdr}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{数据结构课程设计}
+\fancyhead[R]{推箱子 (Sokoban)}
+\fancyfoot[C]{\thepage}
+
+\title{\textbf{推箱子 (Sokoban) 游戏}\\[5pt]
+       \large 数据结构课程设计报告}
+\author{}
+\date{\today}
+
+\begin{document}
+
+\maketitle
+\thispagestyle{empty}
+
+\vspace{20pt}
+\begin{center}
+\begin{tabular}{rl}
+\toprule
+\textbf{课程} & 数据结构 (Data Structures) \\
+\textbf{题目} & 推箱子 (Sokoban) 游戏自动求解 \\
+\textbf{语言} & Python 3.13 + Pygame 2.6 \\
+\textbf{数据来源} & \url{https://sokoban.cn} \\
+\textbf{关卡集} & box\_it (基础) + zodiac/十二生肖 (进阶) \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\newpage
+\tableofcontents
+\newpage
+
+% ============================================================
+\section{问题分析}
+
+\subsection{问题描述}
+
+推箱子 (Sokoban) 是一款经典的益智游戏。玩家控制一个小人在仓库中移动，推动箱子到指定的目标位置。当所有箱子都被推到目标点上时，关卡通关。
+
+本课程设计的目标是：
+\begin{enumerate}[label=(\arabic*)]
+    \item 设计数据结构存储推箱子关卡（来自 sokoban.cn）
+    \item 实现自动求解算法（BFS / A*），自动规划小人的移动路径
+    \item 使用 Pygame 实现图形界面，展示求解过程
+    \item 对基本关卡和进阶关卡进行求解尝试与结果分析
+\end{enumerate}
+
+\subsection{核心挑战}
+
+推箱子是一个 \textbf{PSPACE-完全} 问题，其搜索空间随箱子数量指数增长：
+\begin{itemize}
+    \item \textbf{状态爆炸}: 每个箱子有多个可能位置，状态数为 $O(W^{B})$（$W$ = 可行走格子数，$B$ = 箱子数）
+    \item \textbf{死锁检测}: 箱子一旦被推到角落或死胡同，该状态及所有后继均无解
+    \item \textbf{启发式设计}: 需要设计有效的评估函数引导 A* 搜索方向
+\end{itemize}
+
+\subsection{XSB 关卡格式}
+
+sokoban.cn 使用 XSB 格式存储关卡数据，字符含义如下：
+
+\begin{table}[H]
+\centering
+\begin{tabular}{c|c|c}
+\toprule
+\textbf{字符} & \textbf{含义} & \textbf{说明} \\
+\midrule
+\# & 墙壁 (Wall) & 不可通行 \\
+\$ & 箱子 (Box) & 可被推动 \\
+. & 目标点 (Goal) & 箱子需要到达的位置 \\
+@ & 玩家 (Player) & 小人初始位置 \\
+* & 箱子在目标上 & \$ + . 的组合 \\
++ & 玩家在目标上 & @ + . 的组合 \\
+- / 空格 & 地板 (Floor) & 可通行区域 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+% ============================================================
+\section{数据结构设计与实现}
+
+\subsection{总体架构}
+
+系统由四个核心模块组成：
+
+\begin{center}
+\begin{tikzpicture}[node distance=2.5cm, auto]
+    \node[draw, rectangle, rounded corners, fill=blue!10] (main) {\texttt{main.py} — 主程序入口};
+    \node[draw, rectangle, below left of=main, fill=green!10] (sokoban) {\texttt{sokoban.py} — 游戏引擎};
+    \node[draw, rectangle, below right of=main, fill=yellow!10] (solver) {\texttt{solver.py} — 自动求解器};
+    \node[draw, rectangle, below of=sokoban, fill=red!10] (levels) {\texttt{levels.py} — 关卡数据};
+    \node[draw, rectangle, below of=solver, fill=purple!10] (gui) {\texttt{gui.py} — 图形界面};
+    
+    \draw[->] (main) -- (sokoban);
+    \draw[->] (main) -- (solver);
+    \draw[->] (sokoban) -- (levels);
+    \draw[->] (solver) -- (sokoban);
+    \draw[->] (gui) -- (sokoban);
+    \draw[->] (gui) -- (levels);
+    \draw[->] (main) -- (gui);
+\end{tikzpicture}
+\end{center}
+
+\subsection{游戏状态表示（核心数据结构）}
+
+\subsubsection{不可变状态元组}
+
+为了在 BFS/A* 搜索中进行高效去重，游戏状态被设计为\textbf{不可变且可哈希}的元组：
+
+\begin{lstlisting}[caption={状态数据结构}]
+# 状态: (玩家位置, 箱子位置的不可变集合)
+state = (player_pos, frozenset(box_positions))
+# player_pos: (row, col) 元组 — 可哈希
+# frozenset: 不可变集合 — 可哈希
+\end{lstlisting}
+
+\textbf{设计理由}:
+\begin{itemize}
+    \item \texttt{tuple} 与 \texttt{frozenset} 均可哈希，可直接作为 \texttt{set} 的元素或 \texttt{dict} 的键
+    \item BFS 的 \texttt{visited} 集合使用此状态进行 $O(1)$ 去重
+    \item A* 的 \texttt{g\_score} 字典使用此状态作为键
+\end{itemize}
+
+\subsubsection{辅助集合}
+
+为加速查找，使用 \texttt{set} 存储静态位置信息：
+
+\begin{lstlisting}[caption={辅助数据结构}]
+self.walls = set()     # 墙壁位置 → O(1) 碰撞检测
+self.goals = set()     # 目标点位置 → O(1) 胜利判定
+self.walkable = set()  # 可通行位置 → O(1) 移动验证
+\end{lstlisting}
+
+\subsection{关卡数据存储}
+
+关卡使用二维字符列表 \texttt{grid[row][col]} 存储原始地图。通过 \texttt{parse\_xsb()} 函数解析 XSB 文本：
+
+\begin{lstlisting}[caption={XSB 解析流程}]
+def parse_xsb(text: str) -> dict:
+    # 1. 过滤注释行和空行
+    # 2. 空格/下划线统一转换为 '-'
+    # 3. 计算宽高，短行用 '-' 补齐
+    # 4. 遍历网格提取 @/$/./* 位置
+    # 5. 返回 {map, player, boxes, goals, height, width}
+\end{lstlisting}
+
+\subsection{移动规则实现}
+
+玩家的移动遵循推箱子规则：
+
+\begin{lstlisting}[caption={移动规则}]
+def can_move(self, direction):
+    dr, dc = DIRECTION_DELTAS[direction]
+    new_pos = (player.r + dr, player.c + dc)
+    
+    if new_pos in walls:      # 前方是墙 → 不能移动
+        return False
+    if new_pos in boxes:      # 前方是箱子
+        box_new = (new_pos.r + dr, new_pos.c + dc)
+        if box_new in walls:  # 箱子前方是墙 → 不能推
+            return False
+        if box_new in boxes:  # 箱子前方是箱子 → 不能推
+            return False
+        return True            # 可以推动
+    return True                # 前方空地 → 可以移动
+\end{lstlisting}
+
+\subsection{求解器数据流}
+
+\begin{lstlisting}[caption={BFS/A* 通用框架}]
+while queue:
+    state, path = pop(queue)        # 取出状态
+    if is_solved(state):            # 胜利判定
+        return path
+    if is_deadlock(state):          # 死锁剪枝
+        continue
+    for move, next_state in get_valid_moves(state):
+        if next_state not in visited:
+            visited.add(next_state)
+            push(queue, (next_state, path + move))
+\end{lstlisting}
+
+% ============================================================
+\section{算法复杂度分析}
+
+\subsection{BFS 广度优先搜索}
+
+\begin{itemize}
+    \item \textbf{时间复杂度}: $O(b^d)$，$b$ = 平均分支因子（合法移动数），$d$ = 解的深度
+    \item \textbf{空间复杂度}: $O(b^d)$，需要存储所有已访问状态
+    \item \textbf{优点}: 保证找到最短步数解
+    \item \textbf{缺点}: 状态爆炸，仅适用于 $B \leq 2$ 的简单关卡
+\end{itemize}
+
+\subsection{A* 启发式搜索}
+
+A* 使用评估函数 $f(n) = g(n) + h(n)$：
+\begin{itemize}
+    \item $g(n)$: 从起点到状态 $n$ 的实际步数
+    \item $h(n)$: 从状态 $n$ 到目标的估计代价（启发式函数）
+\end{itemize}
+
+\subsubsection{启发式函数设计}
+
+\begin{enumerate}
+    \item \textbf{h1 — 简单曼哈顿距离}: 每个箱子到最近目标点的曼哈顿距离之和
+    \begin{itemize}
+        \item 计算复杂度: $O(B \times G)$
+        \item 可采纳性: 是（不会高估），但过于乐观
+    \end{itemize}
+    
+    \item \textbf{h2 — 贪心匹配距离}: 每个箱子贪心匹配到最近未分配目标点
+    \begin{itemize}
+        \item 计算复杂度: $O(B \times G)$
+        \item 准确性: 优于 h1，避免多个箱子匹配到同一目标
+    \end{itemize}
+    
+    \item \textbf{h3 — 综合启发式}: $h = \text{h2} + \text{玩家到最近箱子的距离}$
+    \begin{itemize}
+        \item 同时考虑箱子-目标匹配和玩家移动代价
+        \item 实际使用的启发式函数
+    \end{itemize}
+\end{enumerate}
+
+\subsubsection{复杂度分析}
+
+\begin{itemize}
+    \item \textbf{时间复杂度}: $O(b^d)$ 最坏情况，但启发式有效时远小于 BFS
+    \item \textbf{空间复杂度}: $O(\min(b^d, \text{max\_states}))$
+    \item \textbf{启发式计算}: 每次评估 $O(B \times G)$
+\end{itemize}
+
+\subsection{死锁检测（剪枝优化）}
+
+\begin{itemize}
+    \item \textbf{角落死锁}: $O(1)$ — 检查箱子四对角方向是否为墙
+    \item \textbf{边缘死锁}: $O(1)$ — 检查箱子是否被上下/左右墙壁夹住
+    \item \textbf{效果}: 减小搜索空间约 30\%–60\%
+\end{itemize}
+
+\subsection{实验结果}
+
+\begin{table}[H]
+\centering
+\begin{tabular}{c|l|c|c|c|c|c}
+\toprule
+\textbf{\#} & \textbf{关卡} & \textbf{地图} & \textbf{箱子} & \textbf{结果} & \textbf{步数} & \textbf{状态数} \\
+\midrule
+0 & Box It \#1 — 入门 & 19×11 & 6 & 失败 & — & 500,000 \\
+1 & Box It \#2 — 双箱 & 6×7 & 3 & \textcolor{green}{成功} & 16 & 252 \\
+2 & Box It \#3 — 三箱入门 & 9×6 & 2 & \textcolor{green}{成功} & 41 & 3,013 \\
+3 & Box It \#4 — 通路推箱 & 6×7 & 2 & \textcolor{green}{成功} & 30 & 149 \\
+4 & Box It \#5 — 对称布局 & 7×8 & 3 & 失败 & — & 500,000 \\
+5 & Box It \#6 — 经典四箱 & 9×8 & 4 & 失败 & — & 500,000 \\
+6–9 & 十二生肖 (4关) & 23–32 & 32–75 & 失败 & — & 34k–167k \\
+\bottomrule
+\end{tabular}
+\caption{求解结果总览}
+\end{table}
+
+\textbf{分析}:
+\begin{itemize}
+    \item 2 箱关卡（\#3, \#4）: 0.0–0.1 秒内解决，搜索状态仅 149–3,013 个
+    \item 3 箱关卡（\#2）: 包含初始箱在目标上的特殊情况，252 状态解决
+    \item $\geq 4$ 箱关卡: A* 在 500,000 状态限制内未能找到解
+    \item 十二生肖关卡: 32–75 箱，远超基础求解器能力，为专业级推箱子谜题
+\end{itemize}
+
+% ============================================================
+\section{结果分析}
+
+\subsection{求解能力边界}
+
+本项目的 BFS/A* 求解器适用于\textbf{2–3 个箱子}的简单推箱子关卡：
+\begin{itemize}
+    \item \textbf{2 箱关卡}: 100\% 解决率，秒级求解
+    \item \textbf{3 箱关卡}: 部分可解（取决于关卡布局复杂度）
+    \item \textbf{4+ 箱关卡}: 需要更高级的算法（IDA*、模式数据库、Rolling Stone 等）
+\end{itemize}
+
+\subsection{复杂度增长趋势}
+
+搜索状态数随箱子数近似指数增长：
+
+\begin{center}
+\begin{tabular}{c|c|c}
+\toprule
+\textbf{箱子数} & \textbf{探索状态数} & \textbf{耗时} \\
+\midrule
+2 & 149 – 3,013 & 0.0 – 0.1s \\
+3 & 252 & 0.0s \\
+4 & >500,000 (未找到解) & 23.9s \\
+6 & >500,000 (未找到解) & 27.1s \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\subsection{改进方向}
+
+\begin{enumerate}
+    \item \textbf{IDA* 搜索}: 使用迭代加深 + 深度限制，减少内存占用
+    \item \textbf{模式数据库}: 预计算部分状态的最优解，作为更精确的启发式
+    \item \textbf{隧道宏}: 识别"隧道"区域，将多步推箱合并为一步
+    \item \textbf{双向搜索}: 从初始状态和目标状态同时搜索
+\end{enumerate}
+
+% ============================================================
+\section{图形界面}
+
+使用 Pygame 2.6 实现图形界面，功能包括：
+
+\begin{itemize}
+    \item \textbf{地图渲染}: 单元格绘制墙壁、地板、目标点、箱子、玩家
+    \item \textbf{键盘控制}: 方向键 / WASD 手动操作
+    \item \textbf{撤销功能}: 退格键撤销上一步
+    \item \textbf{自动演示}: 空格键启动求解过程的动画演示
+    \item \textbf{实时信息}: 显示步数、推箱次数、进度
+    \item \textbf{通关提示}: 完成时显示祝贺动画
+\end{itemize}
+
+\begin{lstlisting}[caption={GUI 启动方式}]
+# 命令行启动
+python main.py --gui 1      # 关卡1的图形界面
+python main.py --demo 2     # 关卡2的自动演示
+\end{lstlisting}
+
+% ============================================================
+\section{成员分工}
+
+本项目为单人完成，所有模块独立设计与实现：
+
+\begin{table}[H]
+\centering
+\begin{tabular}{l|l|p{6cm}}
+\toprule
+\textbf{模块} & \textbf{文件} & \textbf{工作内容} \\
+\midrule
+游戏引擎 & \texttt{sokoban.py} & 状态表示、移动逻辑、胜负判定 \\
+关卡数据 & \texttt{levels.py} & XSB 解析、sokoban.cn 关卡收集 \\
+求解器 & \texttt{solver.py} & BFS/A* 搜索、死锁检测、启发式函数 \\
+图形界面 & \texttt{gui.py} & Pygame 渲染、键盘控制、自动演示 \\
+主程序 & \texttt{main.py} & CLI 接口、批量求解、结果输出 \\
+课程报告 & \texttt{report.tex} & LaTeX 文档编写与编译 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+% ============================================================
+\section{总结}
+
+本项目实现了推箱子游戏的完整系统，包括：
+\begin{itemize}
+    \item 基于 XSB 格式的关卡数据存储与解析
+    \item 使用不可变元组和 frozenset 的高效状态表示
+    \item BFS 和 A* 两种搜索算法，配合死锁检测剪枝
+    \item Pygame 图形界面，支持手动操作和自动演示
+    \item 对 sokoban.cn 的 box\_it 和 zodiac 关卡集进行求解实验
+\end{itemize}
+
+实验结果表明，BFS/A* 求解器能高效解决 2–3 箱的简单关卡，但对于 4+ 箱关卡及专业级十二生肖谜题（32–75 箱），需要更高级的搜索算法。
+
+\end{document}

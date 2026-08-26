@@ -1,0 +1,493 @@
+\documentclass[12pt,a4paper]{ctexart}
+\usepackage{geometry}
+\geometry{left=2cm,right=2cm,top=2cm,bottom=2cm}
+\usepackage{amsmath,amssymb}
+\usepackage{graphicx}
+\usepackage{hyperref}
+\usepackage{booktabs}
+\usepackage{enumitem}
+\usepackage{xcolor}
+\usepackage{float}
+\setlist{nosep,left=1em}
+
+\title{\textbf{数据结构与算法 — 期末复习资料}}
+\author{基于课程讲义（第1–13章）+ DSA题库 + 2026期末练习}
+\date{2026年春季学期 · 中国科学院大学人工智能学院}
+
+\begin{document}
+\maketitle
+
+\section*{一、考试须知}
+
+\begin{tabular}{p{2cm}p{12cm}}
+\toprule
+\textbf{项目} & \textbf{说明} \\
+\midrule
+题型 & 选择题（60分）+ 综合应用题（40分），共100分 \\
+教材 & 邓俊辉《数据结构（C++语言版）》 \\
+范围 & 第1–13章全覆盖，重点在第2–11章 \\
+编程 & 6题任选5题（头歌OJ），占20\%总评 \\
+\midrule
+核心能力 & 时间复杂度分析、数据结构操作模拟、算法设计思想 \\
+\bottomrule
+\end{tabular}
+
+\vspace{1em}
+\textcolor{red}{\textbf{备考策略}：题库选择题（dsa\_organized.pdf）大量覆盖各章考点，必须通做；DSA2026期末练习为完整模拟卷，综合应用题4道覆盖堆排序、Huffman编码、散列表、AOE网——这些是综合题高频考点。}
+
+\section*{二、各章重点与优先级总览}
+
+\begin{tabular}{cclc}
+\toprule
+\textbf{章} & \textbf{内容} & \textbf{核心考点} & \textbf{优先级} \\
+\midrule
+1 & 绪论 & 复杂度分析、大O记号、递归 & ★ \\
+2 & 向量 & 扩容分摊、二分/斐波那契查找、排序 & ★★★ \\
+3 & 列表 & 链表操作、插入/选择排序 & ★★ \\
+4 & 栈与队列 & 栈混洗、表达式求值（逆波兰） & ★★★ \\
+5 & 二叉树 & 四种遍历、树的性质、存储表示 & ★★★ \\
+6 & 二叉搜索树 & BST、AVL插入/删除、3+4重构 & ★★★ \\
+7 & 高级搜索树 & 伸展树、B树（上溢/下溢） & ★★ \\
+8 & 词典 & 散列表、冲突排解（链/开放定址） & ★★★ \\
+9 & 图 & 邻接矩阵/表、BFS/DFS、边类型 & ★★★ \\
+10 & 图应用 & 拓扑排序、关键路径（AOE）、Dijkstra & ★★★ \\
+11 & 优先级队列 & 完全二叉堆、堆排序、Floyd建堆 & ★★★ \\
+12 & 串 & 蛮力匹配、KMP（next表） & ★★ \\
+13 & 排序 & 快排、归并、堆排、基数排序比较 & ★★★ \\
+\bottomrule
+\end{tabular}
+
+% ===== 第1章 =====
+\section*{三、第1章  绪论（★）}
+
+\subsection*{3.1 核心概念}
+\begin{itemize}
+\item \textbf{算法五要素}：有穷性、确定性、可行性、输入、输出
+\item \textbf{好算法的标准}：正确性（最重要）、鲁棒性、可读性、效率
+\item \textbf{图灵机组成}：无限长纸带、有限字母表、有限种状态、读写头（\textcolor{red}{注意：纸带无限长}）
+\item \textbf{RAM模型 vs 图灵机}：RAM的存储空间有限（寄存器数量有限），图灵机纸带无限
+\item \textbf{Hailstone(3n+1)问题}：不能确定是否存在n使得程序无法终止（未解问题）
+\end{itemize}
+
+\subsection*{3.2 复杂度分析}
+\begin{itemize}
+\item \textbf{大O记号}：上界，$O(n^3)$ 包含 $O(n^3+2000n^2+1000n)$，\textbf{不}包含 $O(n^3+m)$（m不是常数）
+\item \textbf{常见复杂度关系}：
+  \begin{itemize}
+  \item $1^2+2^2+\cdots+n^2 = O(n^3)$（正确）
+  \item $1+2+4+\cdots+2^n = O(2^n)$（正确）
+  \item $\log 1+\log 2+\cdots+\log n = O(n\log n)$（正确）
+  \item $1+1/2+\cdots+1/n = O(\log n)$（\textcolor{red}{不是} $O(n\log n)$）
+  \end{itemize}
+\item \textbf{减而治之 vs 分而治之}：减而治之——划分为一个平凡子问题 + 一个规模减小子问题；分而治之——划分为多个规模相当的子问题
+\item \textbf{Fibonacci递归}：直接递归 $\Theta(2^n)$，动态规划 $\Theta(n)$ 时间 + $\Theta(n)$ 或 $\Theta(1)$ 空间
+\end{itemize}
+
+% ===== 第2章 =====
+\section*{四、第2章  向量（★★★）}
+
+\subsection*{4.1 向量基本操作}
+\begin{itemize}
+\item \textbf{扩容策略}：
+  \begin{itemize}
+  \item 固定追加：分摊 $\Theta(n)$
+  \item 加倍扩容：分摊 $\Theta(1)$
+  \end{itemize}
+\item \textbf{装填因子} = 元素个数 / 最大容量
+\item \textbf{平均复杂度 vs 分摊复杂度}：分摊复杂度所考量的操作序列一定真实可行；分摊复杂度不一定比平均复杂度低
+\item \textbf{disordered()算法}：返回相邻逆序对个数
+\item \textbf{find()查找失败}：返回 $-1$
+\end{itemize}
+
+\subsection*{4.2 有序向量查找}
+\begin{center}
+\begin{tabular}{cccc}
+\toprule
+\textbf{查找算法} & \textbf{最优复杂度} & \textbf{最坏复杂度} & \textbf{备注} \\
+\midrule
+二分查找A/B & $O(1)$ / $\Theta(\log n)$ & $\Theta(\log n)$ & 版本C：$e<V[mi]$不成立时 $V[mi,hi)$ \\
+Fibonacci查找 & — & $\Theta(\log n)$ & 轴点选取方式不同（用黄金分割） \\
+插值查找 & $O(1)$ & $O(n)$ & 数据均匀分布时更优 \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\subsection*{4.3 向量排序}
+\begin{itemize}
+\item \textbf{起泡排序}：改进版——完成的扫描趟数 = 实际交换趟数 + 1 时提前结束
+\item \textbf{归并排序}：二路归并，时间复杂度 $\Theta(n\log n)$
+\item \textbf{有序向量唯一化}：重复元素必定全部紧邻分布
+\end{itemize}
+
+% ===== 第3章 =====
+\section*{五、第3章  列表（★★）}
+
+\subsection*{5.1 列表 vs 向量}
+\begin{itemize}
+\item 向量在内存中连续，列表不连续
+\item 列表删除单个节点 $\Theta(1)$，向量删除 $\Theta(n)$
+\item 有序列表中查找 $\Omega(n)$（不能二分查找，因为不能高效循秩访问）
+\item 列表循秩访问时间复杂度 $O(n)$，无法优化到 $O(\log n)$
+\end{itemize}
+
+\subsection*{5.2 列表操作}
+\begin{itemize}
+\item \textbf{插入前驱节点}：语句顺序正确才能保证链表不断裂
+\item \textbf{有序列表唯一化}：只保留每个相等元素区间的第一个元素
+\item \textbf{选择排序}：稳定实现——每趟将最小元素移到前方，选取最靠前的相等元素
+\item \textbf{插入排序}：已排序子序列中的元素是原序列中位于前方的k个元素
+\end{itemize}
+
+% ===== 第4章 =====
+\section*{六、第4章  栈与队列（★★★）}
+
+\subsection*{6.1 栈}
+\begin{itemize}
+\item \textbf{栈混洗}（stack permutation）：给定序列 $\{1,2,\ldots,i,\ldots,j,\ldots,k,\ldots,n\}$，$\{k,i,j\}$ 模式不可能出现（即：三个元素中，最大的k和中间i先出栈违反规则）。正确模式：$\{j,k,i\}$ 或 $\{k,j,i\}$
+\item \textbf{不允许连续3次出栈}：如 a,b,c,d,e,f 依次入栈，afedcb不可能（因为有4次连续出栈）
+\end{itemize}
+
+\subsection*{6.2 表达式求值}
+\begin{itemize}
+\item \textbf{中缀转逆波兰（后缀）}：操作符优先级——当前操作符优先级 \textbf{不高于} 栈顶时，栈顶出栈
+\item \textbf{逆波兰求值}：遇到操作数入栈，遇到操作符弹出两个操作数计算后入栈
+\item \textbf{符号栈大小}：取决于表达式嵌套深度
+\end{itemize}
+
+\subsection*{6.3 队列}
+\begin{itemize}
+\item 队列操作：只能删除队头元素，在队尾插入
+\item \textbf{不允许}：排序、取最近进队元素、在队头之前插入
+\end{itemize}
+
+% ===== 第5章 =====
+\section*{七、第5章  二叉树（★★★）}
+
+\subsection*{7.1 树的基本概念}
+\begin{itemize}
+\item \textbf{树的定义}：连通无环图；顶点数 $n$，边数 $n-1$
+\item 树中任意两顶点间存在唯一路径
+\item 添加任一条边会破坏树结构（产生环）
+\item 删除任一条边得到的\textbf{不是}树（变成森林）\ \textcolor{red}{← 常考点}
+\end{itemize}
+
+\subsection*{7.2 二叉树性质}
+\begin{itemize}
+\item \textbf{真二叉树}：不存在只有一个孩子的节点（每个节点0或2个孩子）
+\item \textbf{长子-兄弟表示法}：长子对应二叉树中的左子
+\item 插入新节点，高度改变节点数 $O(h)$
+\end{itemize}
+
+\subsection*{7.3 四种遍历}
+\begin{center}
+\begin{tabular}{ccc}
+\toprule
+\textbf{遍历方式} & \textbf{访问顺序} & \textbf{首个访问节点} \\
+\midrule
+先序遍历 & 根 → 左 → 右（自上而下左侧链） & 根节点 \\
+中序遍历 & 左 → 根 → 右 & 最左节点 \\
+后序遍历 & 左 → 右 → 根 & 最左最深节点 \\
+层次遍历 & 自上而下，每层自左向右 & 根节点 \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\vspace{0.5em}
+\textbf{遍历关系}：
+\begin{itemize}
+\item 已知\textbf{先序 + 中序} $\Rightarrow$ 可确定后序/层次
+\item 已知\textbf{中序 + 后序} $\Rightarrow$ 可确定先序/层次
+\item 已知\textbf{先序 + 后序} $\Rightarrow$ \textcolor{red}{不能确定中序}（信息不足）
+\end{itemize}
+
+\subsection*{7.4 存储方式}
+\begin{itemize}
+\item 父节点+孩子节点：空间 $O(n)$
+\item 物理上（向量存储）：层次遍历次序
+\end{itemize}
+
+% ===== 第6章 =====
+\section*{八、第6章  二叉搜索树（★★★）}
+
+\subsection*{8.1 BST基本性质}
+\begin{itemize}
+\item 左子树所有节点 < 根 < 右子树所有节点
+\item 中序遍历得到有序序列
+\end{itemize}
+
+\subsection*{8.2 AVL树}
+\begin{itemize}
+\item \textbf{平衡因子} = 左子树高度 - 右子树高度（绝对值 $\leq 1$）
+\item \textbf{插入操作}：
+  \begin{itemize}
+  \item 查找失败后，\texttt{\_hot} 指向被插入节点的父亲
+  \item 插入引发失衡，经旋转调整后子树高度\textbf{不变}
+  \item 失衡节点最多 $O(\log n)$ 个
+  \end{itemize}
+\item \textbf{删除操作}：
+  \begin{itemize}
+  \item 删除引发失衡，失衡节点最多 $O(1)$ 个（每个祖先最多一个）
+  \item 经旋转调整后子树高度\textbf{可能减小1}
+  \end{itemize}
+\item \textbf{3+4重构}：中序遍历序列\textbf{不变}
+\item 高度为6且所有非叶节点平衡因子均为1的AVL树，节点总数 = 33
+\end{itemize}
+
+% ===== 第7章 =====
+\section*{九、第7章  高级搜索树（★★）}
+
+\subsection*{9.1 伸展树（Splay Tree）}
+\begin{itemize}
+\item 利用数据访问的\textbf{局部性}
+\item 每次访问后将节点移动到\textbf{根节点}
+\item Tarjan算法：每\textbf{2}层一起伸展（双层伸展）
+\item 双层伸展优于逐层伸展的关键：\textbf{zig-zig/zag-zag}操作
+\item 在退化成单链的伸展树中访问最深节点，树高约变为原来的\textbf{一半}
+\item 单次伸展操作的分摊复杂度：$O(\log n)$
+\end{itemize}
+
+\subsection*{9.2 B树（多路搜索树）}
+\begin{itemize}
+\item m阶B树高度约为对应BBST的 $1/(\log_2 m - 1)$ 倍
+\item \textbf{上溢}：插入后关键码数超过上限 → 分裂（可能传播到根，根分裂时树高增加）
+\item \textbf{下溢}：删除后关键码数低于下限 → 旋转或合并
+\item B树高度减少只发生于\textbf{根节点的两个孩子合并}
+\item B树查找失败时返回\textbf{指向最后一个所查找节点的指针}（不是NULL）
+\item B树高度的增加一定伴随\textbf{分裂到根}
+\end{itemize}
+
+% ===== 第8章 =====
+\section*{十、第8章  词典 — 散列表（★★★）}
+
+\subsection*{10.1 散列函数与冲突排解}
+\begin{itemize}
+\item \textbf{独立链法}：冲突词条存入链表，散列地址相同
+\item \textbf{开放定址法}：词条直接存桶数组，冲突时探测下一个位置
+  \begin{itemize}
+  \item 线性探测：$h(k)+1, h(k)+2, \ldots$
+  \item 平方探测：$h(k)+1^2, h(k)+2^2, \ldots$
+  \end{itemize}
+\end{itemize}
+
+\subsection*{10.2 散列表性能}
+\begin{itemize}
+\item \textbf{装填因子} $\lambda = n/M$（已存词条数/桶数组大小）
+\item 平方探测时，要保证新词条能插入，$\lambda \leq 0.5$
+\item \textbf{平均查找长度}：
+  \begin{itemize}
+  \item 查找成功：各关键码查找长度的平均值
+  \item 查找失败：对各散列地址，查找到第一个空桶的长度平均值
+  \end{itemize}
+\end{itemize}
+
+\subsection*{10.3 散列表计算示例（期末练习第3题）}
+\begin{itemize}
+\item $H(k)=3k \bmod 13$，线性探测，插入 $\{22,41,53,46,30,13,1,67,51\}$
+\item 计算步骤：（1）逐个插入并处理冲突；（2）装填因子$=9/13$；（3）计算成功/失败ASL
+\end{itemize}
+
+% ===== 第9章 =====
+\section*{十一、第9章  图（★★★）}
+
+\subsection*{11.1 图的表示}
+\begin{itemize}
+\item \textbf{邻接矩阵}：加入新顶点后增加 $2n+1$ 项（$n$为原顶点数）
+\item \textbf{邻接表}：空间效率更高（稀疏图）
+\item 简单无向图中，$n$个顶点最多 $n(n-1)/2$ 条边，此时最小度 = $n-1$（= 19为20顶点时）
+\end{itemize}
+
+\subsection*{11.2 图的遍历}
+\begin{center}
+\begin{tabular}{ccc}
+\toprule
+\textbf{算法} & \textbf{类似二叉树} & \textbf{树边数量} \\
+\midrule
+广度优先搜索(BFS) & 层次遍历 & 与DFS一样多（都是$n-1$） \\
+深度优先搜索(DFS) & 先序遍历 & 与BFS一样多 \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\subsection*{11.3 DFS边的分类与性质}
+\begin{itemize}
+\item \textbf{TREE边}：搜索树中的边
+\item \textbf{BACKWARD边}：指向祖先 → \textcolor{red}{存在BACKWARD边意味着图包含环路}
+\item \textbf{FORWARD边}：指向后代（非直接孩子）
+\item \textbf{CROSS边}：指向不同子树
+\end{itemize}
+
+\subsection*{11.4 时间标签}
+\begin{itemize}
+\item \texttt{dTime}：发现时间；\texttt{fTime}：完成时间
+\item $dTime(u) < dTime(v) < fTime(v) < fTime(u)$ → $u$ 为 $v$ 的祖先
+\item 有向无环图(DAG)中边$(u,v)$：$fTime(u) > fTime(v)$
+\end{itemize}
+
+% ===== 第10章 =====
+\section*{十二、第10章  图应用（★★★）}
+
+\subsection*{12.1 拓扑排序}
+\begin{itemize}
+\item 基于DFS：按fTime逆序输出
+\item DAG的拓扑序列可能不唯一
+\end{itemize}
+
+\subsection*{12.2 最短路径 — Dijkstra算法}
+\begin{itemize}
+\item 非负权图单源最短路径
+\item 每次选择当前距离最小的未访问顶点进行松弛
+\item 时间复杂度：$O((V+E)\log V)$（使用优先队列）
+\end{itemize}
+
+\subsection*{12.3 关键路径 — AOE网}
+\begin{itemize}
+\item \textbf{AOE网}：边表示活动（带权=时间），顶点表示事件
+\item \textbf{关键路径}：从源点到汇点的最长路径
+\item \textbf{关键活动}：关键路径上的活动
+\item 加速关键活动才能缩短工期
+\item 期末练习第4题：给AOE网 → 画邻接表 → 算最少时间 → 找关键路径 → 分析加速哪些活动
+\end{itemize}
+
+% ===== 第11章 =====
+\section*{十三、第11章  优先级队列 — 堆（★★★）}
+
+\subsection*{13.1 完全二叉堆}
+\begin{itemize}
+\item 物理存储：完全二叉树的\textbf{层次遍历}次序（存于向量中）
+\item 形态：底部呈锯齿状的三角形（缺右角）
+\item \textbf{大顶堆}：任何节点的值 $\geq$ 其孩子（兄弟间无大小关系）
+\item 最大元素在\textbf{根节点}（不是叶子）
+\end{itemize}
+
+\subsection*{13.2 堆操作}
+\begin{itemize}
+\item \textbf{插入}：插入到底层 → 上滤，时间复杂度 $O(\log n)$
+\item \textbf{删除最大元}：删除根节点 → 用最后一个元素替换 → 下滤，时间复杂度 $O(\log n)$
+\item \textbf{Floyd建堆}：自下而上的下滤，时间复杂度 $\Theta(n)$
+\item 逐个插入建堆：自上而下的上滤，时间复杂度 $O(n\log n)$
+\end{itemize}
+
+\subsection*{13.3 堆排序}
+\begin{itemize}
+\item 流程：建堆 → 不断调用 \texttt{delMax()}（交换堆顶与末元素 → 下滤）
+\item 本质上类似\textbf{选择排序}
+\item 时间复杂度：$\Theta(n\log n)$，空间复杂度：$O(1)$（就地排序）
+\item \textbf{堆排序代码要点}（期末练习第1题）：
+  \begin{itemize}
+  \item \texttt{heapify(A, n)}：从 $i=n/2-1$ 向下调用 \texttt{percolateDown}
+  \item \texttt{heapSort}：每次交换 $A[0]$ 与 $A[n-1]$，然后对前 $n-1$ 个元素下滤
+  \end{itemize}
+\end{itemize}
+
+% ===== 第12章 =====
+\section*{十四、第12章  串（★★）}
+
+\subsection*{14.1 串匹配算法}
+\begin{itemize}
+\item \textbf{蛮力匹配}：时间复杂度 $O(mn)$（m模式串长，n文本串长）
+\item \textbf{KMP算法}：利用next表避免回溯，时间复杂度 $O(m+n)$
+\end{itemize}
+
+% ===== 第13章 =====
+\section*{十五、第13章  排序（★★★）}
+
+\subsection*{15.1 排序算法对比}
+
+\begin{tabular}{cccccc}
+\toprule
+\textbf{算法} & \textbf{最好} & \textbf{平均} & \textbf{最坏} & \textbf{空间} & \textbf{稳定性} \\
+\midrule
+起泡排序 & $\Theta(n)$ & $\Theta(n^2)$ & $\Theta(n^2)$ & $O(1)$ & 稳定 \\
+选择排序 & $\Theta(n^2)$ & $\Theta(n^2)$ & $\Theta(n^2)$ & $O(1)$ & 不稳定 \\
+插入排序 & $\Theta(n)$ & $\Theta(n^2)$ & $\Theta(n^2)$ & $O(1)$ & 稳定 \\
+归并排序 & $\Theta(n\log n)$ & $\Theta(n\log n)$ & $\Theta(n\log n)$ & $O(n)$ & 稳定 \\
+快速排序 & $\Theta(n\log n)$ & $\Theta(n\log n)$ & $\Theta(n^2)$ & $O(\log n)$ & 不稳定 \\
+堆排序 & $\Theta(n\log n)$ & $\Theta(n\log n)$ & $\Theta(n\log n)$ & $O(1)$ & 不稳定 \\
+基数排序 & — & $\Theta(d(n+r))$ & — & $O(n+r)$ & 稳定 \\
+\bottomrule
+\end{tabular}
+
+\subsection*{15.2 快速排序}
+\begin{itemize}
+\item \textbf{轴点选取}：三者取中比随机选取更平衡
+\item 随机选取不平衡概率（长短比$>9:1$）= 0.2；三者取中 = 0.056
+\item \textbf{u和v比较的充要条件}：对于介于u和v之间的所有元素，第一个被选为轴点的是u或v
+\end{itemize}
+
+\subsection*{15.3 基数排序}
+\begin{itemize}
+\item 对 $\{19, 17, 23\}$ 先按个位再按十位排序：
+  \begin{itemize}
+  \item 若第二步（十位）排序稳定 → 正确
+  \item 若第一步（个位）排序稳定 → 不一定正确（第二步必须稳定）
+  \end{itemize}
+\end{itemize}
+
+\subsection*{15.4 抽象数据类型}
+\begin{itemize}
+\item 同一个抽象数据类型可用多种数据结构实现（ADT $\neq$ 数据结构）
+\item 抽象数据类型不决定数据的存储方式
+\end{itemize}
+
+% ===== 综合题专项 =====
+\section*{十六、综合应用题专项突破}
+
+\subsection*{16.1 Huffman编码（期末练习第2题）}
+\begin{itemize}
+\item 已知某字符编码为\textbf{0101}：
+  \begin{itemize}
+  \item \textbf{不可能出现}：0、01、010（它们是0101的前缀）、以0101为前缀的编码
+  \item \textbf{一定会出现}：以1、00、011、0100为开头的编码
+  \end{itemize}
+\item \textbf{原理}：Huffman树中，编码为0/1路径；某路径存在则所有祖先路径必须存在；某路径存在则以其为前缀的更长路径不能是叶子
+\end{itemize}
+
+\subsection*{16.2 散列表计算（期末练习第3题）}
+\begin{itemize}
+\item 常见考题模式：
+  1. 给定散列函数 $H(k)$ + 冲突解决策略 + 关键码序列
+  2. 构造散列表（画图）
+  3. 计算装填因子
+  4. 计算成功/失败平均查找长度(ASL)
+\end{itemize}
+
+\subsection*{16.3 AOE网与关键路径（期末练习第4题）}
+\begin{itemize}
+\item 常见考题模式：
+  1. 画邻接表
+  2. 计算最少所需时间（= 关键路径长度）
+  3. 找出关键路径
+  4. 分析加速哪些活动可缩短工期
+\end{itemize}
+
+\subsection*{16.4 堆排序代码（期末练习第1题）}
+\begin{itemize}
+\item 常见考题模式：给残缺代码，填入关键语句
+\item 核心函数：\texttt{heapify()}、\texttt{percolateDown()}、\texttt{heapSort()}
+\end{itemize}
+
+% ===== 附录 =====
+\section*{附录：高频易错点速查}
+
+\begin{enumerate}[left=0pt]
+\item \textbf{Hailstone问题}：不能确定是否存在n使程序无法终止（不要选"部分n无穷"）
+\item \textbf{图灵机纸带}：无限长（不要选"有限长"）
+\item \textbf{RAM存储空间}：有限（寄存器数量有限）
+\item \textbf{调和级数}：$1+1/2+\cdots+1/n = O(\log n)$，不是 $O(n\log n)$
+\item \textbf{有序向量唯一化}：重复元素必定全部紧邻分布
+\item \textbf{列表二分查找}：不能（因为不能$O(1)$循秩访问）
+\item \textbf{树删除任一条边}：得到的是森林（不是树）
+\item \textbf{先序+后序遍历}：不能唯一确定二叉树
+\item \textbf{AVL插入后子树高度}：不变；\textbf{AVL删除后}：可能减小1
+\item \textbf{B树高度减少}：只发生于根节点两个孩子合并
+\item \textbf{栈混洗非法模式}：$\{k,i,j\}$（其中$i<j<k$，k和i先出，j在后）
+\item \textbf{DFS有BACKWARD边} $\Leftrightarrow$ 图包含环路
+\item \textbf{DAG中边(u,v)}：$fTime(u) > fTime(v)$
+\item \textbf{大顶堆最大元素}：在根节点（不在叶子）
+\item \textbf{选择排序稳定实现}：每趟取最小元素移到前方，选最靠前者
+\item \textbf{快速排序两元素比较条件}：介于它们之间的元素中第一个被选为轴点的是其中一个
+\item \textbf{平方探测装填因子上限}：0.5
+\item \textbf{Floyd建堆}：自下而上的下滤，$\Theta(n)$
+\end{enumerate}
+
+\end{document}
