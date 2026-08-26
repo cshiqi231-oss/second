@@ -1,0 +1,992 @@
+% -*- coding: utf-8 -*-
+\documentclass[12pt,a4paper]{ctexart}
+
+% ---------- 页面设置 ----------
+\usepackage[top=2cm,bottom=2cm,left=2.5cm,right=2.5cm]{geometry}
+\usepackage{amsmath,amssymb,amsfonts}
+\usepackage{booktabs}
+\usepackage{tcolorbox}
+\usepackage{enumitem}
+\usepackage{fancyhdr}
+\usepackage{hyperref}
+\usepackage{atbegshi}
+\AtBeginShipout{\ifnum\value{page}=1\else\global\AtBeginShipout{}\fi}
+\usepackage{physics}
+\usepackage[version=4]{mhchem}
+\usepackage{longtable}
+
+\hypersetup{
+    colorlinks=true,
+    linkcolor=blue,
+    urlcolor=blue,
+}
+
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small 原子物理学复习资料}
+\fancyhead[R]{\small 2026 春}
+\fancyfoot[C]{\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+
+% ---------- 自定义盒子 ----------
+\newtcolorbox{keybox}{
+    colback=blue!5!white, colframe=blue!75!black,
+    fonttitle=\bfseries, title=核心要点,
+    before skip=10pt, after skip=10pt,
+}
+
+\newtcolorbox{formulabox}{
+    colback=green!3!white, colframe=green!50!black,
+    fonttitle=\bfseries, title=重要公式,
+    before skip=10pt, after skip=10pt,
+}
+
+\newtcolorbox{notebox}{
+    colback=yellow!5!white, colframe=yellow!75!black,
+    fonttitle=\bfseries, title=考点提示,
+    before skip=10pt, after skip=10pt,
+}
+
+\newtcolorbox{historybox}{
+    colback=gray!5!white, colframe=gray!50!black,
+    fonttitle=\bfseries, title=科学史与诺奖,
+    before skip=10pt, after skip=10pt,
+}
+
+% ===== 正文 =====
+\begin{document}
+
+% ===== 封面 =====
+\begin{titlepage}
+    \centering
+    \vspace*{2cm}
+    {\Huge \textbf{原子物理学}}\\[0.5cm]
+    {\Large \textbf{复习资料}}\\[0.8cm]
+    {\large 2026 年春季学期}\\[0.5cm]
+    {\large 任课教师：郑阳恒}\\[0.5cm]
+    {\large 中国科学院大学}\\[2cm]
+    {\large 内容涵盖第1--8章}\\[0.3cm]
+    {\large 含所有核心概念、重要公式与典型应用}\\[0.3cm]
+    {\large 适用于考前系统复习与知识梳理}\\[3cm]
+    \vfill
+\end{titlepage}
+
+\tableofcontents
+\newpage
+
+% ======================================================================
+\section{原子的核式模型}
+
+\subsection{原子概念的形成与早期实验}
+
+\begin{keybox}
+原子物理学的研究对象是\textbf{原子的结构}、\textbf{内部运动规律}及\textbf{原子与外界相互作用的规律}。原子尺度约 $10^{-10}\,\text{m}$，是物质微观结构的第一层次。
+\end{keybox}
+
+\subsubsection*{早期原子论发展}
+
+\begin{itemize}[leftmargin=*]
+    \item \textbf{1803年，道尔顿}提出科学原子论和\textbf{倍比定律}：元素由不可分割的原子组成，化学反应是原子的重新组合
+    \item \textbf{1808年，盖·吕萨克}发现气体反应体积定律
+    \item \textbf{1811年，阿伏伽德罗}提出分子假说——区分原子与分子，解释体积定律
+    \item \textbf{1827年，布朗}发现布朗运动——间接证实分子存在和热运动
+\end{itemize}
+
+\subsubsection*{电子的发现}
+
+\begin{historybox}
+\textbf{J.J.汤姆逊}1897年通过阴极射线实验测定电子比荷 $e/m$——1906年诺奖。
+\textbf{密立根}1909年油滴实验精确测定 $e = 1.602 \times 10^{-19}\,\text{C}$——1923年诺奖。
+\end{historybox}
+
+\textbf{电子基本参数}：
+\[
+e = 1.60217733 \times 10^{-19}\,\text{C}, \quad 
+m_e = 9.1093897 \times 10^{-31}\,\text{kg}, \quad
+e/m_e = 1.7588 \times 10^{11}\,\text{C/kg}
+\]
+
+\subsection{汤姆逊模型（1903）}
+
+\textbf{“葡萄干蛋糕”模型}：正电荷均匀分布在原子球体中，电子镶嵌其中。能定性解释元素周期性和线光谱，但\textbf{致命缺陷}是无法解释大角散射——预测散射角 $>90^\circ$ 的概率约 $10^{-3500}$。
+
+\subsection{卢瑟福 $\alpha$ 粒子散射实验（1909--1911）}
+
+盖革和马斯登用 $\alpha$ 粒子轰击金箔：
+
+\begin{keybox}
+\textbf{实验结果}：绝大多数 $\alpha$ 粒子方向不变；极少数（$\sim 1/8000$）发生大角散射（$\theta > 90^\circ$），甚至反弹。
+
+\textbf{结论}：汤姆逊模型被推翻，卢瑟福提出\textbf{原子有核结构模型}——正电荷和绝大部分质量集中在极小的原子核（$<10^{-14}\,\text{m}$）中。
+\end{keybox}
+
+\textbf{库仑散射公式推导假设}：$\alpha$ 粒子和核均为点电荷；核固定不动；忽略电子；只考虑单次散射。
+
+\begin{formulabox}
+\textbf{库仑散射公式}：
+\[
+b = \frac{a}{2} \cot\frac{\theta}{2}, \quad a = \frac{1}{4\pi\varepsilon_0} \frac{2Ze^2}{E_k}
+\]
+$b$：瞄准距离；$\theta$：散射角；$E_k$：$\alpha$ 粒子动能。$b$ 越小 $\Rightarrow$ $\theta$ 越大。
+
+\textbf{卢瑟福散射公式（微分截面）}：
+\[
+\frac{d\sigma}{d\Omega} = \left(\frac{1}{4\pi\varepsilon_0}\right)^2 
+\left(\frac{Ze^2}{4E_k}\right)^2 \frac{1}{\sin^4(\theta/2)}
+\]
+
+\textbf{四大特征}：
+\begin{enumerate}
+    \item $\propto 1/\sin^4(\theta/2)$ —— 小角散射占主导
+    \item $\propto Z^2$ —— 重核散射更强
+    \item $\propto 1/E_k^2$ —— 低能散射更强
+    \item $\propto$ 靶厚 $t$ 和原子数密度
+\end{enumerate}
+\end{formulabox}
+
+盖革和马斯登通过系统实验验证了上述全部预言，确立了核式结构模型。
+
+\subsection{原子核基本参数}
+
+\begin{itemize}
+    \item 核电荷：$+Ze$，核半径：$R = r_0 A^{1/3}$，$r_0 \approx 1.2\,\text{fm}$（$1\,\text{fm}=10^{-15}\,\text{m}$）
+    \item 原子半径 $\sim 10^{-10}\,\text{m}$，核比原子小 $10^4\sim10^5$ 倍，内部大部分是“空的”
+\end{itemize}
+
+\newpage
+
+% ======================================================================
+\section{玻尔的氢原子理论}
+
+\subsection{氢原子光谱}
+
+巴尔末（1885）发现可见光区四条谱线的简单公式：
+\[
+\lambda = B\frac{n^2}{n^2-4},\; B=3645.6\,\text{\AA},\; n=3,4,5,6
+\]
+
+\begin{formulabox}
+\textbf{里德伯公式（1890）——广义巴尔末公式}：
+\[
+\tilde{\nu} = \frac{1}{\lambda} = R_H\left(\frac{1}{m^2} - \frac{1}{n^2}\right), \quad n > m
+\]
+$R_H = 1.09737315 \times 10^7\,\text{m}^{-1}$。
+
+也可写为光谱项形式：$\tilde{\nu} = T(m) - T(n)$，$T(n) = R_H/n^2$——Ritz组合原理。
+\end{formulabox}
+
+\textbf{谱线系}：莱曼系（$m=1$，紫外）| 巴尔末系（$m=2$，可见）| 帕邢系（$m=3$，红外）| 布拉开系（$m=4$）| 普丰德系（$m=5$）
+
+\subsection{黑体辐射——量子论的诞生}
+
+\begin{formulabox}
+\textbf{斯特藩-玻尔兹曼定律}：$j = \sigma T^4$，$\sigma = 5.67 \times 10^{-8}\,\text{W/(m}^2\!\cdot\!\text{K}^4\text{)}$
+
+\textbf{维恩位移定律}：$\lambda_{\max}T = b$，$b = 2.898 \times 10^{-3}\,\text{m}\!\cdot\!\text{K}$
+\end{formulabox}
+
+\subsubsection*{“紫外灾难”}
+
+\begin{itemize}
+    \item 维恩公式（1896）——高频吻合、低频偏离
+    \item 瑞利-金斯公式：$u(\nu,T) = \frac{8\pi\nu^2}{c^3}k_B T$——低频吻合、高频 $\to\infty$（紫外灾难）
+    \item 根源：经典能量均分定理要求每个自由度平均能量 $k_B T$，场有无穷自由度 $\Rightarrow$ 发散
+\end{itemize}
+
+\begin{keybox}
+\textbf{普朗克量子假说（1900.12.14——量子物理诞生日）}：
+\begin{enumerate}
+    \item 谐振子能量分立：$E = nh\nu$，$n=0,1,2,\ldots$，$h = 6.626 \times 10^{-34}\,\text{J}\!\cdot\!\text{s}$
+    \item 能量变化量子化：$\Delta E = h\nu$
+\end{enumerate}
+\end{keybox}
+
+\begin{formulabox}
+\textbf{普朗克黑体辐射公式}：
+\[
+u(\nu,T) = \frac{8\pi h\nu^3}{c^3}\frac{1}{e^{h\nu/k_BT}-1}
+\]
+高频极限 $\to$ 维恩；低频极限 $\to$ 瑞利-金斯。
+\end{formulabox}
+
+\subsection{光电效应（爱因斯坦，1905）}
+
+\begin{keybox}
+\textbf{实验规律}：截止频率 $\nu_0$（光频率低于此无光电子）；瞬时性（$<10^{-9}\,\text{s}$）；$E_{k,\max}$ 只取决于频率（与光强无关）。
+
+\textbf{经典困难}：波动论预测能量取决于光强而非频率；电子需要时间积累能量。
+\end{keybox}
+
+\begin{formulabox}
+\textbf{爱因斯坦光电方程}：$h\nu = W + \frac{1}{2}m_ev_{\max}^2$
+
+$W = h\nu_0$ 为逸出功。遏止电压：$eV_0 = h\nu - W$。$V_0$-$\nu$ 直线斜率 $= h/e$。
+\end{formulabox}
+
+\subsection{康普顿散射（1923）}
+
+X 射线经石墨散射后波长变长，$\Delta\lambda$ 随散射角 $\theta$ 增大而增大：
+
+\begin{formulabox}
+\textbf{康普顿散射公式}：
+\[
+\lambda' - \lambda = \frac{h}{m_ec}(1-\cos\theta) = \lambda_C(1-\cos\theta)
+\]
+$\lambda_C = h/(m_e c) = 2.426 \times 10^{-12}\,\text{m}$（电子康普顿波长）。
+
+物理图像：光子与自由电子弹性碰撞 $\Rightarrow$ 光子损失能量 $\Rightarrow$ 波长变长。验证了光子动量 $p=h/\lambda$。
+\end{formulabox}
+
+\begin{notebox}
+可见光 $\lambda \gg \lambda_C$，$\Delta\lambda/\lambda$ 极小——康普顿效应需用短波长（X/$\gamma$ 射线）才能观察到。
+\end{notebox}
+
+\subsection{玻尔氢原子模型（1913）}
+
+\begin{keybox}
+\textbf{玻尔三条基本假设}：
+\begin{enumerate}
+    \item \textbf{定态假设}：电子在特定轨道上运动时不辐射电磁波（违背经典电动力学）
+    \item \textbf{频率条件}：$h\nu = E_n - E_m$（定态间跃迁发射/吸收光子）
+    \item \textbf{角动量量子化}：$L = m_e v r = n\hbar$，$n=1,2,3,\ldots$
+\end{enumerate}
+\end{keybox}
+
+\begin{formulabox}
+由库仑力提供向心力 + 角动量量子化 $\Rightarrow$
+
+\textbf{轨道半径}：$r_n = a_0 n^2$，$a_0 = 0.529\,\text{\AA}$（玻尔半径）
+
+\textbf{能级}：$E_n = -\dfrac{m_e e^4}{8\varepsilon_0^2 h^2}\dfrac{1}{n^2} = -\dfrac{Rhc}{n^2} = -\dfrac{13.6}{n^2}\,\text{eV}$
+
+\textbf{里德伯常量（理论值）}：$R_\infty = \dfrac{m_e e^4}{8\varepsilon_0^2 h^3 c} = 1.0973731 \times 10^7\,\text{m}^{-1}$
+
+用约化质量 $\mu = m_e M/(m_e+M)$ 修正后与实验精确吻合。
+\end{formulabox}
+
+\subsubsection*{夫兰克-赫兹实验（1914）}
+
+电子与汞原子蒸气碰撞，在 $4.9\,\text{V}$（及 $9.8,14.7\,\text{V}$）时动能突降，同时发射 $\lambda=2537\,\text{\AA}$（$h\nu = 4.9\,\text{eV}$）紫外光——\textbf{首次直接证明原子能级分立}。1925年诺奖。
+
+\begin{notebox}
+\textbf{玻尔模型局限}：无法处理多电子原子、不能解释谱线相对强度和精细结构、不自治（经典+量子混合）。但“定态”“跃迁”概念被量子力学继承。
+\end{notebox}
+
+\newpage
+
+% ======================================================================
+\section{量子力学初步}
+
+\subsection{德布罗意物质波（1924）}
+
+\begin{keybox}
+\textbf{波粒二象性}：实物粒子也具有波动性。
+
+\textbf{德布罗意关系}：$E = h\nu = \hbar\omega$，$p = h/\lambda = \hbar k$
+
+\textbf{非相对论电子波长}：$\lambda = h/\sqrt{2m_e E_k} \approx 12.26/\sqrt{V}\,\text{\AA}$（$V$为加速电压/V）
+\end{keybox}
+
+戴维孙-革末实验（1927）：$54\,\text{eV}$ 电子在镍单晶上的衍射满足布拉格公式，$\lambda_{\text{exp}} = 1.65\,\text{\AA}$ 与德布罗意公式 $\lambda_{\text{calc}} = 1.67\,\text{\AA}$ 一致——证实电子波动性。1937年诺奖（与G.P.汤姆逊共享）。
+
+\subsection{海森堡不确定原理（1927）}
+
+\begin{formulabox}
+\[
+\Delta x \cdot \Delta p_x \geq \frac{\hbar}{2}, \quad \Delta E \cdot \Delta t \geq \frac{\hbar}{2}
+\]
+本质：微观粒子波粒二象性的内禀属性，非测量仪器限制。
+\end{formulabox}
+
+\subsection{波函数与薛定谔方程}
+
+\textbf{玻恩统计解释}（1926）：$|\psi(\mathbf{r},t)|^2 dV$ = 在 $dV$ 内找到粒子的概率。
+
+\textbf{波函数标准条件}：单值、有限、连续、归一化（$\int|\psi|^2 dV = 1$）。
+
+\begin{formulabox}
+\textbf{含时薛定谔方程}：$i\hbar\frac{\partial}{\partial t}\Psi = \hat{H}\Psi$，$\hat{H} = -\frac{\hbar^2}{2m}\nabla^2 + V$
+
+\textbf{定态薛定谔方程}（$V$ 不显含 $t$）：$\hat{H}\psi = E\psi$
+
+\textbf{量子力学算符}（$\hat{x}=x$，$\hat{p}_x=-i\hbar\partial/\partial x$，$\hat{H}=-\frac{\hbar^2}{2m}\nabla^2+V$，$\hat{L}_z=-i\hbar\partial/\partial\varphi$）
+\end{formulabox}
+
+\subsection{一维无限深方势阱}
+
+\begin{formulabox}
+$V(x) = 0\;(0<x<a)$，$V=\infty$（其它）。
+
+解：$\psi_n(x) = \sqrt{\frac{2}{a}}\sin\frac{n\pi x}{a}$，$E_n = \frac{\hbar^2\pi^2}{2ma^2}n^2$，$n=1,2,3,\ldots$
+
+特征：能量量子化 $E_n\propto n^2$；存在零点能 $E_1\neq0$；节点数 $=n-1$。
+\end{formulabox}
+
+\subsection{氢原子的量子力学解}
+
+\begin{formulabox}
+\textbf{量子数}：
+\begin{itemize}
+    \item 主量子数 $n=1,2,\ldots$ $\to$ 能量 $E_n = -13.6/n^2\,\text{eV}$
+    \item 角量子数 $l=0,1,\ldots,n-1$ $\to$ 角动量 $L=\sqrt{l(l+1)}\hbar$
+    \item 磁量子数 $m=0,\pm1,\ldots,\pm l$ $\to$ $L_z=m\hbar$
+\end{itemize}
+能级简并度：$g_n = \sum_{l=0}^{n-1}(2l+1) = n^2$。
+
+$l=0,1,2,3,\ldots$ 记为 s, p, d, f, g, h, i
+\end{formulabox}
+
+关键区别：玻尔模型 $L=n\hbar$；量子力学 $L=\sqrt{l(l+1)}\hbar$，基态 $l=0$，$L=0$。
+
+\newpage
+
+% ======================================================================
+\section{电子自旋和原子能级的精细结构}
+
+\subsection{斯特恩-盖拉赫实验（1922）}
+
+\begin{keybox}
+银原子束经非均匀磁场后分裂为\textbf{两束}（非 $2l+1$ 束）——证明存在不能用轨道角动量解释的\textbf{内禀角动量}：电子自旋。银原子基态 $l=0$，两束对应自旋两个取向。斯特恩1943年诺奖。
+\end{keybox}
+
+\subsection{电子自旋}
+
+\begin{formulabox}
+自旋量子数 $s=1/2$，角动量大小 $S = \sqrt{s(s+1)}\hbar = \frac{\sqrt{3}}{2}\hbar$
+
+$S_z = m_s\hbar$，$m_s = \pm 1/2$
+
+自旋磁矩：$\boldsymbol{\mu}_s = -g_s\frac{e}{2m_e}\mathbf{S}$，$g_s \approx 2$（狄拉克方程自然导出）
+
+\textbf{自旋的物理本质}：自旋不是电子的机械转动（若视为旋转小球，表面速度将超过光速），而是一种\textbf{内禀角动量}——量子力学赋予基本粒子的固有属性，没有经典对应。
+\end{formulabox}
+
+\subsubsection*{自旋假说的实验证据}
+
+除斯特恩-盖拉赫实验外，支持自旋假说的重要实验证据还包括：
+\begin{itemize}
+    \item \textbf{碱金属光谱的双线结构}：如钠 D 线的 $589.0/589.6\,\text{nm}$ 双重线——如果不考虑自旋，$l=1$ 态（$m=0,\pm1$）在无外磁场时简并，无法解释双线
+    \item \textbf{反常塞曼效应}：谱线在外磁场中分裂为多于三条——普通的轨道角动量无法解释
+    \item \textbf{爱因斯坦-德哈斯实验}（1915）：通过测量铁磁棒的磁化和机械旋转的关系，直接验证了自旋的 $g_s \approx 2$
+\end{itemize}
+
+\subsection{自旋-轨道耦合与精细结构}
+
+物理图像：电子静止系中核绕电子运动产生磁场 $\mathbf{B} \propto \mathbf{L}$，与自旋磁矩作用 $\Delta E = -\boldsymbol{\mu}_s \cdot \mathbf{B} \propto \mathbf{L}\cdot\mathbf{S}$。
+
+\begin{formulabox}
+总角动量 $\mathbf{J} = \mathbf{L} + \mathbf{S}$，$J = \sqrt{j(j+1)}\hbar$，$j = l\pm 1/2$
+
+\textbf{精细结构常数}：$\alpha = e^2/(4\pi\varepsilon_0\hbar c) \approx 1/137$
+
+\textbf{朗德 $g$ 因子}：
+\[
+g_J = 1 + \frac{J(J+1) - L(L+1) + S(S+1)}{2J(J+1)}
+\]
+
+磁场中能级分裂（反常塞曼效应）：$\Delta E = g_J m_j \mu_B B$，$\mu_B = e\hbar/(2m_e)$ 为玻尔磁子。
+\end{formulabox}
+
+\subsection{碱金属原子光谱}
+
+碱金属（Li, Na, K, Rb, Cs, Fr）只有一个价电子，其余形成原子实。由于\textbf{轨道贯穿}和\textbf{原子实极化}，能级依赖于 $n$ 和 $l$：
+
+\begin{formulabox}
+$E_{nl} = -\dfrac{Rhc}{(n-\Delta_{nl})^2}$，$\Delta_{nl}$ 为量子亏损（$s>p>d>f$）。
+
+\textbf{轨道贯穿效应}：对于小 $l$ 的轨道（特别是 s 电子），电子云有显著的概率穿透原子实区域，感受到更大的有效核电荷 $\Rightarrow$ 能级更负 $\Rightarrow$ 量子亏损 $\Delta_{nl}$ 更大。
+
+\textbf{原子实极化效应}：价电子使原子实的正负电荷中心分离，产生诱导偶极矩，附加的吸引力也使能级略降。
+\end{formulabox}
+
+\textbf{精细结构双重线}：由于自旋-轨道耦合，碱金属的 $l \neq 0$ 的能级分裂为 $j = l \pm 1/2$ 两个子能级。著名的钠 D 线就是 $3P_{3/2} \to 3S_{1/2}$（$589.0\,\text{nm}$，$D_2$线）和 $3P_{1/2} \to 3S_{1/2}$（$589.6\,\text{nm}$，$D_1$线）的双重结构。
+
+\subsubsection*{塞曼效应分类}
+
+\begin{itemize}
+    \item \textbf{正常塞曼效应}：$S=0$（总自旋为零）时，能级在磁场中分裂为 $2L+1$ 个等间距子能级，光谱线分裂为三条（$\Delta m = 0,\pm 1$）。历史上一度认为“正常”，后来发现仅适用于单重态。
+    \item \textbf{反常塞曼效应}：$S \neq 0$ 时，由于朗德 $g$ 因子与 $J$ 的依赖性，能级分裂不再均匀，谱线分裂也更为复杂——这是“反常”的来源，实则更为普遍。
+    \item \textbf{帕邢-巴克效应}：强磁场中（外磁场作用 $\gg$ 自旋-轨道耦合），LS 耦合被“破坏”，$L$ 和 $S$ 各自独立绕外磁场进动，回归简单分裂图样。
+\end{itemize}
+
+\newpage
+
+% ======================================================================
+\section{多电子原子}
+
+\subsection{泡利不相容原理（1925）}
+
+\begin{keybox}
+同一原子中任意两个电子不能具有完全相同的四个量子数 $(n,l,m_l,m_s)$。
+
+每个亚壳层 $(n,l)$ 最多容纳 $2(2l+1)$ 个电子。
+\end{keybox}
+
+\subsection{电子壳层结构与填充规则}
+
+电子排布遵循\textbf{能量最低原理} $+$ 泡利原理。经验填充顺序（$n+l$ 规则）：
+
+$1s \to 2s \to 2p \to 3s \to 3p \to \mathbf{4s} \to 3d \to 4p \to 5s \to 4d \to 5p \to 6s \to 4f \to 5d \to 6p \to \cdots$
+
+\begin{notebox}
+$4s$（$n+l=4$）先于 $3d$（$n+l=5$）填充——解释了过渡金属的电子排布。
+\end{notebox}
+
+\subsection{角动量耦合}
+
+\subsubsection*{LS耦合（Russell-Saunders耦合）——轻原子（$Z<40$）}
+
+$\mathbf{L}=\sum\mathbf{l}_i$，$\mathbf{S}=\sum\mathbf{s}_i$，$\mathbf{J}=\mathbf{L}+\mathbf{S}$
+
+$L = l_1+l_2,\ldots,|l_1-l_2|$；$S = 0,1$（两个电子）；$J = L+S,\ldots,|L-S|$
+
+光谱项符号：${}^{2S+1}L_J$。$L=0,1,2,3,4,\ldots$ 记为 S,P,D,F,G,\ldots
+
+\subsubsection*{jj耦合——重原子（$Z>75$）}
+
+每个电子 $\mathbf{l}_i+\mathbf{s}_i \to \mathbf{j}_i$，各 $\mathbf{j}_i$ 再耦合成 $\mathbf{J}$。
+
+\subsection{洪特规则——确定基态光谱项}
+
+\begin{keybox}
+\textbf{规则一}：$S$ 取泡利原理允许的最大值（自旋平行 $\to$ 空间分离 $\to$ 库仑排斥能低）
+
+\textbf{规则二}：$S$ 相同取最大 $L$
+
+\textbf{规则三}：亚壳层未满一半 $J=|L-S|$，超过一半 $J=L+S$
+\end{keybox}
+
+例：碳 $2p^2$ 基态 $\to$ ${}^{3}P_0$（$S=1,L=1$，未半满 $J=0$）。
+
+\subsubsection*{洪特规则应用举例}
+
+\textbf{氧原子基态}：$1s^2 2s^2 2p^4$。$2p^4$ 可视为 $2p^2$ 的互补（$4 = 6-2$）。$2p^4$ 超过半满 $\Rightarrow$ 与 $2p^2$ 相同的 $S$ 和 $L$，但 $J = L+S$。所以氧基态：$S=1$，$L=1$，$J=1+1=2$ $\Rightarrow$ ${}^{3}P_2$。
+
+\textbf{锰原子基态}：$[\text{Ar}]3d^5 4s^2$。$3d^5$ 恰好半满：$S=5/2$，$L=0$（$m_l$ 取值 $+2,+1,0,-1,-2$ 使 $M_L=0$），$J=S=5/2$ $\Rightarrow$ ${}^{6}S_{5/2}$。
+
+\begin{notebox}
+\textbf{LS耦合和jj耦合的过渡}：对于中等质量的原子（$40<Z<75$），两种耦合方案之间的过渡使得光谱分析变得复杂。一般来说：$nl$ 越小（轨道贯穿效应越强），越接近 LS 耦合；$nl$ 越大，自旋-轨道耦合越显著，但通常仍为 LS 耦合描述。
+\end{notebox}
+
+\subsection{辐射跃迁选择定则（LS耦合）}
+
+\begin{formulabox}
+\begin{itemize}
+    \item $\Delta l = \pm 1$（单电子跃迁，宇称必变——Laporte定则）
+    \item $\Delta S = 0$（自旋禁戒——不同多重态间跃迁禁止）
+    \item $\Delta L = 0,\pm 1$（$L=0\to L=0$ 禁戒）
+    \item $\Delta J = 0,\pm 1$（$J=0\to J=0$ 禁戒）
+\end{itemize}
+\end{formulabox}
+
+\newpage
+
+% ======================================================================
+\section{X射线和激光}
+
+\subsection{X射线——发现与产生}
+
+\begin{historybox}
+伦琴1895年发现X射线——1901年首届诺贝尔物理学奖。19世纪末三大发现：X射线、放射性（贝克勒尔）、电子（汤姆逊）。
+\end{historybox}
+
+\begin{keybox}
+\textbf{产生机制}：高速电子轰击金属靶：
+
+1.\textbf{轫致辐射}（连续谱）：电子在靶核库仑场中减速 $\to$ 辐射光子。电子可能经历不同程度的减速 $\to$ 连续能量谱。
+
+2.\textbf{特征辐射}（线状谱）：靶原子内层电子被击出 $\to$ 外层电子跃迁填补 $\to$ 辐射特定能量光子。
+\end{keybox}
+
+\begin{formulabox}
+\textbf{杜安-亨特关系}（连续谱短波极限）：
+\[
+\lambda_{\min} = \frac{hc}{eV} = \frac{1.23981}{V(\text{kV})}\,\text{nm}
+\]
+电子动能全部转化为一个光子 $\Rightarrow$ 最短波长。可精确测定 $h$。
+\end{formulabox}
+
+\subsection{X射线衍射}
+
+劳厄（1912）用晶体作为X射线天然光栅——证实X射线是电磁波，晶体有周期结构。1914年诺奖。
+
+\begin{formulabox}
+\textbf{布拉格公式}（1913）：$2d\sin\theta = n\lambda$，$d$：晶面间距，$\theta$：掠射角。
+
+两种应用：已知$\lambda$测$d$（结构分析）；已知$d$测$\lambda$（光谱分析）。
+\end{formulabox}
+
+\subsection{莫塞莱定律（1913）}
+
+\begin{formulabox}
+$\sqrt{\tilde{\nu}} \propto Z$（特征X射线波数平方根与原子序数成线性关系）
+
+\textbf{历史意义}：确定了 $Z$ 的物理本质（核电荷数）；预测未知元素；修正周期表中Ar/K、Co/Ni、Te/I等位置。
+\end{formulabox}
+
+\subsection{激光原理}
+
+爱因斯坦1917年提出三种辐射过程：
+
+\begin{center}
+\begin{tabular}{lll}
+\toprule
+\textbf{过程} & \textbf{速率} & \textbf{特征} \\
+\midrule
+自发辐射 & $A_{21}N_2$ & 独立于外场，非相干 \\
+受激吸收 & $B_{12}\rho N_1$ & 需外场 \\
+受激辐射 & $B_{21}\rho N_2$ & \textbf{同频同相同向同偏振}——相干光子 \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\begin{formulabox}
+爱因斯坦系数关系：$B_{12}=B_{21}$，$A_{21}/B_{21}=8\pi h\nu^3/c^3$
+\end{formulabox}
+
+\begin{keybox}
+\textbf{产生激光的三个必要条件}：
+
+1.\textbf{粒子数反转}（$N_2 > N_1$）：需泵浦——至少三能级系统（二能级无法实现稳态反转）
+
+2.\textbf{光学谐振腔}：提供正反馈和模式选择
+
+3.\textbf{阈值条件}：增益 $\ge$ 损耗
+
+\textbf{激光特性}：单色性好、方向性好、相干性好、亮度高。
+\end{keybox}
+
+\newpage
+
+% ======================================================================
+\section{原子核物理概论}
+
+\subsection{核的基本性质}
+
+\begin{formulabox}
+核子质量：$m_p = 1.007276\,\text{u} = 938.272\,\text{MeV}/c^2$，$m_n = 1.008665\,\text{u} = 939.565\,\text{MeV}/c^2$
+
+$1\,\text{u} = 1.660539 \times 10^{-27}\,\text{kg} = 931.494\,\text{MeV}/c^2$（$^{12}\text{C}$质量的$1/12$）
+
+核素符号：${}_Z^A X_N$，$A=Z+N$。
+\end{formulabox}
+
+\begin{formulabox}
+\textbf{核半径}：$R = r_0 A^{1/3}$，$r_0 \approx 1.2\,\text{fm}$
+
+\textbf{核密度}：$\rho \approx 2.3 \times 10^{17}\,\text{kg/m}^3$——近乎常数，核物质近似不可压缩。
+
+\textbf{核自旋}：$A$偶$Z$偶 $\to I=0$；$A$偶$Z$奇 $\to I$为整数；$A$奇 $\to I$为半整数。
+\end{formulabox}
+
+\subsection{原子核的结合能}
+
+\begin{formulabox}
+\textbf{质量亏损}：$\Delta M = Zm_p + Nm_n - M(A,Z)$
+
+\textbf{结合能}：$B = \Delta M \cdot c^2$
+
+\textbf{比结合能}：$\varepsilon = B/A$
+\end{formulabox}
+
+\begin{keybox}
+\textbf{比结合能曲线特征}：
+\begin{itemize}
+    \item 轻核区（$A<20$）：快速上升，有起伏（$^4$He为峰）
+    \item 中等核（$20<A<90$）：$\varepsilon \approx 8.5\,\text{MeV}$，平坦
+    \item 重核区（$A>90$）：缓慢下降至 $\sim7.5\,\text{MeV}$
+    \item 峰值：$^{56}$Fe，$\varepsilon \approx 8.79\,\text{MeV}$
+\end{itemize}
+
+\textbf{释放核能途径}：裂变（重核$\to$中等核）和聚变（轻核$\to$较重核）——均趋向 $A\approx56$。
+\end{keybox}
+
+\subsection{核力}
+
+\begin{keybox}
+\textbf{核力性质}：短程（$1\sim2\,\text{fm}$）；强（$\sim10^2$倍电磁力）；电荷无关（$pp\approx nn\approx pn$）；饱和性（只与近邻作用）；有排斥芯（$<0.5\,\text{fm}$）；通过交换$\pi$介子传递。
+
+\textbf{汤川秀树}（1935）：预言$\pi$介子，力程 $\lambda \approx \hbar/(m_\pi c) \approx 1.4\,\text{fm}$。1947年鲍威尔在宇宙线中发现$\pi$介子——汤川1949年诺奖，鲍威尔1950年诺奖。
+
+\textbf{同位旋概念}：核力电荷无关性的对称性基础。海森堡1932年引入\textbf{同位旋}（Isospin）——将质子（$I_z=+1/2$）和中子（$I_z=-1/2$）视为核子在同位旋空间中的两种状态。强相互作用在同位旋空间中具有旋转对称性。
+\end{keybox}
+
+\subsection{核结构模型}
+
+除壳层模型外，其他重要核模型包括：
+
+\textbf{液滴模型}（Bohr \& Wheeler, 1939）：将原子核类比为不可压缩的带电液滴——核子间的强相互作用提供“表面张力”，库仑排斥力倾向于使核变形。该模型成功解释了核裂变机制和结合能的\textbf{半经验质量公式}（Bethe-Weizsäcker公式）：
+
+\begin{formulabox}
+$B = a_V A - a_S A^{2/3} - a_C \dfrac{Z^2}{A^{1/3}} - a_A \dfrac{(N-Z)^2}{A} + \delta(A,Z)$
+
+各项依次为：体积能（$a_V\approx15.75\,\text{MeV}$）、表面能（$a_S\approx17.8\,\text{MeV}$）、库仑能（$a_C\approx0.71\,\text{MeV}$）、对称能（$a_A\approx23.7\,\text{MeV}$）、对能项 $\delta$。
+\end{formulabox}
+
+\textbf{集体模型}（Bohr \& Mottelson, 1953）：统一了壳层模型（单粒子运动）和液滴模型（集体运动）——核子既在平均场中运动，又可以集体振动和转动。1975年诺奖。
+
+\subsection{壳层模型}
+
+\begin{keybox}
+\textbf{幻数}：$2,8,20,28,50,82,126$——质子或中子数为幻数时核特别稳定。
+
+\textbf{要点}：核子在平均场中独立运动 + 强自旋-轨道耦合（$\propto -\mathbf{L}\cdot\mathbf{S}$，与原子中符号相反，强度大得多）$\Rightarrow$ 自然给出幻数序列。
+
+双幻核：$^4_2$He$_2$，$^{16}_8$O$_8$，$^{40}_{20}$Ca$_{20}$，$^{208}_{82}$Pb$_{126}$。
+\end{keybox}
+
+\subsection{放射性衰变}
+
+\begin{formulabox}
+\textbf{指数衰变律}：$N(t) = N_0 e^{-\lambda t}$，$A(t) = A_0 e^{-\lambda t}$
+
+\textbf{半衰期}：$T_{1/2} = \ln 2/\lambda$，\textbf{平均寿命}：$\tau = 1/\lambda \approx 1.44\,T_{1/2}$
+
+活度：$1\,\text{Bq} = 1$次衰变/秒；$1\,\text{Ci} = 3.7\times10^{10}\,\text{Bq}$
+\end{formulabox}
+
+\subsubsection*{衰变类型}
+
+\begin{center}
+\begin{tabular}{llll}
+\toprule
+\textbf{类型} & \textbf{发射} & \textbf{$A$} & \textbf{$Z$} \\
+\midrule
+$\alpha$ & $^4_2$He & $-4$ & $-2$ \\
+$\beta^-$ & $e^-+\bar{\nu}_e$ & 不变 & $+1$ \\
+$\beta^+$ & $e^++\nu_e$ & 不变 & $-1$ \\
+EC & $\nu_e$+X & 不变 & $-1$ \\
+$\gamma$ & $\gamma$光子 & 不变 & 不变 \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\begin{notebox}
+$\alpha$能谱为分立谱（二体衰变）；$\beta$能谱为连续谱——泡利1930年提出中微子假说解释“能量失踪”。中微子自旋$1/2$，仅参与弱相互作用。
+\end{notebox}
+
+\subsection{核反应}
+
+\begin{formulabox}
+\textbf{$Q$值}：$Q = (M_A+M_a-M_B-M_b)c^2 = \Delta T$
+
+$Q>0$放能；$Q<0$吸能（阈值 $E_{\text{th}} = -Q(M_A+M_a)/M_A$）。
+
+\textbf{裂变}：$^{235}$U$+n \to 2$碎片$+(2\sim3)n+\sim200\,\text{MeV}$。链式反应条件：$k_{\text{eff}}\ge1$。
+
+\textbf{聚变}：$\text{D}+\text{T} \to {}^4\text{He}+n+17.6\,\text{MeV}$。劳逊判据：$n\tau \ge 10^{20}\,\text{s/m}^3$。
+\end{formulabox}
+
+\subsection{辐射探测原理}
+
+\begin{itemize}
+    \item \textbf{气体探测器}：入射粒子电离气体 $\to$ 收集电离电荷。包括电离室（测量累积电荷，低电压）、正比计数器（输出脉冲正比于入射能量，中等电压）、\textbf{G-M计数管}（盖革-米勒管，高电压区，自持放电——输出脉冲高度与入射能量无关，仅计数）
+    \item \textbf{闪烁探测器}：带电粒子激发闪烁体发光 $\to$ PMT将光变电信号。NaI(Tl)（掺铊碘化钠）用于 $\gamma$ 探测（高探测效率，能量分辨率 $\sim7\%$）；塑料闪烁体（快响应，用于 $\beta$ 和中子探测）
+    \item \textbf{半导体探测器}：Si(Li)、高纯锗（HPGe）——能量分辨率最佳（$\sim0.1\%$ @ $1\,\text{MeV}$），广泛用于 $\gamma$ 能谱精密测量。需液氮冷却（77K）降低热噪声
+    \item \textbf{切伦科夫探测器}：带电粒子在介质中超光速（$v>c/n$），辐射切伦科夫光 $\to$ 粒子鉴别
+\end{itemize}
+
+\subsubsection*{辐射剂量学概念}
+
+\begin{itemize}
+    \item \textbf{吸收剂量}：$1\,\text{Gy} = 1\,\text{J/kg}$（戈瑞）。单位质量物质吸收的辐射能量
+    \item \textbf{剂量当量}：$H = Q \times D$，$Q$为品质因子（$\alpha$ 粒子 $Q=20$，$\beta/\gamma$ $Q=1$）。单位：Sv（希沃特）
+    \item \textbf{天然本底辐射}：$\sim 2.4\,\text{mSv/年}$（全球人均）
+\end{itemize}
+
+\newpage
+
+% ======================================================================
+\section{粒子物理简介}
+
+\subsection{基本粒子分类}
+
+粒子物理的研究对象是比原子核更深层次的物质结构。粒子可按其参与相互作用的方式分类：
+
+\begin{center}
+\begin{tabular}{lll}
+\toprule
+\textbf{类别} & \textbf{成员} & \textbf{特点} \\
+\midrule
+轻子（3代） & $e,\nu_e$；$\mu,\nu_\mu$；$\tau,\nu_\tau$ & 不参与强作用，自旋$1/2$ \\
+夸克（3代） & $u,d$；$c,s$；$t,b$ & 分数电荷（$\pm e/3,\pm 2e/3$），有色荷，禁闭 \\
+规范玻色子 & $\gamma$；$W^\pm,Z^0$；$g$（8种） & 传递相互作用，自旋1 \\
+希格斯玻色子 & $H^0$ & 自旋0，$M_H\approx125\,\text{GeV}/c^2$（2012年发现） \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\textbf{三代费米子的质量谱}具有显著的特征：第一代最轻（构成普通物质），第二代中等，第三代最重。$u,d,e,\nu_e$ 构成了我们熟悉的物质世界。$c,s,b,t$ 和 $\mu,\tau$ 只能在宇宙线或高能加速器上产生，寿命极短。\textbf{为什么恰好三代？}——这是粒子物理至今未解的基本问题之一（与 CP 破坏的起源有关）。
+
+\subsection{夸克模型}
+
+\begin{keybox}
+\textbf{夸克禁闭}：夸克不能单独存在，永远束缚在强子内（色禁闭）。
+
+\textbf{强子} = 夸克束缚态：
+\begin{itemize}
+    \item \textbf{介子} = $q\bar{q}$（夸克-反夸克），自旋整数（玻色子）。例：$\pi^+=u\bar{d}$，$\pi^-=\bar{u}d$
+    \item \textbf{重子} = $qqq$（三个夸克），自旋半整数（费米子）。例：$p=uud$，$n=udd$
+\end{itemize}
+\end{keybox}
+
+\subsection{四种基本相互作用}
+
+\begin{center}
+\begin{tabular}{lllll}
+\toprule
+\textbf{作用} & \textbf{媒介} & \textbf{相对强度} & \textbf{力程} & \textbf{理论} \\
+\midrule
+强作用 & 胶子$g$ & 1 & $\sim1\,\text{fm}$ & QCD \\
+电磁作用 & 光子$\gamma$ & $\sim10^{-2}$ & $\infty$ & QED \\
+弱作用 & $W^\pm,Z^0$ & $\sim10^{-5}$ & $\sim10^{-18}\,\text{m}$ & 电弱统一 \\
+引力 & 引力子(?) & $\sim10^{-39}$ & $\infty$ & 广义相对论 \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\subsection{守恒定律}
+
+\begin{keybox}
+绝对守恒（所有相互作用）：能量、动量、角动量、\textbf{电荷}、\textbf{色荷}
+
+\textbf{重子数 $B$}：重子$+1$，反重子$-1$，介子$0$。标准模型中严格守恒，但大统一理论预言质子衰变（$p \to e^+\pi^0$，$\tau_p > 10^{34}$年）——目前实验尚未观察到。
+
+\textbf{轻子数} $L_e, L_\mu, L_\tau$：标准模型中分别守恒。但\textbf{中微子振荡}（2015年诺奖——梶田隆章、麦克唐纳）证明中微子有质量，轻子味不严格守恒。
+
+\textbf{味量子数}（$S$奇异数、$C$粲数、$B'$底数、$T$顶数）：强和电磁作用中守恒，弱作用中可改变 $\Delta S = \pm 1$（Cabibbo理论）。
+
+\textbf{同位旋} $I$：强相互作用近似守恒——$u$ 和 $d$ 夸克质量近似相等。
+\end{keybox}
+
+\subsubsection*{反物质}
+
+每一种粒子都有其对应的\textbf{反粒子}——质量相同、自旋相同，但所有相加性量子数（电荷、重子数、轻子数等）符号相反。狄拉克1931年预言正电子，安德森1932年在宇宙线中发现。中性粒子（如 $\pi^0$、光子）的反粒子是自身。
+
+\subsection{夸克-胶子等离子体与早期宇宙}
+
+在极高温度/密度下（$\sim 10^{12}\,\text{K}$，对应宇宙大爆炸后 $\sim 10^{-5}\,\text{s}$），夸克和胶子退禁闭，形成\textbf{夸克-胶子等离子体}（QGP）——一种全新的物质状态。RHIC（相对论重离子对撞机）和 LHC 的重离子碰撞实验（Pb-Pb）已产生 QGP 的有力证据。
+
+\subsection{标准模型概要}
+
+规范对称性：$SU(3)_C \otimes SU(2)_L \otimes U(1)_Y$
+
+\begin{itemize}
+    \item $SU(3)_C$：QCD——强相互作用，8种胶子
+    \item $SU(2)_L \otimes U(1)_Y$：电弱统一——$\gamma,W^\pm,Z^0$
+    \item 希格斯机制：自发对称性破缺 $\to$ 赋予 $W^\pm,Z^0$ 和费米子质量
+\end{itemize}
+
+\textbf{未解问题}：暗物质、暗能量、中微子质量起源、物质-反物质不对称、引力量子化。
+
+\newpage
+
+% ======================================================================
+\section*{附录A：重要物理常数}
+
+\begin{center}
+\begin{longtable}{lll}
+\toprule
+\textbf{常数名称} & \textbf{符号} & \textbf{数值} \\
+\midrule
+\endfirsthead
+\midrule
+\endhead
+普朗克常数 & $h$ & $6.62607015 \times 10^{-34}\,\text{J}\!\cdot\!\text{s}$ \\
+约化普朗克常数 & $\hbar$ & $1.054571817 \times 10^{-34}\,\text{J}\!\cdot\!\text{s}$ \\
+真空中光速 & $c$ & $2.99792458 \times 10^8\,\text{m/s}$ \\
+基本电荷 & $e$ & $1.602176634 \times 10^{-19}\,\text{C}$ \\
+电子静止质量 & $m_e$ & $9.10938356 \times 10^{-31}\,\text{kg} = 0.5110\,\text{MeV}/c^2$ \\
+质子静止质量 & $m_p$ & $1.67262192 \times 10^{-27}\,\text{kg} = 938.272\,\text{MeV}/c^2$ \\
+中子静止质量 & $m_n$ & $1.67492750 \times 10^{-27}\,\text{kg} = 939.565\,\text{MeV}/c^2$ \\
+原子质量单位 & $1\,\text{u}$ & $1.66053907 \times 10^{-27}\,\text{kg} = 931.494\,\text{MeV}/c^2$ \\
+玻尔半径 & $a_0$ & $5.29177211 \times 10^{-11}\,\text{m} = 0.529\,\text{\AA}$ \\
+里德伯常量 & $R_\infty$ & $1.0973731568160 \times 10^7\,\text{m}^{-1}$ \\
+氢原子基态能量 & $E_1$ & $-13.605693\,\text{eV}$ \\
+玻尔磁子 & $\mu_B$ & $9.27401008 \times 10^{-24}\,\text{J/T}$ \\
+精细结构常数 & $\alpha$ & $1/137.035999084$ \\
+玻尔兹曼常数 & $k_B$ & $1.380649 \times 10^{-23}\,\text{J/K}$ \\
+电子康普顿波长 & $\lambda_C$ & $2.42631024 \times 10^{-12}\,\text{m}$ \\
+斯特藩-玻尔兹曼常数 & $\sigma$ & $5.670374 \times 10^{-8}\,\text{W/(m}^2\!\cdot\!\text{K}^4\text{)}$ \\
+维恩位移常数 & $b$ & $2.897771955 \times 10^{-3}\,\text{m}\!\cdot\!\text{K}$ \\
+\bottomrule
+\end{longtable}
+\end{center}
+
+\section*{附录B：重要公式速查}
+
+\begin{center}
+\begin{tabular}{lll}
+\toprule
+\textbf{公式} & \textbf{名称} & \textbf{章节} \\
+\midrule
+$\frac{d\sigma}{d\Omega} \propto \frac{1}{\sin^4(\theta/2)}$ & 卢瑟福散射 & Ch.1 \\
+$E_n = -13.6/n^2$ eV & 氢原子能级 & Ch.2 \\
+$a_0 = 0.529\,\text{\AA}$ & 玻尔半径 & Ch.2 \\
+$\tilde{\nu} = R_H(\frac{1}{m^2}-\frac{1}{n^2})$ & 里德伯公式 & Ch.2 \\
+$h\nu = W + \frac{1}{2}mv^2$ & 光电方程 & Ch.2 \\
+$\Delta\lambda = \lambda_C(1-\cos\theta)$ & 康普顿散射 & Ch.2 \\
+$\lambda = h/p$ & 德布罗意波长 & Ch.3 \\
+$\Delta x\Delta p \ge \hbar/2$ & 不确定关系 & Ch.3 \\
+$\hat{H}\psi = E\psi$ & 定态薛定谔方程 & Ch.3 \\
+$g_J = 1+\frac{J(J+1)-L(L+1)+S(S+1)}{2J(J+1)}$ & 朗德$g$因子 & Ch.4 \\
+$2d\sin\theta = n\lambda$ & 布拉格公式 & Ch.6 \\
+$\lambda_{\min} = hc/(eV)$ & 杜安-亨特关系 & Ch.6 \\
+$N = N_0 e^{-\lambda t}$ & 衰变指数律 & Ch.7 \\
+$T_{1/2} = \ln2/\lambda$ & 半衰期 & Ch.7 \\
+$B = \Delta M c^2$ & 核结合能 & Ch.7 \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+
+\newpage
+\section*{附录C：典型习题详解}
+
+\subsection*{一、卢瑟福散射与核式模型}
+
+\textbf{题C-1} 动能为 $7.68\,\text{MeV}$ 的 $\alpha$ 粒子以瞄准距离 $2.5\times10^{-14}\,\text{m}$ 射向银核（$Z=47$）。求：(1) 库仑散射公式中的 $a$；(2) 散射角。
+
+\textbf{解}：(1) $a = \dfrac{2Ze^2/(4\pi\varepsilon_0)}{E_k} = \dfrac{2\times47\times1.44}{7.68} = 17.6\,\text{fm}$
+
+(2) $\tan\frac{\theta}{2} = \frac{a}{2b} = \frac{17.6}{2\times25} = 0.352$，$\frac{\theta}{2} = 19.4^\circ$，$\theta = 38.8^\circ$
+
+\textbf{题C-2} 在卢瑟福散射实验中，$\alpha$ 粒子散射到 $\theta=60^\circ$ 和 $\theta=120^\circ$ 的微分散射截面之比是多少？
+
+\textbf{解}：$\dfrac{d\sigma(60^\circ)/d\Omega}{d\sigma(120^\circ)/d\Omega} = \dfrac{\sin^4(120^\circ/2)}{\sin^4(60^\circ/2)} = \dfrac{\sin^4 60^\circ}{\sin^4 30^\circ} = \dfrac{(\sqrt{3}/2)^4}{(1/2)^4} = \dfrac{9/16}{1/16} = 9$
+
+即 $\theta=60^\circ$ 的散射截面是 $\theta=120^\circ$ 的 9 倍，说明小角散射远比大角散射常见。
+
+\subsection*{二、玻尔模型与氢原子}
+
+\textbf{题C-3} 求氢原子中电子从 $n=3$ 跃迁到 $n=2$ 时发射光子的波长。该谱线属于哪个线系？
+
+\textbf{解}：$\Delta E = E_3-E_2 = 13.6(\frac{1}{2^2}-\frac{1}{3^2}) = 13.6(\frac{1}{4}-\frac{1}{9}) = 1.89\,\text{eV}$
+
+$\lambda = \dfrac{hc}{\Delta E} = \dfrac{1240\,\text{eV}\!\cdot\!\text{nm}}{1.89\,\text{eV}} = 656\,\text{nm}$
+
+这正是$H_\alpha$线（红光，巴尔末系第一条）。属于巴尔末系（$m=2$）。
+
+\textbf{题C-4} 用波长为 $400\,\text{nm}$ 的紫光照射铯金属（逸出功 $W=1.9\,\text{eV}$），求：(1)发射光电子的最大动能；(2)遏止电压。
+
+\textbf{解}：(1) $h\nu = \frac{hc}{\lambda} = \frac{1240}{400} = 3.10\,\text{eV}$
+
+$E_{k,\max} = h\nu - W = 3.10 - 1.9 = 1.20\,\text{eV}$
+
+(2) $V_0 = E_{k,\max}/e = 1.20\,\text{V}$
+
+\textbf{题C-5} 波长为 $0.1\,\text{nm}$ 的 X 射线经 $90^\circ$ 康普顿散射后，散射光子的能量是多少？
+
+\textbf{解}：入射光子能量 $E_0 = hc/\lambda_0 = 12400/0.1 = 12400\,\text{eV}$
+
+$\Delta\lambda = \lambda_C(1-\cos90^\circ) = 0.00243\,\text{nm}$
+
+散射光波长 $\lambda' = \lambda_0 + \Delta\lambda = 0.10243\,\text{nm}$
+
+$E' = 12400/0.10243 = 12110\,\text{eV}$（电子获得 $\sim 290\,\text{eV}$ 的反冲动能）
+
+\subsection*{三、量子力学基础}
+
+\textbf{题C-6} 一维无限深方势阱宽度 $a=0.2\,\text{nm}$，电子处于基态。求基态能量和第一激发态能量。
+
+\textbf{解}：$E_1 = \frac{h^2}{8m_e a^2} = \frac{(6.626\times10^{-34})^2}{8\times9.11\times10^{-31}\times(2\times10^{-10})^2} = 1.51\times10^{-18}\,\text{J} = 9.43\,\text{eV}$
+
+$E_2 = 4E_1 = 37.7\,\text{eV}$
+
+\textbf{题C-7} 一个电子的速度为 $3.0\times10^6\,\text{m/s}$，测量精度为 $0.1\%$。求同时测量其位置的最佳精度。
+
+\textbf{解}：$\Delta p = 0.1\% \times m_e v = 10^{-3}\times9.11\times10^{-31}\times3\times10^6 = 2.73\times10^{-27}\,\text{kg}\!\cdot\!\text{m/s}$
+
+$\Delta x \ge \frac{\hbar}{2\Delta p} = \frac{1.055\times10^{-34}}{2\times2.73\times10^{-27}} = 1.93\times10^{-8}\,\text{m} \approx 19\,\text{nm}$
+
+（这是量子力学原理决定的理论极限，而非仪器精度限制。）
+
+\subsection*{四、电子自旋与精细结构}
+
+\textbf{题C-8} 氢原子处于 $^2P_{3/2}$ 态（$L=1,S=1/2,J=3/2$），求朗德 $g$ 因子。
+
+\textbf{解}：$g_J = 1+\frac{J(J+1)-L(L+1)+S(S+1)}{2J(J+1)} = 1+\frac{\frac{3}{2}\cdot\frac{5}{2}-1\cdot2+\frac{1}{2}\cdot\frac{3}{2}}{2\cdot\frac{3}{2}\cdot\frac{5}{2}}$
+
+$= 1 + \frac{15/4-2+3/4}{15/2} = 1 + \frac{15/4-8/4+3/4}{15/2} = 1 + \frac{10/4}{15/2} = 1+\frac{1}{3} = \frac{4}{3}$
+
+对 $^2P_{1/2}$ 态（$J=1/2$）：$g_J = 1+\frac{3/4-2+3/4}{2\cdot1/2\cdot3/2} = 1+\frac{-1/2}{3/2} = 1-\frac{1}{3} = \frac{2}{3}$
+
+\textbf{题C-9} 钠原子的 $3p$ 态（$l=1$），自旋-轨道耦合使其分裂为 $j=3/2$ 和 $j=1/2$ 两个能级，能量差为 $0.0021\,\text{eV}$。在 $B=1.0\,\text{T}$ 的磁场中，$j=3/2$ 能级将分裂为几条？能级间距多大？
+
+\textbf{解}：$j=3/2$ 对应 $m_j = -3/2, -1/2, +1/2, +3/2$，共 $2j+1=4$ 条子能级。
+
+$g_J(^2P_{3/2}) = 4/3$（如上题计算）
+
+$\Delta E = g_J m_j \mu_B B$，相邻子能级（$\Delta m_j=1$）的间距：
+
+$\Delta E = g_J \mu_B B = \frac{4}{3}\times 5.788\times10^{-5}\times 1.0 = 7.72\times10^{-5}\,\text{eV}$
+
+\subsection*{五、多电子原子}
+
+\textbf{题C-10} 确定碳原子（$1s^2 2s^2 2p^2$）的基态光谱项。
+
+\textbf{解}：2p 亚壳层有 $2p^2$ 两个电子（等效电子），$l_1=l_2=1$。
+
+泡利原理限制两个电子的 $(m_l,m_s)$ 不能完全相同。
+
+洪特规则一：$S$ 最大 $\Rightarrow m_{s1}=m_{s2}=+1/2$（自旋平行），$S=1$（三重态${}^3L$）
+
+洪特规则二：$S=1$ 下 $m_{l1}\neq m_{l2}$（泡利原理），最大 $M_L = 1+0 = 1 \Rightarrow L=1$（P态）
+
+洪特规则三：$2p^2$ 电子数 $2 < 2l+1 = 3$（未半满），$J = |L-S| = |1-1| = 0$
+
+基态：${}^3P_0$
+
+\textbf{题C-11} 氮原子基态 $1s^2 2s^2 2p^3$，确定其基态光谱项。
+
+\textbf{解}：$2p^3$，$l=1$。洪特一：$S=3/2$（三个电子自旋平行）。洪特二：$m_l$ 取 $+1,0,-1$（最大化$M_L$），$M_L = 1+0+(-1) = 0 \Rightarrow L=0$。洪特三：$2p^3$ 恰好半满 $\Rightarrow J=S=3/2$。
+
+基态：${}^4S_{3/2}$
+
+\subsection*{六、核物理}
+
+\textbf{题C-12} 计算 $^{56}_{26}$Fe 的比结合能。已知 $M(^{56}\text{Fe}) = 55.934937\,\text{u}$，$M(^1\text{H}) = 1.007825\,\text{u}$。
+
+\textbf{解}：$\Delta M = 26M(^1\text{H}) + 30m_n - M(^{56}\text{Fe})$
+
+$= 26\times1.007825 + 30\times1.008665 - 55.934937$
+
+$= 26.20345 + 30.25995 - 55.934937 = 0.52846\,\text{u}$
+
+$B = 0.52846 \times 931.494 = 492.3\,\text{MeV}$
+
+$\varepsilon = B/A = 492.3/56 = 8.79\,\text{MeV}$（接近比结合能曲线峰值！）
+
+\textbf{题C-13} $^{14}$C（$T_{1/2}=5730$ 年）常用于考古断代。一块古木的 $^{14}$C 活度为同质量现代木材的 $25\%$。求该古木的年龄。
+
+\textbf{解}：$A/A_0 = 0.25 = e^{-\lambda t}$，$t = \frac{\ln 4}{\lambda} = \frac{\ln 4}{\ln 2} T_{1/2} = 2 T_{1/2} = 11460\,\text{年}$
+
+（两个半衰期，活度降至原来的 $1/4$。）
+
+\subsection*{七、X射线}
+
+\textbf{题C-14} X 射线管加速电压为 $40\,\text{kV}$，求：(1)连续谱最短波长；(2)若电子束流为 $2.0\,\text{mA}$，靶上耗散的功率（设效率为 $0.2\%$）。
+
+\textbf{解}：(1) $\lambda_{\min} = 1.23981 / 40 = 0.031\,\text{nm} = 0.31\,\text{\AA}$
+
+(2) 输入功率 $P_{\text{in}} = IV = 2.0\times10^{-3}\times40\times10^3 = 80\,\text{W}$
+
+X射线功率 $P_X = \eta P_{\text{in}} = 0.002\times80 = 0.16\,\text{W}$
+
+耗散热功率 $= 80 - 0.16 \approx 80\,\text{W}$（X射线管效率极低，绝大部分能量转为热）
+
+\subsection*{八、综合应用}
+
+\textbf{题C-15} 用 $0.050\,\text{nm}$ 的 X 射线照射 NaCl 晶体，第一级衍射（$n=1$）出现在掠射角 $\theta=8.0^\circ$ 处。求晶面间距。
+
+\textbf{解}：由布拉格公式 $2d\sin\theta = \lambda$（$n=1$）
+
+$d = \frac{\lambda}{2\sin\theta} = \frac{0.050}{2\sin8.0^\circ} = \frac{0.050}{2\times0.139} = 0.180\,\text{nm}$
+
+\textbf{题C-16} 计算 D-T 聚变反应 $\ce{^2H + ^3H -> ^4He + n}$ 释放的能量。已知 $M(^2\text{H})=2.014102\,\text{u}$，$M(^3\text{H})=3.016049\,\text{u}$，$M(^4\text{He})=4.002603\,\text{u}$。
+
+\textbf{解}：$\Delta M = (2.014102+3.016049) - (4.002603+1.008665) = 5.030151 - 5.011268 = 0.018883\,\text{u}$
+
+$Q = \Delta M \times 931.494 = 17.59\,\text{MeV}$（其中 $14.1\,\text{MeV}$ 被中子带走，$3.5\,\text{MeV}$ 被 $^4$He 带走）
+
+\end{document}
