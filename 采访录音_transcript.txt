@@ -1,0 +1,10 @@
+# Interview Transcript
+# Language: zh (prob=1.00)
+# Duration: 971.5s
+# Model: medium (CPU/int8)
+---
+
+[25.4s - 586.5s] 我會在你身邊
+[586.5s - 611.0s] 我會在你身邊
+[611.0s - 615.5s] 我會在你身邊
+[615.5s - 2671.0s] 我會在你身邊
