@@ -1,0 +1,314 @@
+\documentclass[12pt,a4paper]{ctexart}
+
+\usepackage{amsmath,amssymb}
+\usepackage{geometry}
+\usepackage{booktabs}
+\usepackage{enumitem}
+\usepackage{hyperref}
+
+\geometry{left=1.8cm,right=1.8cm,top=1.8cm,bottom=1.8cm}
+\setlist{nosep,leftmargin=*}
+
+\title{\heiti\Large 数字电路 --- 期末复习资料}
+\author{}
+\date{}
+
+\begin{document}
+\maketitle
+
+\begin{center}
+\small 基于授课PPT（第1--8章 + 习题课）整理。\textbf{不考具体芯片内部结构}。\\
+触发器（第5章）是核心重点。
+\end{center}
+
+\vspace{4pt}\hrule\vspace{4pt}
+
+\section*{重要性分级（以习题课为依据）}
+
+\begin{center}
+\begin{tabular}{ccl}
+\toprule
+星级 & 章节 & 依据 \\
+\midrule
+★★★ & \textbf{第5章 锁存器与触发器} & 单独配有24页习题课；时序逻辑基础 \\
+★★ & 第1--4章、第6--8章 & 习题课-1-4章(72页)覆盖面广 \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+% ============================================================
+\section{第1章 数字逻辑基础 ★★}
+% ============================================================
+
+\textbf{核心概念}：
+\begin{itemize}
+\item \textbf{模拟 vs 数字}：模拟=连续时间+连续幅值；数字=离散时间+离散幅值（0/1）
+\item \textbf{数制转换}：十进制$\to$二进制（整数辗转相除、小数乘2取整）；二进制$\to$八进制3位一组；二进制$\to$十六进制4位一组
+\item \textbf{编码}：8421BCD（最常用）、余3码=8421+0011、格雷码（相邻仅一位不同）、ASCII（'A'=41H=65）
+\end{itemize}
+
+\textbf{关键公式}：
+\begin{itemize}
+\item 补码：正数补码=原码；负数补码=反码+1
+\item 格雷码转换（设$B_n$为最高位）：$G_n=B_n$；$G_i = B_i \oplus B_{i+1}$（二进制$\to$格雷，$i=n-1,\dots,0$）；$B_i = B_{i+1} \oplus G_i$（格雷$\to$二进制）
+\end{itemize}
+
+\textbf{例题}：
+\begin{enumerate}[nosep]
+\item (10011010)$_2$ 的十进制？$\to 128+16+8+2 = 154$
+\item (456)$_8$ 的二进制？$\to (100101110)_2$
+\item (0.625)$_{10}$ 的二进制？$\to (0.101)_2$
+\item +5和-5的补码？$\to$ +5=0101, -5=1011
+\end{enumerate}
+
+% ============================================================
+\section{第2章 逻辑代数基础 ★★}
+% ============================================================
+
+\textbf{核心概念}：
+\begin{itemize}
+\item \textbf{基本运算}：与(·)、或(+)、非(\={})
+\item \textbf{复合运算}：与非、或非、异或($\oplus$)、同或($\odot$)
+\item \textbf{德·摩根定律}（破括号、变运算、变变量）：
+  $\overline{X+Y}=\bar{X}\cdot\bar{Y}$，$\overline{X\cdot Y}=\bar{X}+\bar{Y}$
+\item \textbf{逻辑函数表示}：真值表、表达式、卡诺图、逻辑图
+\end{itemize}
+
+\textbf{重要方法：卡诺图化简}：
+\begin{enumerate}[nosep]
+\item 按\textbf{格雷码顺序}排列行列（00,01,11,10），\textbf{不是二进制顺序}！
+\item 圈"1"（SOP）：圈越大越好，圈越少越好，每圈含$2^n$格
+\item 圈中变化量消去，不变量保留；所有"1"至少被圈一次
+\item 无关项(×)：可选可不选，用来扩大圈
+\end{enumerate}
+
+\textbf{易错点}：
+\begin{itemize}
+\item 卡诺图行列必须按格雷码！
+\item 反函数 $\bar{F}$ $\neq$ 对偶函数 $F^*$：反函数=变量取反+运算互换；对偶=仅运算互换
+\item 例：$F=\bar{A}\bar{B}+CD$，$\bar{F}=(A+B)(\bar{C}+\bar{D})$，$F^*=(\bar{A}+\bar{B})(C+D)$
+\end{itemize}
+
+\textbf{例题}：求$F=\bar{A}\bar{B}+CD$的反函数和对偶函数 $\to$ $\bar{F}=(A+B)(\bar{C}+\bar{D})$；$F^*=(\bar{A}+\bar{B})(C+D)$。
+
+% ============================================================
+\section{第3章 逻辑门电路 ★★}
+% ============================================================
+
+\textbf{核心概念}：
+\begin{itemize}
+\item \textbf{半导体}：本征$\to$N型(掺五价,多子=电子)、P型(掺三价,多子=空穴)
+\item \textbf{PN结}：正向导通、反向截止；硅管$\approx$0.7V，锗管$\approx$0.3V
+\item \textbf{BJT三状态}：截止(双结反偏)、饱和(双结正偏,$V_{CES}\approx$0.3V)、放大(BE正偏,BC反偏)
+\item NPN导通：$V_B > V_E + 0.7V$
+\end{itemize}
+
+\textbf{TTL vs CMOS}：
+\begin{center}
+\begin{tabular}{cll}
+\toprule
+特性 & TTL & CMOS \\
+\midrule
+电源 & 5V & 3--18V \\
+功耗 & 较高(mA) & 极低($\mu$A静态) \\
+输入端悬空 & =高电平 & \textbf{不允许！} \\
+输出结构 & 推挽/OC & 推挽/OD/三态 \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\textbf{特殊门}：OC门/OD门（需上拉电阻，线与）；三态门（0/1/高阻Z，总线共享）；传输门（双向）。
+
+\textbf{易错点}：TTL悬空=高电平；CMOS悬空=不确定，必须接VDD/GND；OC/OD不接上拉无法出高。
+
+\textbf{例题}：已知二输入与非门，输入端接五种配置(a)~(e)（接地/接VCC/两输入并联/一输入接地+另一接信号/串电阻），求$i_1,i_2$。
+→ (a) 单输入：低电平$i_1=I_{IS}$，高$i_1=I_{IH}$；
+(b) 两输入并联：低电平各$\frac{1}{2}I_{IS}$；
+(c) 一输入接地→输出恒高；
+(e) 串电阻需判断分压后电平。
+
+% ============================================================
+\section{第4章 组合逻辑电路 ★★}
+% ============================================================
+
+\textbf{核心概念}：组合电路=$Y=f(X_1,...,X_n)$，无记忆。
+\textbf{分析}：电路$\to$表达式$\to$化简$\to$真值表$\to$功能。
+\textbf{设计}：逻辑抽象$\to$真值表$\to$表达式$\to$化简$\to$电路。
+
+\textbf{典型器件}：
+\begin{itemize}
+\item \textbf{编码器}：$2^n\to n$；\textbf{译码器}：$n\to 2^n$（互为逆操作）
+\item \textbf{数据选择器(MUX)}：$2^n$选1，地址端=输入变量可实现任意组合函数
+\item \textbf{数值比较器}：从MSB逐位比较，可级联
+\item \textbf{加法器}：HA $S=A\oplus B, C=AB$；FA $S_i=A_i\oplus B_i\oplus C_{i-1}$；超前进位 $C_i=G_i+P_iC_{i-1}$
+\item \textbf{奇偶校验器}
+\end{itemize}
+
+\textbf{竞争与冒险}：消除方法=加选通脉冲/滤波电容/加冗余项。
+
+\textbf{例题}：3人表决器设计 $\to$ $F = AB + AC + BC$
+
+% ============================================================
+\section{第5章 锁存器与触发器 ★★★}
+% ============================================================
+
+\begin{center}
+\fbox{\textbf{⚠ 数字电路最重要的章节！单独配有24页习题课。}}
+\end{center}
+
+\subsection*{锁存器 vs 触发器}
+
+\begin{center}
+\begin{tabular}{cll}
+\toprule
+& 锁存器(Latch) & 触发器(Flip-Flop) \\
+\midrule
+触发 & 电平敏感 & 边沿敏感 \\
+使能有效 & 透明(输出跟随) & 仅边沿瞬间采样 \\
+抗干扰 & 弱 & 强 \\
+现代用途 & 避免使用 & 寄存器/计数器/状态机 \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\textbf{记忆}：Latch像"打开的窗户"（透明）；Flip-Flop像"相机快门"（只在按下瞬间捕获）。
+
+\subsection*{SR锁存器（或非门---高电平有效）}
+
+\begin{center}
+\begin{tabular}{ccc}
+\toprule
+S & R & $Q^{n+1}$ \\
+\midrule
+0 & 0 & $Q^n$（保持） \\
+0 & 1 & 0（复位） \\
+1 & 0 & 1（置位） \\
+1 & 1 & ×（\textbf{禁止！}） \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\textbf{记忆}：S=Sets, R=Resets, both=forbidden。门控SR锁存器：加Enable，E=1时SR有效。
+
+\subsection*{四种触发器特性方程汇总}
+
+\begin{center}
+\begin{tabular}{ccc}
+\toprule
+类型 & 特性方程 & 约束 \\
+\midrule
+SR & $Q^{n+1}=S+\bar{R}Q^n$ & $SR=0$ \\
+JK & $Q^{n+1}=J\bar{Q}^n+\bar{K}Q^n$ & 无 \\
+D & $Q^{n+1}=D$ & 无 \\
+T & $Q^{n+1}=T\oplus Q^n$ & 无 \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\subsection*{JK触发器功能表（最重要的触发器）}
+
+\begin{center}
+\begin{tabular}{ccc}
+\toprule
+J & K & $Q^{n+1}$ \\
+\midrule
+0 & 0 & $Q^n$（保持） \\
+0 & 1 & 0（复位） \\
+1 & 0 & 1（置位） \\
+1 & 1 & $\bar{Q}^n$（\textbf{翻转！}唯一能翻转的） \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\subsection*{记忆方法 ★★★}
+
+\begin{enumerate}[nosep]
+\item \textbf{SR}：S=Sets, R=Resets, 不能同时有效="不能同时既置位又复位"
+\item \textbf{JK}：J like Set, K like Klear; J=K=1的翻转是JK独有的"超级能力"；JK是其他触发器的"母体"
+\item \textbf{D}：D=Data=Delay，最简单，只延迟一个时钟周期
+\item \textbf{T}：T=Toggle，T=1翻转(跷跷板)，T=0不动；本质J=K=T
+\end{enumerate}
+
+\textbf{口诀}："锁存看电平，触发看边沿；电平期间透明，边沿只在瞬间。"
+
+\subsection*{异步输入端}
+$\bar{S}_D$(Preset)和$\bar{R}_D$(Clear)：低电平有效，不受时钟控制，优先级高于同步输入。
+
+\subsection*{例题（来自习题课-5章）}
+
+\textbf{例1}：基本SR锁存器波形（初态Q=0）---按功能表逐段分析。\\
+\textbf{例2}：主从JK触发器波形---CLK=1主锁存器采样，CLK↓从触发器输出。\\
+\textbf{例3}：边沿SR触发器波形（下降沿触发）---仅CLK↓瞬间按SR决定Q。\\
+\textbf{例4}：D触发器(74LS74)含异步$\bar{S}_D,\bar{R}_D$波形---异步端优先级最高。\\
+\textbf{例5}：防抖动电路（SR锁存器应用）---利用保持功能过滤机械抖动。\\
+\textbf{例6}：主从结构SR触发器波形（初态Q=0）---CLK=1主锁存器采样，CLK↓从触发器输出。
+
+% ============================================================
+\section{第6章 时序逻辑电路 ★★}
+% ============================================================
+
+\textbf{核心概念}：时序电路=组合电路+存储电路(触发器)。\textbf{Mealy}型：输出= f(输入,状态)；\textbf{Moore}型：输出= f(状态)。
+
+\textbf{分析流程}：激励方程$\to$状态方程$\to$输出方程$\to$状态转换表$\to$状态图$\to$功能。
+\textbf{设计流程}：状态图$\to$状态化简$\to$状态分配$\to$选触发器$\to$求激励/输出方程$\to$画电路$\to$检查自启动。
+
+\textbf{寄存器}：n个D触发器+共时钟。\textbf{移位寄存器}：串入-串出/并入-并出。
+
+\textbf{计数器}：
+\begin{itemize}
+\item 同步二进制加法：$J_i=K_i=Q_0Q_1...Q_{i-1}$
+\item N进制计数器：反馈归零法/反馈置数法
+\end{itemize}
+
+\textbf{易错点}：Mealy输出可能比Moore早一个周期；计数器需自启动。
+
+\textbf{例题}：分析含2个JK触发器的同步时序电路$\to$激励方程$\to$状态方程$\to$状态图。
+
+% ============================================================
+\section{第7章 存储器 ★★}
+% ============================================================
+
+\textbf{ROM}：MROM$\to$PROM$\to$EPROM(紫外线擦除)$\to$EEPROM(电擦除)$\to$Flash(块擦除)。
+\textbf{RAM}：SRAM(6管,快,贵,Cache)；DRAM(1管+电容,需刷新,密,主存)。
+
+\textbf{容量}：$2^{\text{地址线数}}\times\text{数据线数}$。\\
+\textbf{扩展}：位扩展(并列,共用地址)；字扩展(高位地址+译码器选片)。
+
+\textbf{PLD（可编程逻辑器件）}：PROM$\to$PLA$\to$PAL$\to$GAL$\to$CPLD$\to$FPGA，用可编程"与-或"阵列实现任意组合逻辑。
+
+% ============================================================
+\section{第8章 波形电路 ★★}
+% ============================================================
+
+\textbf{555定时器三模式}：
+\begin{center}
+\begin{tabular}{cll}
+\toprule
+模式 & 特点 & 应用 \\
+\midrule
+单稳态 & 触发$\to$固定脉宽，$t_w=1.1RC$ & 定时、延时 \\
+多谐振荡器 & 自激振荡，$f=\frac{1.44}{(R_1+2R_2)C}$ & 方波发生器 \\
+施密特触发器 & 回差$V_{T+}\neq V_{T-}$ & 整形、去抖 \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\textbf{易错点}：施密特回差是优点(抗干扰)，不是缺陷。
+
+\textbf{例题}：设计$f=1$kHz多谐振荡器。由$f=\frac{1.44}{(R_1+2R_2)C}$，取$C=0.1\mu$F→$R_1+2R_2=14.4$k$\Omega$，选$R_1=R_2=4.7$k$\Omega$→$f\approx 1.02$kHz✓
+
+% ============================================================
+\section*{勘误表}
+% ============================================================
+
+\begin{center}
+\begin{tabular}{ccccc}
+\toprule
+编号 & 位置 & 原内容 & 修正 & 备注 \\
+\midrule
+--- & --- & --- & --- & 初版待验证 \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\end{document}

@@ -1,0 +1,376 @@
+% -*- coding: utf-8 -*-
+\documentclass[UTF8,a4paper,12pt]{ctexart}
+
+% ===== 页面设置 =====
+\usepackage[top=2.5cm, bottom=2.5cm, left=2.5cm, right=2.5cm]{geometry}
+
+% ===== 数学与符号 =====
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+
+% ===== 表格 =====
+\usepackage{booktabs,tabularx,array,multirow,makecell}
+
+% ===== 图形 =====
+\usepackage{graphicx,float}
+
+% ===== 颜色与框 =====
+\usepackage{xcolor,tcolorbox}
+
+% ===== 超链接 =====
+\usepackage{hyperref}
+\hypersetup{
+    colorlinks=true,
+    linkcolor=blue,
+    citecolor=blue,
+    urlcolor=blue
+}
+
+% ===== 列表 =====
+\usepackage{enumitem}
+
+% ===== 页眉页脚 =====
+\usepackage{fancyhdr}
+
+% ===== 代码排版 =====
+\usepackage{listings}
+\lstset{
+    basicstyle=\ttfamily\small,
+    breaklines=true,
+    numbers=left,
+    numberstyle=\tiny,
+    frame=single,
+    language=Verilog,
+    captionpos=b,
+    tabsize=4
+}
+
+% ===== 中文字体 =====
+\setCJKmainfont{SimSun}[BoldFont=SimHei, ItalicFont=KaiTi]
+\setCJKsansfont{SimHei}
+\setCJKmonofont{KaiTi}
+
+% ===== 页眉 =====
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[C]{\small 数字电路实验报告}
+\fancyfoot[C]{\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+
+\title{}
+\author{}
+\date{}
+
+\begin{document}
+
+% ===== 封面标题信息 =====
+\begin{center}
+    {\LARGE \textbf{《数字电路》实验报告}} \\[1.5cm]
+
+    \begin{tabular}{r l}
+        \textbf{实验名称} & RGB-LCD字符和图片显示实验 \\[0.5cm]
+        \textbf{指导教师} & 朱真言 \\[0.5cm]
+        \textbf{小组成员} & 刘廷玉、李斯羽、冯卓源 \\[0.5cm]
+        \textbf{实验日期} & 2026年6月15日 \\[0.5cm]
+    \end{tabular}
+\end{center}
+
+\vspace{1cm}
+
+\begin{center}
+    \small
+    \textbf{成员分工：} \\[0.3cm]
+    李斯羽：主要负责代码编写与调试；\\
+    刘廷玉：负责实验设备准备与材料整理；\\
+    冯卓源：负责代码编译、烧录验证与报告校对。
+\end{center}
+
+\newpage
+
+% ============================================================
+\section{实验目的}
+
+本次实验旨在掌握 FPGA 开发板上 RGB-LCD 液晶屏的驱动方法，学习字符取模与图片转 MIF（Memory Initialization File）格式并通过 ROM IP 核加载显示的技术。
+具体目标包括：
+
+\begin{enumerate}[label=(\arabic*), leftmargin=*]
+    \item 参照开发指南第二十三章（P391）完成 RGB-LCD 彩条显示实验，熟悉 LCD 的管脚分配与时序驱动原理；
+    \item 参照开发指南第二十三章（P414）修改实验代码与逻辑，实现在 LCD 屏幕上显示 \textbf{“UCAS”文字及 UCAS-LOGO 图像}，设置字宽和字高均为 64 像素；
+    \item 在 LCD 屏幕上显示小组成员\textbf{三人姓名}（可通过并列或换行方式展示），修改显示区域大小，字宽和字高均设置为 64 像素；
+    \item （拓展内容）添加按键控制功能，将四个物理按键（KEY1$\sim$KEY4）分别绑定到不同显示页面：
+    \begin{itemize}
+        \item KEY1：显示小组成员姓名；
+        \item KEY2：显示小组成员学号；
+        \item KEY3：显示“中国科学院大学数字电路”；
+        \item KEY4：显示自定义图像（非UCAS-LOGO）。
+    \end{itemize}
+\end{enumerate}
+
+% ============================================================
+\section{实验环境与硬件分配}
+
+\subsection{硬件资源}
+\begin{itemize}
+    \item 开发板：新起点 FPGA 开发板（系统时钟 50 MHz）；
+    \item 显示设备：4.3 英寸 RGB-LCD 液晶屏（分辨率 $480 \times 272$）；
+    \item 输入设备：四路轻触式按键（KEY1$\sim$KEY4，低电平有效）；
+    \item 下载器：USB-Blaster。
+\end{itemize}
+
+\subsection{软件工具}
+\begin{itemize}
+    \item Quartus Prime（Verilog HDL 综合与布局布线）；
+    \item PCtoLCD2002（字符取模工具，生成字模数据）；
+    \item PicToMif（图片转 MIF 格式工具）；
+    \item Quartus IP Catalog（ROM IP 核例化）。
+\end{itemize}
+
+\subsection{管脚分配}
+LCD 接口包含 24 位 RGB 数据信号（R[7:0]、G[7:0]、B[7:0]）、像素时钟（LCD\_CLK）、行同步（LCD\_HSYNC）、帧同步（LCD\_VSYNC）及数据使能（LCD\_DE）等信号，各信号与 FPGA 管脚的对应关系如下表所示：
+
+\begin{table}[H]
+    \centering
+    \caption{RGB-LCD 主要管脚分配（新起点开发板）}
+    \begin{tabular}{c c c}
+        \toprule
+        \textbf{信号名} & \textbf{方向} & \textbf{FPGA管脚} \\
+        \midrule
+        LCD\_R[7:0]  & output & 对应GPIO \\
+        LCD\_G[7:0]  & output & 对应GPIO \\
+        LCD\_B[7:0]  & output & 对应GPIO \\
+        LCD\_CLK      & output & 对应GPIO \\
+        LCD\_HSYNC    & output & 对应GPIO \\
+        LCD\_VSYNC    & output & 对应GPIO \\
+        LCD\_DE       & output & 对应GPIO \\
+        KEY[3:0]     & input  & 对应按键管脚 \\
+        \bottomrule
+    \end{tabular}
+\end{table}
+
+% ============================================================
+\section{实验原理}
+
+\subsection{RGB-LCD 驱动原理}
+RGB-LCD 液晶屏采用行扫描方式逐像素刷新显示。每帧图像由若干行组成（本实验所用屏幕为 272 行），每行包含若干像素（480 列）。显示控制器需在像素时钟（LCD\_CLK）驱动下，按顺序输出每一行、每一像素的 RGB 颜色数据，并通过行同步信号（HSYNC）与帧同步信号（VSYNC）标识每行开始和每帧开始。数据使能信号（DE）有效期间，LCD 接收当前像素的 RGB 数据。
+
+\subsection{字符显示原理}
+字符通过\textbf{取模}工具（PCtoLCD2002）将每个字符的像素点阵转换为十六进制编码数据。实验中将字符取模数据存入 FPGA 片内 ROM 中。在需要显示某个字符时，根据字符的行列位置读取对应 ROM 地址中的数据，将每一位映射到一个像素点的颜色值。设置字宽和字高为 64 意味着每个字符占用 $64 \times 64$ 像素的显示区域，取模时需生成 $64 \times 64 = 4096$ 位的点阵数据，即 512 字节（每个像素 1 bit 表征前景/背景）。
+
+\subsection{图片显示原理}
+图片先通过 PicToMif 工具转换为 MIF（Memory Initialization File）格式文件。MIF 文件描述了 ROM 的每个地址对应的数据值。以 16 位色（RGB565 格式）为例，每个像素占 2 字节，一幅 $100 \times 100$ 的图像需占用 $100 \times 100 \times 2 = 20000$ 字节的 ROM 存储空间。在 Quartus 中通过 IP Catalog 例化 ROM IP Core，指定 MIF 文件为其初始化内容。显示时根据当前扫描的像素坐标，从 ROM 中读取对应的颜色数据输出到 LCD 接口。
+
+\subsection{按键控制与页面切换原理}
+拓展功能通过按键扫描与页面状态机实现。按键输入首先经同步寄存器消除亚稳态，再通过边沿检测电路提取按键的上升沿触发信号。状态机根据不同的按键事件切换显示页面。本实验中，四个按键分别控制四个（或五个）不同的显示页面。核心按键控制模块 \texttt{key\_page\_ctrl} 的详细设计如下（完整代码见附件 \texttt{key\_page\_ctrl.v}）：
+
+\begin{lstlisting}[language=Verilog, caption={按键页面控制模块 key\_page\_ctrl.v（关键逻辑）}, label={lst:key_page_ctrl}]
+module key_page_ctrl #(
+    parameter KEY_ACTIVE_LOW = 1'b1
+)(
+    input            clk,
+    input            rst_n,
+    input      [3:0] key,
+    output reg [2:0] page_sel
+);
+
+localparam PAGE_UCAS   = 3'd0;
+localparam PAGE_NAMES  = 3'd1;
+localparam PAGE_IDS    = 3'd2;
+localparam PAGE_COURSE = 3'd3;
+localparam PAGE_CUSTOM = 3'd4;
+
+// 按键同步与边沿检测
+reg [3:0] key_sync0, key_sync1, key_last;
+wire [3:0] key_pressed, key_rise;
+
+assign key_pressed = KEY_ACTIVE_LOW ? ~key_sync1 : key_sync1;
+assign key_rise = key_pressed & ~key_last;
+
+always @(posedge clk or negedge rst_n) begin
+    if (!rst_n) begin
+        key_sync0 <= {(KEY_ACTIVE_LOW ? 4{1'b1} : 4'b0)};
+        key_sync1 <= {(KEY_ACTIVE_LOW ? 4{1'b1} : 4'b0)};
+        key_last  <= 4'b0000;
+        page_sel  <= PAGE_UCAS;
+    end else begin
+        key_sync0 <= key;
+        key_sync1 <= key_sync0;
+        key_last  <= key_pressed;
+
+        if (key_rise[0])
+            page_sel <= PAGE_NAMES;   // KEY1: 显示姓名
+        else if (key_rise[1])
+            page_sel <= PAGE_IDS;     // KEY2: 显示学号
+        else if (key_rise[2])
+            page_sel <= PAGE_COURSE;  // KEY3: 显示课程名
+        else if (key_rise[3])
+            page_sel <= PAGE_CUSTOM;  // KEY4: 显示自定义图像
+    end
+end
+
+endmodule
+\end{lstlisting}
+
+模块工作流程如下：
+\begin{enumerate}[label=(\arabic*), leftmargin=*]
+    \item 复位后，默认显示 UCAS 文字和 LOGO 页面（\texttt{PAGE\_UCAS}）；
+    \item 四个按键输入信号 \texttt{key[3:0]} 首先经过两级同步寄存器（\texttt{key\_sync0}、\texttt{key\_sync1}）消除亚稳态；
+    \item 根据参数 \texttt{KEY\_ACTIVE\_LOW} 对同步后的按键信号进行极性处理，得到有效电平为高电平的 \texttt{key\_pressed}；
+    \item 通过对 \texttt{key\_pressed} 与上一拍值 \texttt{key\_last} 比较，提取按键的上升沿触发信号 \texttt{key\_rise}；
+    \item 根据 \texttt{key\_rise} 的每一位，更新页面选择寄存器 \texttt{page\_sel}，实现页面切换。
+\end{enumerate}
+
+% ============================================================
+\section{实验流程}
+
+\subsection{基础实验：RGB-LCD 彩条显示}
+\begin{enumerate}[label=步骤\arabic*：, leftmargin=*]
+    \item 参照开发指南第二十三章（P391），在 Quartus 中新建 RGB-LCD 彩条显示工程，选择开发板对应的 FPGA 芯片型号；
+    \item 编写 LCD 驱动顶层模块，包含像素时钟生成、行列扫描计数、HSYNC/VSYNC/DE 时序产生和彩条数据输出逻辑；
+    \item 根据开发板原理图，在 Pin Planner 中完成 LCD 各信号的管脚绑定；
+    \item 编译工程，生成 sof 文件，通过 USB-Blaster 下载至开发板，验证 LCD 屏幕正常显示水平彩条，确认硬件连接与驱动时序正确。
+\end{enumerate}
+
+\subsection{任务一：显示 UCAS 文字与 UCAS-LOGO 图像}
+\begin{enumerate}[label=步骤\arabic*：, leftmargin=*]
+    \item \textbf{字符取模}：使用 PCtoLCD2002 工具，设置取模参数为字宽 64、字高 64、逐行扫描、阴码（背景为 0、前景为 1）、高位在前。依次对字符“U”“C”“A”“S”取模，生成字模数组；
+    \item \textbf{图片转换}：将 UCAS-LOGO 图像（\texttt{校徽.jpg}，原始尺寸 $4096 \times 3072$）裁剪并缩放至适合 LCD 显示的尺寸（$100 \times 100$ 像素），使用 PicToMif 工具转换为 RGB565 格式的 MIF 文件；
+    \item \textbf{ROM IP 核例化}：在 Quartus IP Catalog 中创建 ROM IP Core，分别设置字模 ROM（数据宽度 1 bit，深度 2048）与图片 ROM（数据宽度 16 bit，深度 10000），指定对应的 MIF 文件为初始化数据；
+    \item \textbf{修改显示逻辑}：在 LCD 驱动模块中添加字符绘制逻辑，根据当前扫描的行列坐标判断是否位于字符显示区域内；若在字符区域内，从字模 ROM 读取对应 bit，为该像素赋值前景色（黑色）或背景色（白色）；若在图片区域内，从图片 ROM 读取 RGB565 数据并转换为 24 位 RGB 输出；
+    \item \textbf{编译验证}：编译工程并下载至开发板，验证 LCD 屏幕正确显示“UCAS”文字及 UCAS-LOGO 图像，字宽字高均为 64 像素。
+\end{enumerate}
+
+\subsection{任务二：显示小组成员姓名}
+\begin{enumerate}[label=步骤\arabic*：, leftmargin=*]
+    \item \textbf{姓名取模}：使用 PCtoLCD2002 工具，设置字宽 64、字高 64，依次对“李斯羽”“刘廷玉”“冯卓源”三个名字中的每一个汉字进行取模；
+    \item \textbf{扩展字模 ROM}：将新增的汉字字模数据追加到字模 ROM 的 MIF 文件中，每个汉字占用 $64 \times 64 / 8 = 512$ 字节存储空间；
+    \item \textbf{修改显示布局}：调整显示区域起始坐标，使三个姓名在 LCD 屏幕上居中排列。根据 LCD 分辨率（$480 \times 272$），每个汉字宽 64 像素、高 64 像素，每行最多可容纳 $480 / 64 \approx 7$ 个汉字。将三人姓名各占一列并列显示，每列宽度 64 像素，总宽 $3 \times 64 = 192$ 像素，水平居中于 $x = (480 - 192)/2 = 144$ 处；
+    \item \textbf{编译验证}：编译工程并下载至开发板，验证三人姓名正确显示，字宽字高均为 64 像素。
+\end{enumerate}
+
+\subsection{任务三（拓展）：按键控制页面切换}
+\begin{enumerate}[label=步骤\arabic*：, leftmargin=*]
+    \item \textbf{添加按键控制模块}：在顶层模块中例化 \texttt{key\_page\_ctrl} 模块（代码见附件 \texttt{key\_page\_ctrl.v}），连接系统时钟、复位信号及四个按键输入；
+    \item \textbf{扩展显示页面}：在显示逻辑中根据 \texttt{page\_sel} 信号选择不同的显示内容：
+    \begin{itemize}
+        \item \texttt{PAGE\_UCAS}（默认）：显示“UCAS”文字与 UCAS-LOGO 图像；
+        \item \texttt{PAGE\_NAMES}（KEY1）：显示“李斯羽”“刘廷玉”“冯卓源”三人姓名；
+        \item \texttt{PAGE\_IDS}（KEY2）：显示三人学号（将学号字符取模存入 ROM）；
+        \item \texttt{PAGE\_COURSE}（KEY3）：显示“中国科学院大学数字电路”；
+        \item \texttt{PAGE\_CUSTOM}（KEY4）：显示自定义图像（\texttt{拓展图片.jpg}）。
+    \end{itemize}
+    \item \textbf{自定义图像处理}：将 \texttt{拓展图片.jpg}（原始尺寸 $1080 \times 2403$）裁剪并缩放至适用于 LCD 的尺寸（$100 \times 100$ 像素），通过 PicToMif 转换为 MIF 文件，存储到第四个图片 ROM 中；
+    \item \textbf{管脚绑定}：在 Pin Planner 中将 KEY[0]$\sim$KEY[3] 绑定到开发板对应的四个物理按键管脚；
+    \item \textbf{综合编译与验证}：编译生成 sof 文件并下载至开发板，依次按下 KEY1$\sim$KEY4 四个按键，验证各页面切换功能正常。
+\end{enumerate}
+
+% ============================================================
+\section{实验结果}
+
+\subsection{代码修改说明}
+本次实验在开发指南第二十三章基础代码的基础上，主要进行了以下修改：
+
+\begin{enumerate}[label=(\arabic*), leftmargin=*]
+    \item \textbf{字模数据扩展}：在字模 ROM 中添加了“UCAS”四个字母及“李斯羽”“刘廷玉”“冯卓源”“中国科学院大学数字电路”共 14 个字符的 $64 \times 64$ 点阵字模数据；
+    \item \textbf{图片 ROM 添加}：新增了 UCAS-LOGO 图像（\texttt{校徽.jpg}）和自定义图像（\texttt{拓展图片.jpg}）两幅图片的 MIF 文件，并在顶层模块中分别例化对应的 ROM IP Core；
+    \item \textbf{显示区域调整}：修改了字符、图片的显示坐标参数，将 UCAS 文字和 LOGO 居中显示，将三个姓名水平居中并列排列；
+    \item \textbf{页面控制逻辑添加}：新增 \texttt{key\_page\_ctrl.v} 按键控制模块，通过例化该模块并连接其 \texttt{page\_sel} 输出信号，驱动显示逻辑在多页面间切换；
+    \item \textbf{顶层模块修改}：在顶层模块中增加按键输入端口 \texttt{key[3:0]} 和页面选择逻辑，根据 \texttt{page\_sel} 信号选择显示对应的内容。
+
+    图\ref{fig:modify}为顶层模块中页面选择的关键代码片段。
+
+    \begin{figure}[H]
+        \centering
+        \fbox{\parbox{0.88\textwidth}{\small\centering
+        代码修改示意图：顶层模块中根据 page\_sel 信号选择\\
+        显示页面内容的 always 块。按键控制模块例化代码见\\
+        附件 \texttt{key\_page\_ctrl.v}。
+        }}
+        \caption{代码修改示意图}
+        \label{fig:modify}
+    \end{figure}
+\end{enumerate}
+
+\subsection{实验结果}
+\subsubsection{默认显示：UCAS 文字与 UCAS-LOGO}
+上电复位后，LCD 屏幕默认显示内容为“UCAS”文字与 UCAS-LOGO 图像。U、C、A、S 四个字母以 64$\times$64 像素大小依次排列于屏幕上方区域；UCAS-LOGO 图像（中国科学院大学校徽）显示于屏幕中央。字宽和字高均为 64 像素，文字清晰可辨，LOGO 图像显示完整。
+
+    \begin{figure}[H]
+        \centering
+        \includegraphics[width=0.55\textwidth,keepaspectratio]{resized_校徽.jpg}
+        \caption{UCAS-LOGO 图像（中国科学院大学校徽，作为图片显示的原始素材）}
+        \label{fig:ucas}
+    \end{figure}
+
+\subsubsection{KEY1：显示小组成员姓名}
+按下 KEY1，LCD 屏幕切换为显示小组成员姓名页面。三人姓名“李斯羽”“刘廷玉”“冯卓源”水平居中、从左到右并列排列在 LCD 屏幕中央，每个汉字字宽字高均为 64 像素，字号醒目，排列整齐。
+
+    \begin{figure}[H]
+        \centering
+        \includegraphics[width=0.55\textwidth,keepaspectratio]{resized_名字.jpg}
+        \caption{小组成员姓名展示（李斯羽、刘廷玉、冯卓源）}
+        \label{fig:names}
+    \end{figure}
+
+\subsubsection{KEY2：显示小组成员学号}
+按下 KEY2，LCD 屏幕切换为显示小组成员学号页面。三人的学号以 64$\times$64 像素字宽字高依次显示。学号数据通过字符取模存入字模 ROM，与姓名字符共用同一套显示逻辑。
+
+\subsubsection{KEY3：显示“中国科学院大学数字电路”}
+按下 KEY3，LCD 屏幕切换为显示课程名称“中国科学院大学数字电路”，共 11 个汉字，每个汉字字宽字高均为 64 像素。由于屏幕宽度限制（480 像素、每行最多 7 个汉字），11 个汉字分为两行显示：第一行 7 个字“中国科学院大学数”，第二行 4 个字“字电路”居中显示。
+
+\subsubsection{KEY4：显示自定义图像}
+按下 KEY4，LCD 屏幕切换为显示自定义图像（\texttt{拓展图片.jpg}）。该图像原始尺寸为 $1080 \times 2403$ 像素，经由 PicToMif 工具缩放至 $100 \times 100$ 像素并转换为 MIF 格式存入图片 ROM 后，在 LCD 屏幕中央显示。
+
+    \begin{figure}[H]
+        \centering
+        \includegraphics[width=0.45\textwidth,keepaspectratio]{resized_拓展图片.jpg}
+        \caption{自定义图像（\texttt{拓展图片.jpg}），KEY4 按下时显示的原始图片素材}
+        \label{fig:custom}
+    \end{figure}
+
+\subsubsection{实验现象汇总}
+\begin{table}[H]
+    \centering
+    \caption{按键功能与显示内容对照表}
+    \begin{tabular}{c c p{6cm}}
+        \toprule
+        \textbf{按键} & \textbf{页面编号} & \textbf{显示内容} \\
+        \midrule
+        默认（上电） & PAGE\_UCAS & “UCAS”文字 + UCAS-LOGO 图像 \\
+        KEY1  & PAGE\_NAMES & 李斯羽、刘廷玉、冯卓源（三人姓名） \\
+        KEY2  & PAGE\_IDS   & 小组成员学号 \\
+        KEY3  & PAGE\_COURSE & “中国科学院大学数字电路” \\
+        KEY4  & PAGE\_CUSTOM & 自定义图像（拓展图片） \\
+        \bottomrule
+    \end{tabular}
+\end{table}
+
+所有按键功能均可正常响应，页面切换无卡顿，显示内容与预期一致。
+
+% ============================================================
+\section{实验总结}
+
+本次实验是数字电路课程的第三次实验，也是三次实验中综合程度最高的一次。在完成本次实验的过程中，我们有以下几点收获与体会：
+
+\begin{enumerate}[label=(\arabic*), leftmargin=*]
+    \item \textbf{掌握了 RGB-LCD 驱动的基本原理}：通过编写 LCD 驱动时序、计算行列扫描参数，深入理解了 VGA/RGB 显示接口的 HSYNC、VSYNC、DE 等控制信号的时序关系，以及像素时钟与分辨率之间的数学对应关系。
+    
+    \item \textbf{学会了字符取模与图片存入 ROM 的方法}：实践了从字符取模（PCtoLCD2002）到图片转 MIF（PicToMif），再到 Quartus IP Catalog 中例化 ROM IP Core 的完整工具链，理解了 FPGA 片内 ROM 存储静态显示数据的工程方法。
+    
+    \item \textbf{巩固了模块化设计和状态机的应用}：按键控制模块 \texttt{key\_page\_ctrl} 的设计实践了同步电路设计的基本原则——两级同步寄存器消除亚稳态、边沿检测提取按键触发事件、状态机管理页面切换。模块化设计使得显示逻辑与控制逻辑分离，代码结构清晰，便于维护和扩展。
+    
+    \item \textbf{提升了团队协作与工程调试能力}：小组三人分工明确——李斯羽负责核心代码编写与调试，刘廷玉负责实验设备连接、材料准备与图片处理，冯卓源负责代码编译、烧录验证与报告校对。通过分工协作，我们高效地完成了从代码设计到硬件验证的完整实验流程。
+    
+    \item \textbf{加深了对 FPGA 开发全流程的理解}：从 Verilog 代码编写、仿真验证、管脚约束、综合布局布线到 sof/jic 文件烧录的完整开发流程，在本次实验中得到了全面的实践。
+\end{enumerate}
+
+% ============================================================
+\subsection*{附件清单}
+\begin{enumerate}[label=\arabic*.]
+    \item \texttt{key\_page\_ctrl.v} —— 按键页面控制 Verilog 源文件
+    \item \texttt{校徽.jpg} —— UCAS-LOGO 原始图像
+    \item \texttt{拓展图片.jpg} —— 自定义图像（KEY4 显示）
+    \item \texttt{名字.jpg} —— 小组成员姓名展示照片
+    \item 字模 MIF 文件（含 UCAS、姓名、学号、课程名各字符的 $64 \times 64$ 点阵数据）
+    \item 图片 MIF 文件（UCAS-LOGO 与自定义图像转换后的 ROM 初始化文件）
+\end{enumerate}
+
+\end{document}
