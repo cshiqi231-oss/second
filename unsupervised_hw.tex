@@ -1,0 +1,663 @@
+% ============================================================
+%  模式识别作业 — 无监督学习
+% ============================================================
+\documentclass[UTF8,a4paper,12pt]{ctexart}
+
+% ---------- 页面布局 ----------
+\usepackage[top=2.5cm, bottom=2.5cm, left=2.5cm, right=2.5cm]{geometry}
+
+% ---------- 数学与公式 ----------
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{mathtools}
+
+% ---------- 表格 ----------
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{array}
+\usepackage{multirow}
+\usepackage{makecell}
+
+% ---------- 图形 ----------
+\usepackage{graphicx}
+\usepackage{tikz}
+\usepackage{float}
+
+% ---------- 颜色与框 ----------
+\usepackage{xcolor}
+\usepackage{tcolorbox}
+\tcbuselibrary{skins, breakable}
+
+% ---------- 超链接 ----------
+\usepackage[colorlinks=true, linkcolor=blue, urlcolor=cyan]{hyperref}
+
+% ---------- 列表 ----------
+\usepackage{enumitem}
+\setlist{nosep, leftmargin=*}
+
+% ---------- 页眉页脚 ----------
+\usepackage{fancyhdr}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small 模式识别作业·无监督学习}
+\fancyhead[R]{\small}
+\fancyfoot[C]{\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+
+% ---------- 代码 ----------
+\usepackage{listings}
+\definecolor{codebg}{RGB}{245,245,245}
+\lstset{
+  basicstyle=\small\ttfamily,
+  backgroundcolor=\color{codebg},
+  frame=single,
+  breaklines=true,
+  numbers=left,
+  numberstyle=\tiny,
+  commentstyle=\color{gray},
+  keywordstyle=\color{blue},
+  stringstyle=\color{red},
+}
+
+% ---------- 自定义命令 ----------
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\E}{\mathbb{E}}
+\newcommand{\argmax}{\arg\max}
+\newcommand{\argmin}{\arg\min}
+\newcommand{\bx}{\boldsymbol{x}}
+\newcommand{\bw}{\boldsymbol{w}}
+\newcommand{\bmu}{\boldsymbol{\mu}}
+\newcommand{\bSigma}{\boldsymbol{\Sigma}}
+\DeclareMathOperator{\sign}{sign}
+\DeclareMathOperator{\Cov}{Cov}
+\DeclareMathOperator{\Var}{Var}
+
+% ---------- 中文字体设置 ----------
+\setCJKmainfont{SimSun}[BoldFont=SimHei, ItalicFont=KaiTi]
+\setCJKsansfont{Microsoft YaHei}
+\setCJKmonofont{SimHei}
+
+\begin{document}
+
+% ---------- 标题 ----------
+\begin{center}
+{\LARGE\bfseries 模式识别作业 — 无监督学习}
+\end{center}
+\vspace{0.8cm}
+
+% ============================================================
+\section{题目一：监督学习与无监督学习的对比}
+
+监督学习和无监督学习是机器学习的两大基本范式，它们在训练数据、学习目标和应用场景上有本质区别。
+
+\begin{table}[H]
+\centering
+\caption{监督学习与无监督学习对比}
+\label{tab:supervised_vs_unsupervised}
+\begin{tabular}{p{3.5cm}p{5cm}p{5cm}}
+\toprule
+\textbf{对比维度} & \textbf{监督学习} & \textbf{无监督学习} \\
+\midrule
+训练数据 & 包含输入特征 $\bx_i$ 和对应标签 $y_i$ 的标注数据集 $\{(\bx_i, y_i)\}_{i=1}^{m}$ & 仅有输入特征 $\bx_i$，无标签的数据集 $\{\bx_i\}_{i=1}^{m}$ \\
+\hline
+学习目标 & 学习从输入到输出的映射函数 $f: \mathcal{X} \to \mathcal{Y}$ & 发现数据内在的结构、分布或模式 \\
+\hline
+典型任务 & 分类、回归 & 聚类、降维、密度估计、关联规则挖掘 \\
+\hline
+损失函数 & 基于预测值与真实标签之间的差异（如交叉熵、均方误差） & 基于数据自身的性质（如类内紧致度、重构误差） \\
+\hline
+评价方式 & 准确率、精确率、召回率、F1-score、MSE 等 & 轮廓系数、Calinski-Harabasz 指数、重构误差等 \\
+\hline
+代表算法 & 线性回归、逻辑回归、SVM、决策树、神经网络 & K-means、DBSCAN、PCA、GMM、自编码器 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\textbf{核心区别}：监督学习利用标签信息指导模型优化，在"正确答案"的监督下学习；而无监督学习需要从无标签数据中自行发现规律和结构，具有更大的挑战性和灵活性。
+
+% ============================================================
+\section{题目二：无监督聚类的定义和目标}
+
+\subsection{定义}
+
+无监督聚类（Clustering）是一种无监督学习方法，其目标是将一组未标注的样本划分为若干个互不相交的子集（称为"簇"，Cluster），使得同一个簇内的样本彼此相似，而不同簇之间的样本尽可能不相似。
+
+形式化地，给定样本集 $D = \{\bx_1, \bx_2, \ldots, \bx_m\}$，聚类将 $D$ 划分为 $k$ 个不相交的簇 $\{C_1, C_2, \ldots, C_k\}$，满足：
+\begin{equation}
+    C_i \cap C_j = \emptyset \quad (i \neq j), \qquad \bigcup_{i=1}^{k} C_i = D
+\end{equation}
+
+\subsection{目标}
+
+聚类的主要目标可概括为"簇内高相似，簇间低相似"：
+
+\begin{enumerate}
+    \item \textbf{最大化簇内相似度}：使得同一簇中的样本在某种距离度量下尽可能接近，反映数据的内在聚合性。
+    \item \textbf{最小化簇间相似度}：使得不同簇之间的样本尽可能不同，保证聚类结果具有良好的区分度。
+    \item \textbf{发现数据的潜在结构}：揭示数据中可能存在的自然分组、层次关系或分布模式，为后续分析提供基础。
+    \item \textbf{数据压缩与概括}：将大量样本归纳为少数几个簇中心或代表点，实现数据的有效概括。
+\end{enumerate}
+
+% ============================================================
+\section{题目三：度量距离的性质}
+
+在聚类分析中，距离度量用于量化样本之间的相似程度。一个良好定义的距离度量 $d(\cdot, \cdot)$ 需要满足以下四条基本性质：
+
+\begin{enumerate}
+    \item \textbf{非负性（Non-negativity）}：$d(\bx_i, \bx_j) \geq 0$，且 $d(\bx_i, \bx_j) = 0$ 当且仅当 $\bx_i = \bx_j$。
+    
+    任意两个样本之间的距离不能为负，且只有当两个样本完全相同时距离才为零。
+
+    \item \textbf{对称性（Symmetry）}：$d(\bx_i, \bx_j) = d(\bx_j, \bx_i)$。
+    
+    从 $\bx_i$ 到 $\bx_j$ 的距离与从 $\bx_j$ 到 $\bx_i$ 的距离相等，距离度量与方向无关。
+
+    \item \textbf{三角不等式（Triangle Inequality）}：$d(\bx_i, \bx_j) \leq d(\bx_i, \bx_k) + d(\bx_k, \bx_j)$。
+    
+    任意两边之和大于等于第三边，保证了距离度量的几何一致性，避免出现"绕远路反而更近"的不合理情况。
+
+    \item \textbf{直递性（Identity of Indiscernibles）}：若 $d(\bx_i, \bx_j) = 0$，则 $\bx_i = \bx_j$。
+    
+    这一性质与非负性中的等于零条件一致，确保距离为零是样本等价的充分必要条件。
+\end{enumerate}
+
+满足以上四条性质的度量称为\textbf{距离度量}（Metric）。常见的距离度量包括闵可夫斯基距离（Minkowski Distance）：
+\begin{equation}
+    d_p(\bx_i, \bx_j) = \left( \sum_{l=1}^{d} |x_{il} - x_{jl}|^p \right)^{1/p}
+\end{equation}
+其中 $p=1$ 时为曼哈顿距离，$p=2$ 时为欧氏距离，$p \to \infty$ 时为切比雪夫距离。
+
+% ============================================================
+\section{题目四：原型聚类、密度聚类与层次聚类的原理}
+
+\subsection{原型聚类（Prototype-based Clustering）}
+
+原型聚类假设聚类结构可以通过一组"原型"（Prototype）来刻画，每个原型代表一个簇的中心或典型样本。算法通常先初始化原型，然后通过迭代优化使原型逐步逼近各簇的真实中心。
+
+\textbf{核心思想}：以"簇中心"作为簇的代表，通过最小化样本到其所属簇中心的距离之和来优化聚类结果。典型算法包括 K-means（均值向量为原型）和学习向量量化 LVQ（代表性样本向量为原型）。
+
+\subsection{密度聚类（Density-based Clustering）}
+
+密度聚类从样本密度的角度考察样本之间的可连接性，基于可连接样本不断扩展聚类簇。它不需要预先指定簇的数量，能够发现任意形状的簇，并对噪声点具有天然的鲁棒性。
+
+\textbf{核心思想}：将簇定义为"由密度可达关系导出的最大的密度相连样本集合"。通过定义邻域半径 $\varepsilon$ 和最小样本数 MinPts，将样本分为核心点、边界点和噪声点。从核心点出发，沿着密度可达的路径不断扩展簇。典型算法包括 DBSCAN、OPTICS。
+
+\subsection{层次聚类（Hierarchical Clustering）}
+
+层次聚类在不同层次上对数据集进行划分，形成树状的聚类结构。分为自底向上的聚合（Agglomerative）策略和自顶向下的分裂（Divisive）策略。
+
+\textbf{核心思想}：通过逐步合并最相似的簇（聚合层次聚类）或逐步分裂差异最大的簇（分裂层次聚类），构建一个反映数据多粒度结构的层次树（Dendrogram）。簇间距离的计算方式（如单链接、全链接、平均链接）影响聚类结果。典型算法包括 AGNES（聚合）和 DIANA（分裂）。
+
+% ============================================================
+\section{题目五：五种聚类算法的步骤}
+
+\subsection{K 均值聚类（K-means）}
+
+K-means 算法通过迭代更新簇中心和样本分配来最小化平方误差：
+
+\[
+E = \sum_{i=1}^{k} \sum_{\bx \in C_i} \|\bx - \bmu_i\|_2^2
+\]
+
+\textbf{算法步骤}：
+\begin{enumerate}
+    \item 随机选择 $k$ 个样本作为初始均值向量（初始聚类中心）$\bmu_1, \bmu_2, \ldots, \bmu_k$。
+    \item 对每个样本 $\bx_j$，计算其到各聚类中心的距离，将其分配到距离最近的簇：
+    \[
+    \lambda_j = \argmin_{i \in \{1,\ldots,k\}} \|\bx_j - \bmu_i\|_2
+    \]
+    \item 重新计算每个簇的均值向量（即新的聚类中心）：
+    \[
+    \bmu_i' = \frac{1}{|C_i|} \sum_{\bx \in C_i} \bx
+    \]
+    \item 若所有均值向量不再变化（或变化小于阈值），则停止；否则返回步骤 2。
+\end{enumerate}
+
+\subsection{学习向量量化（LVQ）}
+
+LVQ（Learning Vector Quantization）是一种有监督的原型聚类方法，利用类别标签信息来辅助聚类。
+
+\textbf{算法步骤}：
+\begin{enumerate}
+    \item 初始化一组原型向量 $\{\bp_1, \bp_2, \ldots, \bp_q\}$，每个原型向量预设一个类别标记 $t_i$。
+    \item 随机选取一个训练样本 $(\bx, y)$，找到与其最近的原型向量 $\bp_{i^*}$：
+    \[
+    i^* = \argmin_{i} \|\bx - \bp_i\|_2
+    \]
+    \item 若 $\bp_{i^*}$ 的类别 $t_{i^*}$ 与 $\bx$ 的标签 $y$ 相同，则将原型向量拉近样本：
+    \[
+    \bp_{i^*}' = \bp_{i^*} + \eta (\bx - \bp_{i^*})
+    \]
+    否则将原型向量推离样本：
+    \[
+    \bp_{i^*}' = \bp_{i^*} - \eta (\bx - \bp_{i^*})
+    \]
+    \item 若满足停止条件（如达到最大迭代次数或原型向量变化小于阈值），则停止；否则返回步骤 2。
+\end{enumerate}
+
+\subsection{高斯混合聚类（Gaussian Mixture Clustering）}
+
+高斯混合聚类假设数据由 $k$ 个高斯分布的混合生成，通过 EM 算法估计各高斯成分的参数。
+
+\textbf{算法步骤}：
+\begin{enumerate}
+    \item 初始化 $k$ 个高斯分布的参数：均值 $\bmu_i$、协方差矩阵 $\bSigma_i$、混合系数 $\alpha_i$（$\sum_{i=1}^{k} \alpha_i = 1$）。
+    \item \textbf{E 步}：根据当前参数，计算每个样本 $\bx_j$ 属于第 $i$ 个高斯成分的后验概率：
+    \[
+    \gamma_{ji} = \frac{\alpha_i \cdot \mathcal{N}(\bx_j \mid \bmu_i, \bSigma_i)}{\sum_{l=1}^{k} \alpha_l \cdot \mathcal{N}(\bx_j \mid \bmu_l, \bSigma_l)}
+    \]
+    \item \textbf{M 步}：根据后验概率，更新模型参数：
+    \[
+    \bmu_i' = \frac{\sum_{j=1}^{m} \gamma_{ji} \bx_j}{\sum_{j=1}^{m} \gamma_{ji}}, \quad
+    \bSigma_i' = \frac{\sum_{j=1}^{m} \gamma_{ji} (\bx_j - \bmu_i')(\bx_j - \bmu_i')^\top}{\sum_{j=1}^{m} \gamma_{ji}}, \quad
+    \alpha_i' = \frac{1}{m}\sum_{j=1}^{m} \gamma_{ji}
+    \]
+    \item 重复 E 步和 M 步，直至对数似然函数收敛或达到最大迭代次数。
+    \item 根据最大后验概率将每个样本分配到对应的簇：$\lambda_j = \argmax_i \gamma_{ji}$。
+\end{enumerate}
+
+\subsection{层次化聚类（AGNES）}
+
+AGNES（Agglomerative Nesting）是一种自底向上的聚合层次聚类算法。
+
+\textbf{算法步骤}：
+\begin{enumerate}
+    \item 将每个样本视为一个独立的簇，共 $m$ 个簇。
+    \item 计算所有簇对之间的距离（单链接/全链接/平均链接）。
+    \item 合并距离最近的两个簇，簇的数量减 1。
+    \item 重新计算新簇与其他簇之间的距离。
+    \item 重复步骤 3-4，直至所有样本合并为一个簇（或达到预设的簇数 $k$）。
+\end{enumerate}
+
+\subsection{DBSCAN 算法}
+
+DBSCAN（Density-Based Spatial Clustering of Applications with Noise）是一种基于密度的聚类算法。
+
+\textbf{关键概念}：
+\begin{itemize}
+    \item $\varepsilon$-邻域：以样本 $\bx$ 为中心、$\varepsilon$ 为半径的区域。
+    \item 核心点（Core Point）：$\varepsilon$-邻域内至少包含 MinPts 个样本。
+    \item 边界点（Border Point）：不是核心点，但落在某个核心点的 $\varepsilon$-邻域内。
+    \item 噪声点（Noise Point）：既不是核心点也不是边界点。
+    \item 密度直达：若 $\bx_j$ 在 $\bx_i$ 的 $\varepsilon$-邻域内且 $\bx_i$ 是核心点，则 $\bx_j$ 由 $\bx_i$ 密度直达。
+    \item 密度可达：存在样本序列 $\bp_1, \bp_2, \ldots, \bp_t$，其中 $\bp_{s+1}$ 由 $\bp_s$ 密度直达，则 $\bp_t$ 由 $\bp_1$ 密度可达。
+    \item 密度相连：若存在 $\bx_k$ 使得 $\bx_i$ 和 $\bx_j$ 均由 $\bx_k$ 密度可达，则 $\bx_i$ 与 $\bx_j$ 密度相连。
+\end{itemize}
+
+\textbf{算法步骤}：
+\begin{enumerate}
+    \item 设定参数 $\varepsilon$（邻域半径）和 MinPts（最小样本数），将所有样本标记为"未访问"。
+    \item 随机选择一个未访问的样本 $\bx$。
+    \item 标记 $\bx$ 为"已访问"，计算其 $\varepsilon$-邻域内的样本数 $N_\varepsilon(\bx)$。
+    \item 若 $N_\varepsilon(\bx) < \text{MinPts}$，将 $\bx$ 标记为噪声（稍后可能被重新分配到某个簇）。
+    \item 否则（$\bx$ 为核心点），创建一个新簇 $C$，将 $\bx$ 及其 $\varepsilon$-邻域内所有样本加入 $C$。
+    \item 对 $C$ 中每个未充分处理的样本 $\bx'$，若 $\bx'$ 也是核心点，将其 $\varepsilon$-邻域内未被分配到任何簇的样本也加入 $C$。
+    \item 重复步骤 2-6，直至所有样本被访问。
+    \item 输出聚类结果和噪声点集合。
+\end{enumerate}
+
+% ============================================================
+\section{题目六：K-means 聚类计算}
+
+\textbf{已知条件}：4 个二维样本点：$(2,0)$, $(0,4)$, $(8,6)$, $(6,10)$。$k=2$，初始聚类中心为 $C_1 = (2,0)$, $C_2 = (6,10)$。
+
+\subsection{第一次迭代 — 样本分配}
+
+计算每个样本到两个聚类中心的欧氏距离：
+
+\begin{itemize}
+    \item 样本 $A(2,0)$：
+    \begin{align*}
+        d(A, C_1) &= \sqrt{(2-2)^2 + (0-0)^2} = 0 \\
+        d(A, C_2) &= \sqrt{(2-6)^2 + (0-10)^2} = \sqrt{16 + 100} = \sqrt{116} \approx 10.77
+    \end{align*}
+    分配到簇 1。
+
+    \item 样本 $B(0,4)$：
+    \begin{align*}
+        d(B, C_1) &= \sqrt{(0-2)^2 + (4-0)^2} = \sqrt{4 + 16} = \sqrt{20} \approx 4.47 \\
+        d(B, C_2) &= \sqrt{(0-6)^2 + (4-10)^2} = \sqrt{36 + 36} = \sqrt{72} \approx 8.49
+    \end{align*}
+    分配到簇 1。
+
+    \item 样本 $C(8,6)$：
+    \begin{align*}
+        d(C, C_1) &= \sqrt{(8-2)^2 + (6-0)^2} = \sqrt{36 + 36} = \sqrt{72} \approx 8.49 \\
+        d(C, C_2) &= \sqrt{(8-6)^2 + (6-10)^2} = \sqrt{4 + 16} = \sqrt{20} \approx 4.47
+    \end{align*}
+    分配到簇 2。
+
+    \item 样本 $D(6,10)$：
+    \begin{align*}
+        d(D, C_1) &= \sqrt{(6-2)^2 + (10-0)^2} = \sqrt{16 + 100} = \sqrt{116} \approx 10.77 \\
+        d(D, C_2) &= \sqrt{(6-6)^2 + (10-10)^2} = 0
+    \end{align*}
+    分配到簇 2。
+\end{itemize}
+
+\textbf{分配结果}：
+\begin{itemize}
+    \item 簇 1：$A(2,0)$, $B(0,4)$
+    \item 簇 2：$C(8,6)$, $D(6,10)$
+\end{itemize}
+
+\subsection{第一次迭代 — 更新聚类中心}
+
+\begin{align*}
+    \text{新 } C_1 &= \left( \frac{2+0}{2}, \frac{0+4}{2} \right) = (1,\; 2) \\
+    \text{新 } C_2 &= \left( \frac{8+6}{2}, \frac{6+10}{2} \right) = (7,\; 8)
+\end{align*}
+
+\textbf{答案}：迭代一次后，两个聚类中心的坐标分别为 $(1, 2)$ 和 $(7, 8)$。
+
+% ============================================================
+\section{题目七：降维学习的定义}
+
+降维学习（Dimensionality Reduction）是一种通过某种数学变换，将原始高维属性空间转换为一个低维"子空间"的机器学习方法。在这个低维子空间中，样本密度大幅提高，距离计算也变得更加容易。
+
+形式化地，给定 $d$ 维样本集 $D = \{\bx_1, \ldots, \bx_m\} \subset \R^d$，降维学习寻找一个映射 $f: \R^d \to \R^{d'}$（其中 $d' \ll d$），使得在低维表示 $\bz_i = f(\bx_i)$ 中尽可能保留原始数据的重要信息。
+
+\textbf{降维的动机}：
+\begin{itemize}
+    \item \textbf{缓解维数灾难}：高维空间中样本稀疏、距离计算失效，降维有助于提升学习器的泛化性能。
+    \item \textbf{数据压缩}：减少存储空间和计算开销，提升算法效率。
+    \item \textbf{数据可视化}：将高维数据降至 2-3 维，便于直观理解和展示。
+    \item \textbf{去除噪声和冗余特征}：保留主要信息，过滤无关变化。
+\end{itemize}
+
+% ============================================================
+\section{题目八：主成分分析的核心思想}
+
+主成分分析（Principal Component Analysis, PCA）是最常用的一种线性降维方法，其核心思想是通过\textbf{正交变换}将原始特征空间映射到一个新的坐标系中，使得数据在新坐标系各维度上的投影方差最大化。
+
+具体而言，PCA 的核心思想可概括为以下三点：
+
+\begin{enumerate}
+    \item \textbf{最大方差准则}：寻找一个投影方向，使得数据在该方向上的投影方差最大。这个方向即第一个主成分。方差越大，意味着数据在该方向上保留的信息越多。
+    
+    \item \textbf{正交约束}：在第一个主成分确定后，在与已有主成分正交的方向中继续寻找方差最大的方向，依次得到后续主成分。这保证了各主成分之间互不相关（线性无关），避免信息冗余。
+    
+    \item \textbf{特征分解}：从数学上看，数据协方差矩阵的特征向量即为投影方向（主成分方向），对应的特征值等于数据在该方向上的投影方差。因此 PCA 等价于对协方差矩阵进行特征值分解，保留最大的 $k$ 个特征值对应的特征向量作为主成分。
+\end{enumerate}
+
+\textbf{数学表述}：对于中心化后的数据矩阵 $X$，协方差矩阵为 $C = \frac{1}{m-1}X^\top X$。PCA 求解以下优化问题：
+\[
+\max_{\bw} \; \bw^\top C \bw \quad \text{s.t.} \quad \|\bw\|_2 = 1, \; \bw \perp \text{已选主成分}
+\]
+最优解为 $C$ 的最大 $k$ 个特征值对应的特征向量。
+
+% ============================================================
+\section{题目九：PCA 计算 — 协方差法与 SVD 法对比}
+
+\subsection{数据与预处理}
+
+给定 5 个样本的二维数据，如下表所示：
+
+\begin{table}[H]
+\centering
+\caption{PCA 计算数据}
+\label{tab:pca_data}
+\begin{tabular}{ccc}
+\toprule
+\textbf{样本} & $X_1$ & $X_2$ \\
+\midrule
+a & 10 & 9 \\
+b & 2  & 3 \\
+c & 1  & 2 \\
+d & 7  & 6.5 \\
+e & 3  & 2.5 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+首先进行数据中心化：计算均值向量 $\bar{\bx} = (4.6,\; 4.6)$，中心化后的数据矩阵为：
+\[
+X_{\text{centered}} = \begin{bmatrix}
+5.4  & 4.4  \\
+-2.6 & -1.6 \\
+-3.6 & -2.6 \\
+2.4  & 1.9  \\
+-1.6 & -2.1
+\end{bmatrix}
+\]
+
+\subsection{（1）协方差矩阵特征分解法}
+
+计算协方差矩阵（使用 $n-1=4$ 的无偏估计）：
+\[
+C = \frac{1}{n-1} X_{\text{centered}}^\top X_{\text{centered}} = \begin{bmatrix}
+14.3   & 11.3   \\
+11.3   & 9.175
+\end{bmatrix}
+\]
+
+对协方差矩阵 $C$ 进行特征值分解：
+\begin{align*}
+\lambda_1 &= 23.3244, \quad \mathbf{v}_1 = (-0.7814,\; -0.6240)^\top \\
+\lambda_2 &= 0.1506, \quad \mathbf{v}_2 = (0.6240,\; -0.7814)^\top
+\end{align*}
+
+方差贡献率：
+\begin{align*}
+\text{PC1: } & 23.3244 / (23.3244 + 0.1506) = 99.36\% \\
+\text{PC2: } & 0.1506 / (23.3244 + 0.1506) = 0.64\%
+\end{align*}
+
+新坐标系下的数据坐标 $Z = X_{\text{centered}} \cdot [\mathbf{v}_1, \mathbf{v}_2]$：
+
+\begin{table}[H]
+\centering
+\caption{协方差法 — 新坐标系下的数据坐标}
+\label{tab:pca_cov_result}
+\begin{tabular}{ccc}
+\toprule
+\textbf{样本} & \textbf{PC1} & \textbf{PC2} \\
+\midrule
+a & $-6.9653$ & $-0.0683$ \\
+b & $3.0301$  & $-0.3723$ \\
+c & $4.4355$  & $-0.2149$ \\
+d & $-3.0610$ & $0.0130$  \\
+e & $2.5607$  & $0.6425$  \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{（2）SVD 分解法}
+
+对中心化数据矩阵 $X_{\text{centered}}$ 直接进行 SVD 分解：
+\[
+X_{\text{centered}} = U \cdot S \cdot V^\top
+\]
+
+其中奇异值为 $S = [9.6591,\; 0.7761]$，右奇异向量矩阵为：
+\[
+V = \begin{bmatrix}
+-0.7814 & 0.6240 \\
+-0.6240 & -0.7814
+\end{bmatrix}
+\]
+
+主成分得分通过 $Z = X_{\text{centered}} \cdot V$ 计算，结果与表 \ref{tab:pca_cov_result} 完全一致。
+
+\begin{table}[H]
+\centering
+\caption{SVD 法 — 新坐标系下的数据坐标}
+\label{tab:pca_svd_result}
+\begin{tabular}{ccc}
+\toprule
+\textbf{样本} & \textbf{PC1} & \textbf{PC2} \\
+\midrule
+a & $-6.9653$ & $-0.0683$ \\
+b & $3.0301$  & $-0.3723$ \\
+c & $4.4355$  & $-0.2149$ \\
+d & $-3.0610$ & $0.0130$  \\
+e & $2.5607$  & $0.6425$  \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{（3）两种方法结果对比}
+
+\textbf{结论：两种方法的结果完全相同。}
+
+从数学原理上分析：
+\begin{itemize}
+    \item 协方差矩阵特征分解法对 $C = \frac{1}{n-1} X^\top X$ 求特征向量。
+    \item SVD 法对 $X$ 分解得到 $V$ 矩阵，$V$ 的列正是 $X^\top X$ 的特征向量。
+    \item 两者本质等价：$C \propto X^\top X$，SVD 的 $V$ 矩阵与特征分解的特征向量矩阵一致（至多相差一个符号，而符号不影响主成分分析的结果）。
+\end{itemize}
+
+两种方法的主要区别在于：
+\begin{itemize}
+    \item 协方差法需要显式计算 $X^\top X$（$d \times d$ 矩阵），当 $d$ 很大时计算代价高。
+    \item SVD 法直接对 $X$（$m \times d$ 矩阵）分解，在 $d \gg m$ 时更高效（利用"薄 SVD"）。
+\end{itemize}
+
+% ============================================================
+\section{题目十：ISOMAP 与 MDS 的区别}
+
+ISOMAP（Isometric Feature Mapping）和 MDS（Multidimensional Scaling）都是保持样本间距离关系的非线性降维方法，但两者在距离度量和适用场景上有本质区别。
+
+\begin{table}[H]
+\centering
+\caption{ISOMAP 与 MDS 对比}
+\label{tab:isomap_mds}
+\begin{tabular}{p{3cm}p{5cm}p{5cm}}
+\toprule
+\textbf{对比维度} & \textbf{MDS} & \textbf{ISOMAP} \\
+\midrule
+距离度量 & 使用欧氏距离（直线距离） & 使用测地距离（沿流形的曲线距离） \\
+\hline
+核心思想 & 在低维空间中保持样本间的欧氏距离不变 & 在低维空间中保持样本间的测地距离不变 \\
+\hline
+适用数据 & 适用于近线性分布的数据 & 适用于非线性流形结构的数据 \\
+\hline
+算法流程 & 直接计算距离矩阵 $\to$ 双重中心化 $\to$ 特征分解 & 构建近邻图 $\to$ 用最短路径近似测地距离 $\to$ 执行 MDS \\
+\hline
+对非线性的处理 & 无法展开弯曲流形（如在 Swiss Roll 上失效） & 能有效展开弯曲流形，发现内在低维结构 \\
+\hline
+关系 & ISOMAP 是 MDS 的推广 & ISOMAP 本质上 $=$ 测地距离 + MDS \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\textbf{关键区别归纳}：
+\begin{itemize}
+    \item \textbf{MDS} 直接使用欧氏距离。如果数据分布在一个弯曲的流形上（如三维空间中的 Swiss Roll），欧氏距离无法反映真实的流形结构，MDS 无法将其"展平"为二维。
+    \item \textbf{ISOMAP} 通过构建 $k$ 近邻（或 $\varepsilon$-邻域）图，用 Dijkstra 算法求图中两点间的最短路径来近似流形上的测地距离，然后再执行 MDS。这使得 ISOMAP 能够发现嵌入在高维空间中的非线性低维流形结构。
+\end{itemize}
+
+% ============================================================
+\section{题目十一：编程作业 — Olivetti Faces PCA + KNN 实验}
+
+\subsection{实验设置}
+
+\begin{itemize}
+    \item \textbf{数据集}：Olivetti Faces，包含 40 个人，每人 10 张 $64\times64$ 灰度人脸图像，共 400 张，特征维度为 4096。
+    \item \textbf{数据划分}：随机划分 80\%（320 张）为训练集，20\%（80 张）为测试集，保持类别分布（stratify）。
+    \item \textbf{分类器}：KNN（$k=3$，距离加权）。
+    \item \textbf{PCA 降维}：分别取保留成分数 $k = 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 15, 20, 30, 50, 100, 200, 300$ 进行实验。
+    \item \textbf{评价指标}：分类准确率（\%）和预测总耗时（ms，不计训练耗时）。
+\end{itemize}
+
+\subsection{实验结果}
+
+\begin{table}[H]
+\centering
+\caption{Olivetti Faces PCA + KNN 实验结果}
+\label{tab:olivetti_results}
+\small
+\begin{tabular}{cccc}
+\toprule
+\textbf{$k$（主成分数）} & \textbf{准确率（\%）} & \textbf{解释方差（\%）} & \textbf{预测耗时（ms）} \\
+\midrule
+4096（原始） & 91.25 & 100.00 & 2186.16 \\
+\midrule
+1   & 17.50 & 24.2 & 4.26 \\
+2   & 32.50 & 38.3 & 3.90 \\
+3   & 51.25 & 46.1 & 2.85 \\
+4   & 70.00 & 51.1 & 3.44 \\
+5   & 75.00 & 54.6 & 4.27 \\
+6   & 78.75 & 57.9 & 3.68 \\
+7   & 82.50 & 60.4 & 3.05 \\
+8   & 83.75 & 62.4 & 6.96 \\
+9   & 86.25 & 64.4 & 4.00 \\
+10  & 86.25 & 66.0 & 3.11 \\
+\midrule
+15  & \textbf{93.75} & 72.5 & 4.68 \\
+20  & 92.50 & 76.8 & 23.33 \\
+30  & \textbf{93.75} & 82.3 & 21.96 \\
+50  & \textbf{93.75} & 87.9 & 21.13 \\
+100 & 92.50 & 94.2 & 17.65 \\
+200 & 90.00 & 98.6 & 28.80 \\
+300 & 91.25 & 99.9 & 36.71 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{结果分析}
+
+\begin{enumerate}
+    \item \textbf{原始 4096 维 KNN}：准确率为 91.25\%，预测耗时约 2186 ms。高维空间中距离计算开销巨大，且可能存在维数灾难（噪声维度干扰距离度量）。
+
+    \item \textbf{PCA 降维后的效果}：
+    \begin{itemize}
+        \item 仅使用 \textbf{1 个主成分}（解释方差 24.2\%），准确率骤降至 17.50\%——人脸信息严重丢失，远不足以区分 40 个人。
+        \item 随着 $k$ 增大，准确率迅速提升。当 $k = 5$ 时已达 75\%，$k = 9$ 时达 86.25\%。
+        \item \textbf{最佳性能}出现在 $k = 15, 30, 50$ 时，准确率达到 \textbf{93.75\%}，\textbf{超过了}原始 4096 维的 91.25\%。
+        \item $k$ 继续增大到 100 以上时，准确率反而略有下降（92.50\%→90.00\%→91.25\%），这可能是由于引入了噪声维度导致 KNN 的距离度量被低信息维度干扰。
+    \end{itemize}
+
+    \item \textbf{预测速度}：PCA 降维后预测速度提升显著。原始 4096 维预测耗时约 2186 ms，而 $k=15$ 时仅需约 5 ms，速度提升超过 \textbf{400 倍}。
+
+    \item \textbf{"准确率-维度"权衡}：
+    \begin{itemize}
+        \item 维度 \textbf{过低}（$k < 10$）：信息量不足，准确率较低。
+        \item 维度 \textbf{适中}（$k = 15 \sim 50$）：去除了噪声维度，保留了判别信息，准确率达到最优。
+        \item 维度 \textbf{过高}（$k \geq 100$）：引入了噪声维度，"维度灾难"效应显现，准确率不升反降。
+    \end{itemize}
+\end{enumerate}
+
+\subsection{结论}
+
+PCA 降维在 Olivetti Faces 数据集上不仅大幅提升了 KNN 的预测速度（400 倍以上），而且在恰当的维度选择下（$k = 15 \sim 50$）还提升了分类准确率（从 91.25\% 提升至 93.75\%）。这说明 PCA 通过去除噪声维度，起到了特征选择和去噪的作用，验证了降维在提升模型效率和泛化性能方面的双重价值。
+
+\subsection{实验代码（Python）}
+
+% 关键实验代码
+\begin{lstlisting}[language=Python, caption={Olivetti Faces PCA + KNN 实验核心代码}]
+import numpy as np
+from sklearn.datasets import fetch_olivetti_faces
+from sklearn.model_selection import train_test_split
+from sklearn.neighbors import KNeighborsClassifier
+from sklearn.decomposition import PCA
+from sklearn.metrics import accuracy_score
+import time
+
+# 加载数据 (40人 x 10张 = 400张 64x64灰度图)
+faces = fetch_olivetti_faces(shuffle=True, random_state=42)
+X, y = faces.data, faces.target
+
+# 80/20 划分
+X_train, X_test, y_train, y_test = train_test_split(
+    X, y, test_size=0.2, random_state=42, stratify=y)
+
+# (1) 原始4096维 + KNN
+knn = KNeighborsClassifier(n_neighbors=3, weights='distance')
+knn.fit(X_train, y_train)
+t0 = time.time()
+y_pred = knn.predict(X_test)
+t_orig = time.time() - t0
+acc_orig = accuracy_score(y_test, y_pred)
+
+# (2) PCA降维 + KNN (k=15)
+pca = PCA(n_components=15)
+X_train_pca = pca.fit_transform(X_train)
+X_test_pca = pca.transform(X_test)
+knn.fit(X_train_pca, y_train)
+t0 = time.time()
+y_pred_pca = knn.predict(X_test_pca)
+t_pca = time.time() - t0
+acc_pca = accuracy_score(y_test, y_pred_pca)
+\end{lstlisting}
+
+\end{document}

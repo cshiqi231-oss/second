@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>LAN File Sync — 控制面板</title>
+<style>
+:root {
+  --bg: #0d1117;
+  --panel: #161b22;
+  --border: #30363d;
+  --text: #c9d1d9;
+  --text-dim: #8b949e;
+  --accent: #58a6ff;
+  --green: #3fb950;
+  --red: #f85149;
+  --yellow: #d2991d;
+  --btn-bg: #21262d;
+  --btn-hover: #30363d;
+  --radius: 8px;
+}
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body {
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  padding: 20px;
+}
+.container { max-width: 720px; width: 100%; display: flex; flex-direction: column; gap: 16px; }
+
+/* ── Header ──────────────── */
+.header {
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 16px 20px;
+  background: var(--panel); border: 1px solid var(--border); border-radius: var(--radius);
+}
+.header h1 { font-size: 20px; font-weight: 600; }
+.header .status-dot {
+  width: 10px; height: 10px; border-radius: 50%; display: inline-block; margin-right: 6px;
+}
+.status-dot.online { background: var(--green); box-shadow: 0 0 6px var(--green); }
+.status-dot.offline { background: var(--red); }
+
+/* ── Cards ───────────────── */
+.card {
+  background: var(--panel); border: 1px solid var(--border); border-radius: var(--radius);
+  padding: 16px 20px;
+}
+.card h2 { font-size: 15px; font-weight: 600; margin-bottom: 12px; color: var(--accent); }
+
+/* ── Info grid ───────────── */
+.info-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; font-size: 13px; }
+.info-grid .label { color: var(--text-dim); }
+.info-grid .value { color: var(--text); font-family: 'SF Mono', 'Consolas', monospace; }
+
+/* ── Buttons ─────────────── */
+.btn {
+  padding: 6px 14px; border: 1px solid var(--border); border-radius: 6px;
+  background: var(--btn-bg); color: var(--text); cursor: pointer; font-size: 13px;
+  transition: all 0.15s;
+}
+.btn:hover { background: var(--btn-hover); border-color: var(--accent); }
+.btn.primary { background: #1f6feb; border-color: #1f6feb; color: #fff; }
+.btn.primary:hover { background: #388bfd; }
+.btn.danger { border-color: var(--red); color: var(--red); }
+.btn.danger:hover { background: rgba(248,81,73,0.12); }
+.btn.small { padding: 3px 10px; font-size: 12px; }
+
+.btn-row { display: flex; gap: 8px; margin-top: 12px; }
+
+/* ── Peer list ───────────── */
+.peer-list { display: flex; flex-direction: column; gap: 6px; }
+.peer-item {
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 10px 14px; border: 1px solid var(--border); border-radius: 6px;
+  font-size: 13px;
+}
+.peer-item.connected { border-color: rgba(63,185,80,0.3); }
+.peer-info { display: flex; flex-direction: column; gap: 2px; }
+.peer-name { font-weight: 500; }
+.peer-addr { color: var(--text-dim); font-family: 'SF Mono', 'Consolas', monospace; font-size: 12px; }
+.peer-status { font-size: 12px; }
+.peer-status.ok { color: var(--green); }
+.peer-status.wait { color: var(--yellow); }
+
+.empty-state { color: var(--text-dim); font-size: 13px; padding: 8px 0; text-align: center; }
+
+/* ── Connect form ────────── */
+.connect-form { display: flex; gap: 8px; align-items: center; margin-top: 10px; }
+.connect-form input {
+  flex: 1; padding: 6px 10px; border: 1px solid var(--border); border-radius: 6px;
+  background: var(--bg); color: var(--text); font-size: 13px;
+  font-family: 'SF Mono', 'Consolas', monospace;
+}
+.connect-form input:focus { outline: none; border-color: var(--accent); }
+
+/* ── Log ─────────────────── */
+.log-container { max-height: 240px; overflow-y: auto; font-family: 'SF Mono', 'Consolas', monospace; font-size: 12px; }
+.log-entry { padding: 3px 0; border-bottom: 1px solid rgba(48,54,61,0.5); display: flex; gap: 8px; }
+.log-time { color: var(--text-dim); flex-shrink: 0; }
+.log-cat { flex-shrink: 0; width: 60px; text-align: center; font-size: 11px; border-radius: 3px; padding: 0 4px; }
+.log-cat.sync { background: rgba(63,185,80,0.15); color: var(--green); }
+.log-cat.info { background: rgba(88,166,255,0.12); color: var(--accent); }
+.log-cat.local { background: rgba(210,153,29,0.12); color: var(--yellow); }
+.log-cat.discovery { background: rgba(139,148,158,0.1); color: var(--text-dim); }
+.log-msg { flex: 1; word-break: break-all; }
+
+/* ── Scrollbar ───────────── */
+::-webkit-scrollbar { width: 6px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: var(--border); border-radius: 3px; }
+</style>
+</head>
+<body>
+<div class="container">
+
+  <!-- ── Header ──────────────── -->
+  <div class="header">
+    <h1>🔗 LAN File Sync</h1>
+    <div>
+      <span class="status-dot" id="statusDot"></span>
+      <span id="statusText" style="font-size:13px">连接中…</span>
+    </div>
+  </div>
+
+  <!-- ── Server Info ─────────── -->
+  <div class="card">
+    <h2>📡 本机信息</h2>
+    <div class="info-grid">
+      <span class="label">主机名</span><span class="value" id="infoHostname">—</span>
+      <span class="label">IP 地址</span><span class="value" id="infoHost">—</span>
+      <span class="label">端口</span><span class="value" id="infoPort">—</span>
+      <span class="label">同步目录</span><span class="value" id="infoDir">—</span>
+      <span class="label">文件监控</span><span class="value" id="infoWatching">—</span>
+    </div>
+    <div class="btn-row">
+      <button class="btn primary" id="btnWatchStart">▶ 开始监控</button>
+      <button class="btn danger" id="btnWatchStop" style="display:none">⏸ 停止监控</button>
+    </div>
+  </div>
+
+  <!-- ── Connected Peers ─────── -->
+  <div class="card">
+    <h2>🖥 已发现设备</h2>
+    <div class="peer-list" id="peerList">
+      <div class="empty-state">搜索中…</div>
+    </div>
+    <div class="connect-form">
+      <input type="text" id="connectIP" placeholder="输入 IP 地址，如 192.168.1.100">
+      <input type="number" id="connectPort" placeholder="端口" value="9876" style="width:80px;flex:none">
+      <button class="btn primary" id="btnConnect">连接</button>
+    </div>
+  </div>
+
+  <!-- ── Sync Log ────────────── -->
+  <div class="card">
+    <h2>📋 同步日志</h2>
+    <div class="log-container" id="logContainer">
+      <div class="empty-state">等待事件…</div>
+    </div>
+  </div>
+
+</div>
+
+<script>
+const API = '/api';
+
+// ── Helpers ───────────────────
+function $e(id) { return document.getElementById(id); }
+
+function api(method, path, body) {
+  const opts = { method };
+  if (body) {
+    opts.headers = { 'Content-Type': 'application/json' };
+    opts.body = JSON.stringify(body);
+  }
+  return fetch(API + path, opts).then(r => r.json()).catch(e => ({ ok: false, error: e.message }));
+}
+
+// ── Status badge ──────────────
+function setStatus(online) {
+  const dot = $e('statusDot');
+  dot.className = 'status-dot ' + (online ? 'online' : 'offline');
+  $e('statusText').textContent = online ? '在线' : '离线';
+}
+
+// ── Load server info ──────────
+async function loadStatus() {
+  const data = await api('GET', '/status');
+  if (data.running) {
+    setStatus(true);
+    $e('infoHostname').textContent = data.hostname || '—';
+    $e('infoHost').textContent = data.host || '—';
+    $e('infoPort').textContent = data.port || '—';
+    $e('infoDir').textContent = data.sync_dir || '—';
+    $e('infoWatching').textContent = data.watching ? '✅ 运行中' : '⏸ 已停止';
+    // Toggle buttons
+    if (data.watching) {
+      $e('btnWatchStart').style.display = 'none';
+      $e('btnWatchStop').style.display = '';
+    } else {
+      $e('btnWatchStart').style.display = '';
+      $e('btnWatchStop').style.display = 'none';
+    }
+  } else {
+    setStatus(false);
+  }
+}
+
+// ── Load peers ────────────────
+async function loadPeers() {
+  const data = await api('GET', '/peers');
+  const list = $e('peerList');
+  if (!data.peers || data.peers.length === 0) {
+    list.innerHTML = '<div class="empty-state">未发现其他设备 — 确保两台电脑在同一局域网</div>';
+    return;
+  }
+  list.innerHTML = data.peers.map(p => {
+    const cls = p.connected ? 'connected' : '';
+    const statusCls = p.connected ? 'ok' : 'wait';
+    const statusText = p.connected ? '已连接' : '待连接';
+    return `<div class="peer-item ${cls}">
+      <div class="peer-info">
+        <span class="peer-name">${esc(p.hostname)}</span>
+        <span class="peer-addr">${esc(p.ip)}:${p.port}</span>
+      </div>
+      <div style="display:flex;align-items:center;gap:8px">
+        <span class="peer-status ${statusCls}">${statusText}</span>
+        ${p.connected ? `<button class="btn small danger" onclick="disconnectPeer('${esc(p.id)}')">断开</button>` : ''}
+      </div>
+    </div>`;
+  }).join('');
+}
+
+function esc(s) { return String(s).replace(/[&<>"']/g, m => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m])); }
+
+// ── Load log ──────────────────
+async function loadLog() {
+  const data = await api('GET', '/log?limit=80');
+  const container = $e('logContainer');
+  if (!data.log || data.log.length === 0) {
+    container.innerHTML = '<div class="empty-state">暂无日志</div>';
+    return;
+  }
+  container.innerHTML = data.log.reverse().map(e => {
+    const catClass = e.cat === 'sync' ? 'sync' : e.cat === 'local' ? 'local' : e.cat === 'discovery' ? 'discovery' : 'info';
+    return `<div class="log-entry">
+      <span class="log-time">${esc(e.time)}</span>
+      <span class="log-cat ${catClass}">${esc(e.cat)}</span>
+      <span class="log-msg">${esc(e.msg)}</span>
+    </div>`;
+  }).join('');
+}
+
+// ── Actions ───────────────────
+async function startWatch() {
+  await api('POST', '/watcher/start');
+  loadStatus();
+}
+async function stopWatch() {
+  await api('POST', '/watcher/stop');
+  loadStatus();
+}
+async function connectPeer() {
+  const ip = $e('connectIP').value.trim();
+  const port = parseInt($e('connectPort').value) || 9876;
+  if (!ip) return alert('请输入 IP 地址');
+  const res = await api('POST', '/connect', { ip, port });
+  if (res.ok) {
+    $e('connectIP').value = '';
+    loadPeers();
+  } else {
+    alert('连接失败: ' + (res.error || '未知错误'));
+  }
+}
+async function disconnectPeer(peerId) {
+  await api('POST', '/disconnect', { peer_id: peerId });
+  loadPeers();
+}
+
+// ── Init ──────────────────────
+$e('btnWatchStart').addEventListener('click', startWatch);
+$e('btnWatchStop').addEventListener('click', stopWatch);
+$e('btnConnect').addEventListener('click', connectPeer);
+$e('connectIP').addEventListener('keydown', e => { if (e.key === 'Enter') connectPeer(); });
+
+// Poll for updates (every 2 seconds)
+loadStatus();
+loadPeers();
+loadLog();
+setInterval(loadStatus, 3000);
+setInterval(loadPeers, 3000);
+setInterval(loadLog, 2000);
+</script>
+</body>
+</html>

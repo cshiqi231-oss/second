@@ -1,0 +1,32 @@
+13:34:24 [INFO] [info] Sync server starting on 10.207.224.250:9876
+13:34:24 [INFO] [info] Watching: E:\aiworkspace\´®Á÷²âÊÔ
+Traceback (most recent call last):
+  File "E:\aiworkspace\´®Á÷²âÊÔ\sync_server.py", line 525, in <module>
+    main()
+    ~~~~^^
+  File "E:\aiworkspace\´®Á÷²âÊÔ\sync_server.py", line 519, in main
+    asyncio.run(server.start())
+    ~~~~~~~~~~~^^^^^^^^^^^^^^^^
+  File "E:\anaconda\Lib\asyncio\runners.py", line 195, in run
+    return runner.run(main)
+           ~~~~~~~~~~^^^^^^
+  File "E:\anaconda\Lib\asyncio\runners.py", line 118, in run
+    return self._loop.run_until_complete(task)
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^
+  File "E:\anaconda\Lib\asyncio\base_events.py", line 725, in run_until_complete
+    return future.result()
+           ~~~~~~~~~~~~~^^
+  File "E:\aiworkspace\´®Á÷²âÊÔ\sync_server.py", line 470, in start
+    await self.discovery.start()
+  File "E:\aiworkspace\´®Á÷²âÊÔ\discovery.py", line 45, in start
+    self._transport, _ = await loop.create_datagram_endpoint(
+                         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    ...<4 lines>...
+    )
+    ^
+  File "E:\anaconda\Lib\asyncio\base_events.py", line 1452, in create_datagram_endpoint
+    _set_reuseport(sock)
+    ~~~~~~~~~~~~~~^^^^^^
+  File "E:\anaconda\Lib\asyncio\base_events.py", line 91, in _set_reuseport
+    raise ValueError('reuse_port not supported by socket module')
+ValueError: reuse_port not supported by socket module

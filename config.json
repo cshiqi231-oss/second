@@ -1,0 +1,7 @@
+{
+  "port": 9876,
+  "discovery_port": 9999,
+  "discovery_interval_sec": 5,
+  "max_file_size_mb": 50,
+  "ignore_patterns": [".git", "node_modules", "__pycache__", ".sync_temp"]
+}

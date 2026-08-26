@@ -1,0 +1,1004 @@
+% ============================================================
+%  模式识别与机器学习 — 总复习资料
+%  中国科学院大学人工智能学院 · 2026 年春季
+%  范围：第 2–12 章（序章不考，按录音划定重点）
+%  基于：课堂录音转录 + 课件 PDF + 已有复习文档 + 作业
+% ============================================================
+\documentclass[UTF8,a4paper,12pt]{ctexart}
+
+% ---------- 页面布局 ----------
+\usepackage[top=2.5cm, bottom=2.5cm, left=2.5cm, right=2.5cm]{geometry}
+
+% ---------- 数学与公式 ----------
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{mathtools}
+
+% ---------- 表格 ----------
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{array}
+\usepackage{multirow}
+\usepackage{makecell}
+
+% ---------- 图形 ----------
+\usepackage{graphicx}
+\usepackage{tikz}
+\usepackage{float}
+
+% ---------- 颜色与框 ----------
+\usepackage{xcolor}
+\usepackage{tcolorbox}
+\tcbuselibrary{skins, breakable}
+
+\definecolor{defcolor}{RGB}{240,248,255}
+\definecolor{formulacolor}{RGB}{255,250,240}
+\definecolor{warncolor}{RGB}{255,245,238}
+\definecolor{tipcolor}{RGB}{240,255,240}
+\definecolor{examcolor}{RGB}{255,235,235}
+
+\newtcolorbox{keybox}[1][]{
+  colback=defcolor, colframe=blue!40, fonttitle=\bfseries,
+  title=#1, sharp corners, breakable
+}
+
+\newtcolorbox{formulabox}[1][]{
+  colback=formulacolor, colframe=orange!50, fonttitle=\bfseries,
+  title=#1, sharp corners, breakable
+}
+
+\newtcolorbox{warnbox}[1][]{
+  colback=warncolor, colframe=red!40, fonttitle=\bfseries,
+  title=#1, sharp corners, breakable
+}
+
+\newtcolorbox{exambox}[1][]{
+  colback=examcolor, colframe=red!60, fonttitle=\bfseries,
+  title=#1, sharp corners, breakable
+}
+
+% ---------- 超链接 ----------
+\usepackage[colorlinks=true, linkcolor=blue, urlcolor=cyan]{hyperref}
+
+% ---------- 列表 ----------
+\usepackage{enumitem}
+\setlist{nosep, leftmargin=*}
+
+% ---------- 页眉页脚 ----------
+\usepackage{fancyhdr}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small PRML 总复习资料（第2–12章）}
+\fancyhead[R]{\small CAS-UCAS 2026}
+\fancyfoot[C]{\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+
+% ---------- 自定义命令 ----------
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\E}{\mathbb{E}}
+\newcommand{\argmax}{\arg\max}
+\newcommand{\argmin}{\arg\min}
+\newcommand{\bx}{\boldsymbol{x}}
+\newcommand{\bw}{\boldsymbol{w}}
+\newcommand{\bmu}{\boldsymbol{\mu}}
+\newcommand{\bSigma}{\boldsymbol{\Sigma}}
+\newcommand{\btheta}{\boldsymbol{\theta}}
+
+% ---------- 考试重点标注 ----------
+\newcommand{\examstar}{\textcolor{red}{\textbf{★★★}}}
+
+\begin{document}
+
+% ============================================================
+%  封面
+% ============================================================
+\begin{titlepage}
+\centering
+\vspace*{3cm}
+
+{\Huge\bfseries 模式识别与机器学习}\\[1cm]
+{\LARGE 总复习资料}\\[2cm]
+
+{\large 中国科学院大学人工智能学院}\\[0.5cm]
+{\large 2026 年春季学期}\\[2cm]
+
+\begin{tabular}{rl}
+\textbf{课程编号} & PRML2026\\
+\textbf{授课教师} & 刘成林（第1--5章）、张兆翔（第6章）\\
+\textbf{教材} & 张学工、汪小我，《模式识别与机器学习》（第4版），清华大学出版社，2021\\
+\textbf{复习范围} & 第2章 ～ 第12章（共 43 学时，含考试 2 学时）\\
+\textbf{说\qquad{}明} & \textbf{序章（第1章）不考}，不列入复习范围\\
+\textbf{资料来源} & 课堂课件 PDF + 复习课录音转录 + 三次作业 + 已有复习文档\\
+\textbf{生成日期} & \today\\
+\end{tabular}
+
+\vfill
+{\small 本资料整合课堂课件核心公式、复习课（2026.06.25 录音）助教划定重点、\\
+以及三次课后作业的题型模式。标注 \examstar{} 为录音中明确指出的考试重点。\\
+\textbf{所有考试内容均不超出本文档范围。}}
+\end{titlepage}
+
+% ============================================================
+%  目录
+% ============================================================
+\newpage
+\tableofcontents
+\newpage
+
+% ============================================================
+%  考试总览
+% ============================================================
+\section*{考试总览}
+\addcontentsline{toc}{section}{考试总览}
+
+\begin{exambox}[考试基本信息]
+\begin{itemize}
+  \item \textbf{AB 卷}：刘成林老师出 A 卷（第2--5章），张兆翔老师出 B 卷（第6章及后续）
+  \item \textbf{题型}：计算题 + 简答题（混合出题），无推导证明题
+  \item \textbf{代码改错题}：可能有一道 Python 函数片段改错题，概念性错误，3 处挑 2 处，只需指出错误和修改方向，不需写改正后代码
+  \item \textbf{难度}：与作业接近
+  \item \textbf{明确不考}：推导证明、马尔可夫毯 (Markov blanket)、核函数计算（只考概念）
+\end{itemize}
+\end{exambox}
+
+\begin{table}[H]
+\centering
+\caption{各章节考试优先级}
+\label{tab:overview}
+\small
+\begin{tabularx}{\textwidth}{cl>{\raggedright\arraybackslash}p{4cm}>{\raggedright\arraybackslash}X}
+\toprule
+\textbf{优先级} & \textbf{章节} & \textbf{考试重点} & \textbf{学时} \\
+\midrule
+\examstar & 第5章 统计决策方法 & 贝叶斯判别 \textbf{肯定考}；K-NN \& Parzen 窗都考 & 6h \\
+\examstar & 第4章 非线性模型 & \textbf{BP 算法单独出题}；QDF 会考；核函数只考概念 & 5h \\
+\examstar & 第6章 决策树 & ID3/C4.5/CART 三种准则 \textbf{肯定考} & 2h \\
+\examstar & 第7章 集成学习 & \textbf{只有 AdaBoost 考}，其他不考 & 2h \\
+\examstar & 第8章 聚类 & K-means \& GMM 重点，会出一题 & 4h \\
+\examstar & 第10章 降维 & PCA \& LDA 重点；LBP/SIFT 特征考一个 & 4h \\
+\midrule
+★★ & 第3章 线性模型 & LDA、SVM、Logistic 回归（常规重点） & 5h \\
+★★ & 第11章 深度学习 & Transformer 重点；给示例，送分题 & 8h \\
+\midrule
+★ & 第2章 模型评估 & 常规考点（交叉验证、ROC/AUC） & 3h \\
+★ & 第9章 半监督 & 概念了解即可 & 2h \\
+★ & 第12章 前沿 & 概述了解 & 2h \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\newpage
+
+% ============================================================
+%  第2章：模型评估与选择
+% ============================================================
+\section{第2章：模型评估与选择（3 学时）}
+
+\subsection{模式分类器设计流程}
+\begin{keybox}[标准流程]
+模式预处理 $\to$ 特征提取 $\to$ \textbf{特征矢量} $\to$ 模式分类 $\to$ 后处理
+
+\textbf{训练与测试过程中，模式预处理和特征提取必须完全一致。}
+\end{keybox}
+
+\subsection{监督学习的形式化描述}
+给定训练样本集 $\{(\bx_i, y_i)\}_{i=1}^N$，学习一个映射 $f: \mathcal{X} \to \mathcal{Y}$，使得期望风险 $R(f) = \E[L(y, f(\bx))]$ 最小。
+
+\subsection{经验风险最小化 (ERM) 与结构风险最小化 (SRM)}
+\begin{formulabox}[经验风险与结构风险]
+经验风险：$R_{\text{emp}}(f) = \frac{1}{N} \sum_{i=1}^{N} L(y_i, f(\bx_i))$
+
+结构风险：$R_{\text{str}}(f) = R_{\text{emp}}(f) + \lambda \Omega(f)$，其中 $\Omega(f)$ 为正则化项。
+\end{formulabox}
+
+\subsection{数据集划分方法}
+\begin{table}[H]
+\centering
+\caption{三种数据集划分方法对比}
+\begin{tabular}{lll}
+\toprule
+\textbf{方法} & \textbf{原理} & \textbf{适用场景} \\
+\midrule
+留出法 (Hold-out) & 随机划分训练集/测试集 & 数据量充足 \\
+交叉验证 ($k$-fold CV) & 分 $k$ 份，轮流测试 & 数据量中等（常用 $k=5,10$）\\
+自助法 (Bootstrap) & 有放回抽样  & 数据量少（如 .632 自助法）\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{性能度量}
+\begin{formulabox}[分类性能度量]
+准确率：$\text{Acc} = \frac{TP + TN}{TP + TN + FP + FN}$
+
+精确率：$P = \frac{TP}{TP + FP}$\quad
+召回率：$R = \frac{TP}{TP + FN}$
+
+$F_1$ 值：$F_1 = \frac{2PR}{P + R}$
+\end{formulabox}
+
+\begin{keybox}[ROC 曲线与 AUC]
+ROC 曲线：以假正例率 (FPR) 为横轴、真正例率 (TPR) 为纵轴。
+
+AUC（Area Under Curve）：ROC 曲线下面积，衡量模型整体排序性能。AUC 越接近 1，性能越好。
+\end{keybox}
+
+\subsection{过拟合与欠拟合}
+\begin{itemize}
+  \item \textbf{过拟合}：模型过于复杂，训练误差低但泛化误差高。应对：正则化、早停、数据增强、Dropout
+  \item \textbf{欠拟合}：模型过于简单，训练误差和泛化误差都高。应对：增加特征、增加模型复杂度
+\end{itemize}
+
+\subsection{比较检验}
+\begin{itemize}
+  \item McNemar 检验：比较两个分类器的性能差异
+  \item 交叉验证 $t$ 检验：$k$ 折交叉验证后的配对 $t$ 检验
+\end{itemize}
+
+\newpage
+
+% ============================================================
+%  第3章：线性模型
+% ============================================================
+\section{第3章：线性模型（5 学时）}
+
+\subsection{线性判别函数}
+\begin{formulabox}[二分类线性判别]
+判别函数：$g(\bx) = \bw^T \bx + w_0$
+
+决策规则：
+\[
+\bx \in \begin{cases}
+\omega_1, & g(\bx) > 0 \\
+\omega_2, & g(\bx) < 0
+\end{cases}
+\]
+\end{formulabox}
+
+\subsection{线性回归的最小二乘法 (OLS)}
+\begin{formulabox}[最小二乘解]
+给定 $\mathbf{X} \in \R^{N \times d}$（含偏置列），标签 $\mathbf{y} \in \R^N$：
+\[
+\hat{\bw} = (\mathbf{X}^T \mathbf{X})^{-1} \mathbf{X}^T \mathbf{y}
+\]
+当 $\mathbf{X}^T\mathbf{X}$ 不可逆时，使用伪逆或正则化（Ridge）：
+\[
+\hat{\bw} = (\mathbf{X}^T \mathbf{X} + \lambda \mathbf{I})^{-1} \mathbf{X}^T \mathbf{y}
+\]
+\end{formulabox}
+
+\subsection{Fisher 线性判别分析 (LDA)}
+\begin{formulabox}[Fisher 准则]
+类内散度矩阵：$\mathbf{S}_w = \sum_{i=1}^{c} \sum_{\bx \in \mathcal{X}_i} (\bx - \bmu_i)(\bx - \bmu_i)^T$
+
+类间散度矩阵：$\mathbf{S}_b = \sum_{i=1}^{c} N_i (\bmu_i - \bmu)(\bmu_i - \bmu)^T$
+
+Fisher 准则（广义 Rayleigh 商）：
+\[
+J(\bw) = \frac{\bw^T \mathbf{S}_b \bw}{\bw^T \mathbf{S}_w \bw}
+\]
+
+最优投影方向：$\mathbf{S}_b \bw^* = \lambda \mathbf{S}_w \bw^*$
+二分类时：$\bw^* \propto \mathbf{S}_w^{-1}(\bmu_1 - \bmu_2)$
+\end{formulabox}
+
+\begin{warnbox}[注意]
+Ch3 的 Fisher LDA 与 Ch10 降维中的 LDA 是\textbf{同一回事}（助教原话），可合并复习。
+\end{warnbox}
+
+\subsection{感知机 (Perceptron)}
+\begin{formulabox}[感知机]
+模型：$f(\bx) = \text{sign}(\bw^T \bx + b)$
+
+损失函数：$\ell(\bw, b) = -\sum_{\bx_i \in M} y_i (\bw^T \bx_i + b)$，$M$ 为误分类点集
+
+更新规则（SGD）：
+\[
+\bw \leftarrow \bw + \eta y_i \bx_i, \quad b \leftarrow b + \eta y_i \quad \text{(若分类错误)}
+\]
+
+收敛性：数据线性可分时，感知机在有限步内收敛（Novikoff 定理）。
+\end{formulabox}
+
+\subsection{罗杰斯特回归 (Logistic Regression)}
+\begin{formulabox}[Logistic 回归]
+模型：$P(y=1|\bx) = \sigma(\bw^T \bx) = \dfrac{1}{1 + e^{-\bw^T \bx}}$
+
+损失函数（二值交叉熵）：
+\[
+\ell(\bw) = -\sum_{i=1}^{N} \Big[ y_i \log \sigma(\bw^T \bx_i) + (1-y_i) \log(1 - \sigma(\bw^T \bx_i)) \Big]
+\]
+
+梯度下降更新：
+\[
+\bw \leftarrow \bw - \eta \sum_{i=1}^{N} \big( \sigma(\bw^T \bx_i) - y_i \big) \bx_i
+\]
+\end{formulabox}
+
+\subsection{线性支持向量机 (Linear SVM)}
+\begin{formulabox}[硬间隔 SVM]
+原始问题：
+\begin{align*}
+\min_{\bw, b} \quad & \frac{1}{2} \|\bw\|^2 \\
+\text{s.t.} \quad & y_i (\bw^T \bx_i + b) \ge 1, \quad i=1,\dots,N
+\end{align*}
+
+对偶问题：
+\begin{align*}
+\max_{\boldsymbol{\alpha}} \quad & \sum_{i=1}^{N} \alpha_i - \frac{1}{2} \sum_{i=1}^{N} \sum_{j=1}^{N} \alpha_i \alpha_j y_i y_j \bx_i^T \bx_j \\
+\text{s.t.} \quad & \sum_{i=1}^{N} \alpha_i y_i = 0, \quad \alpha_i \ge 0
+\end{align*}
+
+支持向量：$\alpha_i > 0$ 对应的样本。最终 $\bw = \sum_i \alpha_i y_i \bx_i$。
+\end{formulabox}
+
+\subsection{多类分类策略}
+\begin{table}[H]
+\centering
+\caption{多类分类策略}
+\begin{tabular}{lll}
+\toprule
+\textbf{策略} & \textbf{原理} & \textbf{分类器数} \\
+\midrule
+One-vs-Rest (OvR) & 每类 vs 其余类 & $c$ 个 \\
+One-vs-One (OvO) & 每对类别之间 & $c(c-1)/2$ 个 \\
+多类判别函数 & 定义 $c$ 个函数，取最大 & $c$ 个 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\newpage
+
+% ============================================================
+%  第4章：非线性模型 ★★★
+% ============================================================
+\section{第4章：非线性模型（5 学时）\examstar}
+
+\subsection{非线性分类的两条路径}
+\begin{keybox}[非线性分类的两条路径]
+\begin{enumerate}
+  \item \textbf{生成式方法}：假设每类概率分布（如正态分布），导出非线性判别函数（如 QDF）
+  \item \textbf{判别式方法}：直接优化分类损失，如 MLP、SVM（核方法）
+\end{enumerate}
+\end{keybox}
+
+\subsection{二次判别函数 (QDF) —— 会考}
+\begin{formulabox}[多元正态下的 QDF]
+假设 $p(\bx|\omega_i) \sim \mathcal{N}(\bmu_i, \bSigma_i)$：
+\[
+g_i(\bx) = -\frac{1}{2} (\bx - \bmu_i)^T \bSigma_i^{-1} (\bx - \bmu_i) - \frac{1}{2} \ln |\bSigma_i| + \ln P(\omega_i)
+\]
+
+当各类协方差矩阵相等 $\bSigma_i = \bSigma$ 时，退化为\textbf{线性判别函数}。
+\end{formulabox}
+
+\subsection{多层感知机 (MLP) 与 BP 算法 \examstar}
+\begin{exambox}[重点：BP 算法会单独出一道题]
+\examstar{} 录音中唯一被明确标注"单独出一道题"的考点。
+\end{exambox}
+
+\begin{keybox}[MLP 结构]
+\begin{itemize}
+  \item \textbf{输入层}：特征维度 $d$
+  \item \textbf{隐藏层}：非线性激活函数（Sigmoid、Tanh、ReLU）
+  \item \textbf{输出层}：分类时用 Softmax，回归时用线性输出
+\end{itemize}
+\end{keybox}
+
+\begin{formulabox}[反向传播算法 (Backpropagation)]
+前向传播：$a^{(l)} = \sigma(W^{(l)} a^{(l-1)} + b^{(l)})$，其中 $z^{(l)} = W^{(l)} a^{(l-1)} + b^{(l)}$
+
+反向传播（链式法则）：
+\[
+\frac{\partial \ell}{\partial W^{(l)}} = \delta^{(l)} (a^{(l-1)})^T, \quad
+\delta^{(l)} = (W^{(l+1)})^T \delta^{(l+1)} \odot \sigma'(z^{(l)})
+\]
+
+输出层误差：$\delta^{(L)} = \nabla_a \ell \odot \sigma'(z^{(L)})$
+
+常用激活函数：
+\begin{align*}
+\text{Sigmoid} &: \sigma(x) = \frac{1}{1+e^{-x}}, \quad \sigma'(x) = \sigma(x)(1-\sigma(x)) \\
+\text{Tanh}    &: \tanh(x) = \frac{e^x - e^{-x}}{e^x + e^{-x}}, \quad \tanh'(x) = 1-\tanh^2(x) \\
+\text{ReLU}    &: \text{ReLU}(x) = \max(0, x), \quad \text{ReLU}'(x) = \begin{cases} 1 & x > 0 \\ 0 & x \le 0 \end{cases}
+\end{align*}
+\end{formulabox}
+
+\subsection{软间隔 SVM}
+\begin{formulabox}[软间隔 SVM]
+引入松弛变量 $\xi_i \ge 0$：
+\begin{align*}
+\min_{\bw, b, \boldsymbol{\xi}} \quad & \frac{1}{2} \|\bw\|^2 + C \sum_{i=1}^{N} \xi_i \\
+\text{s.t.} \quad & y_i (\bw^T \bx_i + b) \ge 1 - \xi_i, \quad \xi_i \ge 0
+\end{align*}
+$C$ 为惩罚参数：$C$ 越大，对误分类惩罚越大；$C \to \infty$ 退化为硬间隔。
+\end{formulabox}
+
+\subsection{核函数 —— 只考概念，不考计算}
+\begin{keybox}[核技巧 (Kernel Trick)]
+将原始特征 $\bx$ 通过映射 $\phi(\bx)$ 映射到高维空间，在高维空间中线性可分。
+
+\textbf{核函数}直接计算高维空间内积，无需显式计算 $\phi$：
+\[
+K(\bx_i, \bx_j) = \phi(\bx_i)^T \phi(\bx_j)
+\]
+
+常见核函数：
+\begin{itemize}
+  \item 多项式核：$K(\bx_i, \bx_j) = (\bx_i^T \bx_j + c)^d$
+  \item 高斯核 (RBF)：$K(\bx_i, \bx_j) = \exp(-\gamma \|\bx_i - \bx_j\|^2)$
+  \item Sigmoid 核：$K(\bx_i, \bx_j) = \tanh(\kappa \bx_i^T \bx_j + c)$
+\end{itemize}
+\end{keybox}
+
+\begin{warnbox}[考试注意]
+\textbf{不考核函数计算}，只需理解核技巧的基本思想、常见核函数类型、以及 Mercer 定理（对称半正定）的基本概念。
+\end{warnbox}
+
+\newpage
+
+% ============================================================
+%  第5章：统计决策方法 ★★★
+% ============================================================
+\section{第5章：统计决策方法（6 学时）\examstar}
+
+\subsection{贝叶斯决策理论 \examstar}
+\begin{exambox}[录音重点]
+贝叶斯判别\textbf{肯定考}。助教原话："贝叶斯公式那两个大家都要懂，不是很简单，是超级简单"。
+\end{exambox}
+
+\begin{formulabox}[贝叶斯公式]
+\[
+P(\omega_i|\bx) = \frac{p(\bx|\omega_i) P(\omega_i)}{\sum_{j=1}^{c} p(\bx|\omega_j) P(\omega_j)}
+\]
+其中：$P(\omega_i)$ 为先验概率，$p(\bx|\omega_i)$ 为类条件概率密度（似然），$P(\omega_i|\bx)$ 为后验概率。
+\end{formulabox}
+
+\subsubsection{最小错误率决策}
+\begin{formulabox}[最小错误率贝叶斯决策]
+决策规则：$\bx \in \omega_i$ if $P(\omega_i|\bx) = \max_j P(\omega_j|\bx)$
+
+等价形式（基于似然比）：
+\[
+\frac{p(\bx|\omega_i)}{p(\bx|\omega_j)} > \frac{P(\omega_j)}{P(\omega_i)} \quad \Rightarrow \quad \bx \in \omega_i
+\]
+\end{formulabox}
+
+\subsubsection{最小风险决策}
+\begin{formulabox}[最小风险贝叶斯决策]
+引入损失函数 $\lambda(\alpha_i|\omega_j)$（将 $\omega_j$ 类判为 $\omega_i$ 的损失）。
+
+条件风险：$R(\alpha_i|\bx) = \sum_{j=1}^{c} \lambda(\alpha_i|\omega_j) P(\omega_j|\bx)$
+
+决策规则：选择使条件风险最小的行动 $\alpha_k$：$k = \argmin_i R(\alpha_i|\bx)$
+\end{formulabox}
+
+\subsubsection{正态分布下的判别函数}
+\begin{formulabox}[多元正态分布]
+$p(\bx|\omega_i) = \frac{1}{(2\pi)^{d/2}|\bSigma_i|^{1/2}} \exp\left(-\frac{1}{2}(\bx-\bmu_i)^T\bSigma_i^{-1}(\bx-\bmu_i)\right)$
+
+取对数得判别函数：
+\[
+g_i(\bx) = -\frac{1}{2}(\bx-\bmu_i)^T\bSigma_i^{-1}(\bx-\bmu_i) - \frac{d}{2}\ln 2\pi - \frac{1}{2}\ln|\bSigma_i| + \ln P(\omega_i)
+\]
+
+三种情况：
+\begin{enumerate}
+  \item $\bSigma_i = \sigma^2\mathbf{I}$（各类协方差相等且各向同性）$\to$ \textbf{最小距离分类器}
+  \item $\bSigma_i = \bSigma$（各类协方差相等）$\to$ \textbf{线性判别函数}
+  \item $\bSigma_i$ 任意 $\to$ \textbf{二次判别函数 (QDF)}
+\end{enumerate}
+\end{formulabox}
+
+\subsection{参数估计 —— 最大似然估计 (MLE)}
+\begin{warnbox}[录音提示]
+MLE \textbf{不一定考}。助教原话："最大似然估计一共也不一定会考"。
+\end{warnbox}
+
+\begin{formulabox}[最大似然估计]
+给定独立同分布样本 $\mathcal{X} = \{\bx_1, \dots, \bx_N\}$：
+\[
+\hat{\btheta}_{\text{MLE}} = \argmax_{\btheta} \prod_{i=1}^{N} p(\bx_i|\btheta) = \argmax_{\btheta} \sum_{i=1}^{N} \ln p(\bx_i|\btheta)
+\]
+
+正态分布 MLE：
+\[
+\hat{\bmu} = \frac{1}{N}\sum_{i=1}^{N}\bx_i, \quad \hat{\bSigma} = \frac{1}{N}\sum_{i=1}^{N}(\bx_i - \hat{\bmu})(\bx_i - \hat{\bmu})^T
+\]
+\end{formulabox}
+
+\subsection{非参数密度估计 \examstar}
+
+\begin{exambox}[录音重点]
+K 近邻 (k-NN) 和 Parzen 窗\textbf{都会考}。需掌握两种方法的密度估计公式和参数选择影响。
+\end{exambox}
+
+\begin{formulabox}[Parzen 窗密度估计]
+\[
+\hat{p}(\bx) = \frac{1}{N h^d} \sum_{i=1}^{N} K\left(\frac{\bx - \bx_i}{h}\right)
+\]
+其中 $K(\cdot)$ 为窗函数（常用高斯窗），$h$ 为窗宽。
+
+窗宽 $h$ 的影响：$h$ 过小 $\to$ 估计过于尖锐（过拟合）；$h$ 过大 $\to$ 估计过于平滑（欠拟合）。
+\end{formulabox}
+
+\begin{formulabox}[$k$-近邻密度估计]
+\[
+\hat{p}(\bx) = \frac{k}{N \cdot V_k}
+\]
+其中 $V_k$ 为包含 $\bx$ 的 $k$ 个最近邻样本的最小体积。
+
+$k$ 值的影响：$k$ 过小 $\to$ 估计噪声大；$k$ 过大 $\to$ 估计过于平滑。
+\end{formulabox}
+
+\begin{table}[H]
+\centering
+\caption{参数法 vs 非参数法}
+\begin{tabular}{lll}
+\toprule
+\textbf{方法} & \textbf{原理} & \textbf{特点} \\
+\midrule
+MLE & 最大化似然函数 & 无偏、渐近有效；需假设分布形式 \\
+贝叶斯估计 & 引入先验分布 & 避免过拟合；计算复杂 \\
+Parzen 窗 & 固定窗宽 & 平滑估计；窗宽选择关键 \\
+$k$-NN & 固定近邻数 & 自适应窗宽；惰性学习 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\newpage
+
+% ============================================================
+%  第6章：决策树 ★★★
+% ============================================================
+\section{第6章：决策树（2 学时）\examstar}
+
+\subsection{三种划分准则 \examstar}
+\begin{exambox}[录音重点]
+三种划分准则（信息增益、增益率、基尼指数）\textbf{肯定考}。这是计算题高频考点。
+\end{exambox}
+
+\begin{formulabox}[信息熵与信息增益 — ID3]
+信息熵：$\text{Ent}(D) = -\sum_{k=1}^{|\mathcal{Y}|} p_k \log_2 p_k$
+
+属性 $a$ 的信息增益：
+\[
+\text{Gain}(D, a) = \text{Ent}(D) - \sum_{v=1}^{V} \frac{|D^v|}{|D|} \, \text{Ent}(D^v)
+\]
+$V$ 为属性 $a$ 的取值个数，$D^v$ 为 $a$ 取第 $v$ 个值的样本子集。
+
+\textbf{偏好取值多的属性。}
+\end{formulabox}
+
+\begin{formulabox}[增益率 — C4.5]
+增益率：$\text{Gain\_ratio}(D, a) = \dfrac{\text{Gain}(D, a)}{\text{IV}(a)}$
+
+固有值：$\text{IV}(a) = -\sum_{v=1}^{V} \frac{|D^v|}{|D|} \log_2 \frac{|D^v|}{|D|}$
+
+C4.5 做法：先从候选属性中找出信息增益高于平均水平的，再从中选择增益率最高的。
+\end{formulabox}
+
+\begin{formulabox}[基尼指数 — CART]
+基尼值：$\text{Gini}(D) = 1 - \sum_{k=1}^{|\mathcal{Y}|} p_k^2$
+
+属性 $a$ 的基尼指数：
+\[
+\text{Gini\_index}(D, a) = \sum_{v=1}^{V} \frac{|D^v|}{|D|} \, \text{Gini}(D^v)
+\]
+选择\textbf{基尼指数最小}的属性作为划分属性。CART 可用于分类和回归。
+\end{formulabox}
+
+\begin{table}[H]
+\centering
+\caption{三种划分准则对比}
+\begin{tabular}{llll}
+\toprule
+\textbf{算法} & \textbf{准则} & \textbf{选择方向} & \textbf{特点} \\
+\midrule
+ID3   & 信息增益     & 最大 & 偏好取值多的属性 \\
+C4.5  & 增益率       & 最大 & 对 ID3 的改进，减少偏好 \\
+CART  & 基尼指数     & 最小 & 可用于分类和回归 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{剪枝处理}
+\begin{keybox}[剪枝策略]
+\textbf{预剪枝 (Pre-pruning)}：在结点划分前估计，若划分不能带来泛化性能提升则停止。
+\begin{itemize}
+  \item 优点：训练快
+  \item 缺点：可能欠拟合（贪心停止）
+\end{itemize}
+
+\textbf{后剪枝 (Post-pruning)}：先完整生成决策树，再自底向上考察非叶结点，若替换为叶结点能提升泛化性能则剪枝。
+\begin{itemize}
+  \item 优点：泛化性能更好（欠拟合风险小）
+  \item 缺点：训练慢
+\end{itemize}
+\end{keybox}
+
+\begin{warnbox}[录音提示]
+剪枝会考，但难以出大规模计算题。重点掌握预剪枝和后剪枝的概念和区别。
+\end{warnbox}
+
+\subsection{连续值与缺失值处理}
+\begin{itemize}
+  \item \textbf{连续值}：二分法 (bi-partition)，对连续属性所有可能的划分点计算信息增益/基尼指数，选最优划分点
+  \item \textbf{缺失值}：
+  \begin{itemize}
+    \item 划分选择时：仅用该属性无缺失的样本，按比例加权
+    \item 样本划分时：缺失属性样本以不同概率划入所有子结点
+  \end{itemize}
+\end{itemize}
+
+\newpage
+
+% ============================================================
+%  第7章：集成学习 ★★★
+% ============================================================
+\section{第7章：集成学习（2 学时）\examstar}
+
+\begin{exambox}[录音重点]
+\textbf{只有 AdaBoost 考}。助教原话："集成学习的重点是 AdaBoost，除了 AdaBoost 之外都不重要，说得很明白"。
+
+\textbf{不考}：Bagging、随机森林、GBDT/XGBoost、Stacking/模型融合。
+\end{exambox}
+
+\subsection{AdaBoost 算法}
+\begin{formulabox}[AdaBoost 算法流程]
+\textbf{输入}：训练集 $\{(\bx_i, y_i)\}_{i=1}^N$，$y_i \in \{-1, +1\}$，弱分类器算法，迭代次数 $T$
+
+\textbf{步骤}：
+\begin{enumerate}
+  \item 初始化样本权重：$w_i^{(1)} = 1/N$，$i=1,\dots,N$
+  \item 对 $t = 1, \dots, T$：
+  \begin{enumerate}
+    \item 基于权重分布 $w^{(t)}$ 训练弱分类器 $h_t(\bx)$
+    \item 计算加权错误率：$\epsilon_t = \sum_{i=1}^{N} w_i^{(t)} \mathbb{I}(h_t(\bx_i) \neq y_i)$
+    \item 计算分类器权重：$\alpha_t = \frac{1}{2}\ln\frac{1-\epsilon_t}{\epsilon_t}$
+    \item 更新样本权重：
+    \[
+    w_i^{(t+1)} = \frac{w_i^{(t)} \exp(-\alpha_t y_i h_t(\bx_i))}{Z_t}
+    \]
+    其中 $Z_t$ 为归一化因子
+  \end{enumerate}
+  \item 最终分类器：$H(\bx) = \text{sign}\left(\sum_{t=1}^{T} \alpha_t h_t(\bx)\right)$
+\end{enumerate}
+\end{formulabox}
+
+\begin{keybox}[AdaBoost 核心理解]
+\begin{itemize}
+  \item \textbf{自适应}：每一轮关注被前一轮分错的样本（错误样本权重增大）
+  \item \textbf{分类器权重 $\alpha_t$}：错误率越低的弱分类器，投票权重越大
+  \item \textbf{指数损失}：AdaBoost 可视为指数损失函数的前向分步加法模型
+  \item 当 $\epsilon_t > 0.5$ 时，$\alpha_t < 0$，算法可能失败
+\end{itemize}
+\end{keybox}
+
+\begin{warnbox}[复习建议]
+参考集成学习作业 (\texttt{ensemble\_hw.pdf})。典型题型：给定数据和弱分类器，手算 AdaBoost 的权重更新过程。
+\end{warnbox}
+
+\newpage
+
+% ============================================================
+%  第8章：无监督学习与聚类 ★★★
+% ============================================================
+\section{第8章：无监督学习与聚类（4 学时）\examstar}
+
+\begin{exambox}[录音重点]
+K-means 和 GMM（高斯混合模型）是重点，会出一题。层次聚类不考。
+\end{exambox}
+
+\subsection{K-means 聚类}
+\begin{formulabox}[K-means 算法]
+\textbf{目标函数}（平方误差和）：
+\[
+J = \sum_{k=1}^{K} \sum_{\bx_i \in C_k} \|\bx_i - \bmu_k\|^2
+\]
+
+\textbf{算法步骤}：
+\begin{enumerate}
+  \item 随机初始化 $K$ 个聚类中心 $\bmu_1, \dots, \bmu_K$
+  \item \textbf{分配步}：将每个样本分配到最近的聚类中心
+  \[
+  C_k = \{\bx_i : \|\bx_i - \bmu_k\|^2 \le \|\bx_i - \bmu_j\|^2, \forall j\}
+  \]
+  \item \textbf{更新步}：重新计算聚类中心
+  \[
+  \bmu_k = \frac{1}{|C_k|} \sum_{\bx_i \in C_k} \bx_i
+  \]
+  \item 重复步骤 2--3，直到收敛（聚类中心不再变化）
+\end{enumerate}
+
+\textbf{特性}：保证收敛到局部最优；对初始值敏感；$K$ 值需预先指定（肘部法则选择）。
+\end{formulabox}
+
+\subsection{高斯混合模型 (GMM) 与 EM 算法}
+\begin{formulabox}[高斯混合模型]
+混合模型：
+\[
+p(\bx) = \sum_{k=1}^{K} \pi_k \mathcal{N}(\bx|\bmu_k, \bSigma_k)
+\]
+其中 $\pi_k$ 为混合系数，满足 $\sum_{k=1}^{K} \pi_k = 1$，$0 \le \pi_k \le 1$。
+\end{formulabox}
+
+\begin{formulabox}[EM 算法估计 GMM 参数]
+\textbf{E 步 (Expectation)}：计算后验概率（责任值）
+\[
+\gamma_{ik} = P(z_k=1|\bx_i) = \frac{\pi_k \mathcal{N}(\bx_i|\bmu_k, \bSigma_k)}{\sum_{j=1}^{K} \pi_j \mathcal{N}(\bx_i|\bmu_j, \bSigma_j)}
+\]
+
+\textbf{M 步 (Maximization)}：更新参数
+\begin{align*}
+\bmu_k^{\text{new}} &= \frac{1}{N_k} \sum_{i=1}^{N} \gamma_{ik} \bx_i \quad \text{其中 } N_k = \sum_{i=1}^{N} \gamma_{ik} \\[4pt]
+\bSigma_k^{\text{new}} &= \frac{1}{N_k} \sum_{i=1}^{N} \gamma_{ik} (\bx_i - \bmu_k^{\text{new}})(\bx_i - \bmu_k^{\text{new}})^T \\[4pt]
+\pi_k^{\text{new}} &= \frac{N_k}{N}
+\end{align*}
+\end{formulabox}
+
+\begin{keybox}[K-means vs GMM]
+\begin{itemize}
+  \item K-means 是 GMM 的特例（每类协方差 $\sigma^2\mathbf{I}$，混合系数相等，EM 退化为硬分配）
+  \item K-means：硬聚类（每个样本属于唯一簇）；GMM：软聚类（每个样本以概率属于各簇）
+  \item EM 算法保证似然函数单调递增，收敛到局部最优
+\end{itemize}
+\end{keybox}
+
+\newpage
+
+% ============================================================
+%  第9章：半监督学习
+% ============================================================
+\section{第9章：半监督学习（2 学时）}
+
+\begin{warnbox}[录音提示]
+助教表示本章"不主要"，课件质量不佳。本章可能以概念题形式出现，不要求手算。
+\end{warnbox}
+
+\subsection{基本概念}
+利用少量标注数据 + 大量未标注数据提升模型性能。核心假设：相似的样本应有相似的输出（平滑性假设 / 聚类假设）。
+
+\subsection{主要方法}
+\begin{itemize}
+  \item \textbf{自训练 (Self-training)}：用标注数据训练初始模型 $\to$ 预测未标注数据 $\to$ 将高置信度预测加入训练集 $\to$ 迭代
+  \item \textbf{协同训练 (Co-training)}：用两个视图（特征子集）分别训练两个分类器，互相为对方标注未标注数据
+  \item \textbf{半监督 SVM (S3VM/TSVM)}：同时利用标注和未标注数据寻找最大间隔分界面，约束未标注数据远离决策边界
+  \item \textbf{图半监督学习}：基于样本相似图传播标签
+\end{itemize}
+
+\newpage
+
+% ============================================================
+%  第10章：特征提取与降维 ★★★
+% ============================================================
+\section{第10章：特征提取与降维（4 学时）\examstar}
+
+\begin{exambox}[录音重点]
+\begin{itemize}
+  \item PCA 和 LDA 是\textbf{重点，会考}
+  \item \textbf{流形学习不考}（助教原话："已经被时代抛弃了"）
+  \item 特征提取：LBP 特征和 SIFT 特征\textbf{会考一个}（"朱教授说要混淆一下"）
+  \item 特征选择：不考（过滤式、包裹式、嵌入式均不考）
+\end{itemize}
+\end{exambox}
+
+\subsection{主成分分析 (PCA)}
+\begin{formulabox}[PCA]
+\textbf{目标}：寻找使投影方差最大的方向。
+
+\textbf{步骤}：
+\begin{enumerate}
+  \item 数据中心化：$\bar{\bx} = \frac{1}{N}\sum_{i=1}^{N}\bx_i$，$\bx_i \leftarrow \bx_i - \bar{\bx}$
+  \item 计算协方差矩阵：$\mathbf{C} = \frac{1}{N}\sum_{i=1}^{N} \bx_i \bx_i^T$
+  \item 特征值分解：$\mathbf{C}\mathbf{v}_i = \lambda_i \mathbf{v}_i$，按 $\lambda_i$ 降序排列
+  \item 取前 $k$ 个特征向量构成投影矩阵 $\mathbf{W} = [\mathbf{v}_1, \dots, \mathbf{v}_k]$
+  \item 降维：$\mathbf{y}_i = \mathbf{W}^T \bx_i$
+\end{enumerate}
+
+\textbf{方差解释率}：$\frac{\sum_{i=1}^{k} \lambda_i}{\sum_{i=1}^{d} \lambda_i}$
+
+$k$ 的选择：取累计方差解释率达到阈值（如 95\%）的最小 $k$。
+\end{formulabox}
+
+\subsection{线性判别分析 (LDA) —— 降维视角}
+\begin{formulabox}[LDA 降维]
+与 Ch3 的 Fisher LDA 是同一回事。降维目标：最大化类间散度，最小化类内散度。
+
+广义特征值问题：$\mathbf{S}_b \bw = \lambda \mathbf{S}_w \bw$
+
+取前 $k$ 个最大特征值对应的特征向量。多分类时最多降维到 $c-1$ 维（$c$ 为类别数）。
+\end{formulabox}
+
+\subsection{PCA vs LDA}
+\begin{table}[H]
+\centering
+\caption{PCA vs LDA 对比}
+\begin{tabular}{lll}
+\toprule
+\textbf{特性} & \textbf{PCA} & \textbf{LDA} \\
+\midrule
+监督类型 & 无监督 & 有监督（利用标签） \\
+优化目标 & 最大方差 & 最大类间/类内散度比 \\
+降维上限 & $\min(N-1, d)$ & $c-1$（$c$ 为类别数） \\
+适用场景 & 数据可视化、去噪 & 分类任务的特征降维 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{特征提取}
+\begin{keybox}[LBP 特征 (Local Binary Pattern)]
+局部二值模式：对图像每个像素，比较其与邻域像素的灰度值，生成二值编码。用于纹理描述和人脸识别。
+\end{keybox}
+
+\begin{keybox}[SIFT 特征 (Scale-Invariant Feature Transform)]
+尺度不变特征变换：检测图像中的关键点，提取具有尺度、旋转不变性的局部特征描述子（128 维向量）。用于图像匹配和目标识别。
+\end{keybox}
+
+\newpage
+
+% ============================================================
+%  第11章：深度学习 ★★
+% ============================================================
+\section{第11章：深度学习（8 学时）}
+
+\begin{exambox}[录音重点]
+\begin{itemize}
+  \item \textbf{会考}，但课件质量差（助教原话："课件乱得不行，建议直接不要看"）
+  \item \textbf{只有 Transformer 值得看}（"Transformer 之外那堆东西都没有必要"）
+  \item \textbf{会给示例}，读题就会做，"送分题"
+  \item 不考具体超参数
+\end{itemize}
+\end{exambox}
+
+\subsection{CNN 基础}
+\begin{keybox}[卷积神经网络]
+\begin{itemize}
+  \item \textbf{卷积层}：局部连接 + 权值共享，提取局部特征
+  \item \textbf{池化层}：降采样（Max Pooling / Average Pooling），降低特征图尺寸
+  \item \textbf{全连接层}：综合全局特征进行分类
+\end{itemize}
+\end{keybox}
+
+\subsection{Transformer 架构 —— 重点}
+\begin{formulabox}[自注意力机制 (Self-Attention)]
+输入：Query $Q$、Key $K$、Value $V$
+
+注意力计算：
+\[
+\text{Attention}(Q, K, V) = \text{softmax}\left(\frac{QK^T}{\sqrt{d_k}}\right) V
+\]
+
+缩放因子 $\sqrt{d_k}$：防止点积过大导致 softmax 梯度消失。
+\end{formulabox}
+
+\begin{keybox}[Transformer 核心组件]
+\begin{itemize}
+  \item \textbf{多头注意力 (Multi-Head Attention)}：并行计算多组注意力，拼接后投影
+  \item \textbf{位置编码 (Positional Encoding)}：为正弦/余弦函数或可学习参数，提供序列顺序信息
+  \item \textbf{前馈网络 (FFN)}：两层全连接 + ReLU
+  \item \textbf{层归一化 (Layer Normalization)} + \textbf{残差连接 (Residual Connection)}
+  \item \textbf{编码器-解码器结构}：编码器处理输入序列，解码器自回归生成输出
+\end{itemize}
+\end{keybox}
+
+\subsection{训练技巧}
+\begin{itemize}
+  \item \textbf{Batch Normalization}：对每层输入进行归一化，加速训练
+  \item \textbf{Dropout}：随机丢弃神经元，防止过拟合。\textbf{注意}：训练时开启，测试时关闭
+  \item \textbf{学习率调度}：逐步减小学习率（如余弦退火、阶梯衰减）
+\end{itemize}
+
+\subsection{其他重要概念}
+\begin{itemize}
+  \item \textbf{表示学习 (Representation Learning)}：自动学习数据的有用特征表示
+  \item \textbf{迁移学习 (Transfer Learning)}：将预训练模型的知识迁移到新任务（微调）
+  \item \textbf{生成模型}：GAN（生成对抗网络）、VAE（变分自编码器）、扩散模型 (Diffusion Model)
+\end{itemize}
+
+\newpage
+
+% ============================================================
+%  第12章：前沿概述与总结
+% ============================================================
+\section{第12章：前沿概述与总结（2 学时）}
+
+\begin{itemize}
+  \item 课程知识体系回顾：从经典模式识别到现代深度学习
+  \item 学科前沿方向：
+  \begin{itemize}
+    \item \textbf{多模态学习}：文本、图像、语音等多模态数据的联合理解与生成
+    \item \textbf{自监督学习}：利用数据自身结构生成监督信号（如 BERT 的掩码语言模型、对比学习）
+    \item \textbf{AI for Science}：AI 辅助科学研究（蛋白质结构预测、药物发现、材料设计）
+  \end{itemize}
+  \item 大语言模型 (LLM)：GPT 系列、预训练 + 指令微调 + RLHF 的基本范式
+\end{itemize}
+
+\newpage
+
+% ============================================================
+%  附录A：核心公式速查表
+% ============================================================
+\section*{附录A：核心公式速查表}
+\addcontentsline{toc}{section}{附录A：核心公式速查表}
+
+\begin{table}[H]
+\small
+\begin{tabularx}{\textwidth}{lX}
+\toprule
+\textbf{主题} & \textbf{公式} \\
+\midrule
+贝叶斯公式 & $P(\omega_i|\bx) = \frac{p(\bx|\omega_i)P(\omega_i)}{\sum_j p(\bx|\omega_j)P(\omega_j)}$ \\[6pt]
+最小二乘 & $\hat{\bw} = (\mathbf{X}^T\mathbf{X})^{-1}\mathbf{X}^T\mathbf{y}$ \\[6pt]
+Fisher 准则 & $J(\bw) = \frac{\bw^T\mathbf{S}_b\bw}{\bw^T\mathbf{S}_w\bw}$，$\bw^* \propto \mathbf{S}_w^{-1}(\bmu_1 - \bmu_2)$ \\[6pt]
+Logistic 回归 & $P(y=1|\bx) = \frac{1}{1+e^{-\bw^T\bx}}$ \\[6pt]
+SVM 对偶 & $\max_{\boldsymbol{\alpha}} \sum\alpha_i - \frac{1}{2}\sum_{i,j}\alpha_i\alpha_j y_i y_j \bx_i^T\bx_j$ \\[6pt]
+QDF & $g_i(\bx) = -\frac{1}{2}(\bx - \bmu_i)^T\bSigma_i^{-1}(\bx - \bmu_i) - \frac{1}{2}\ln|\bSigma_i| + \ln P(\omega_i)$ \\[6pt]
+BP 梯度 & $\frac{\partial \ell}{\partial W^{(l)}} = \delta^{(l)} (a^{(l-1)})^T$，$\delta^{(l)} = (W^{(l+1)})^T\delta^{(l+1)} \odot \sigma'(z^{(l)})$ \\[6pt]
+信息增益 & $\text{Gain}(D, a) = \text{Ent}(D) - \sum_v \frac{|D^v|}{|D|}\text{Ent}(D^v)$ \\[6pt]
+基尼指数 & $\text{Gini\_index}(D, a) = \sum_v \frac{|D^v|}{|D|}\text{Gini}(D^v)$ \\[6pt]
+AdaBoost 权重 & $\alpha_t = \frac{1}{2}\ln\frac{1-\epsilon_t}{\epsilon_t}$ \\[6pt]
+K-means 目标 & $J = \sum_{k=1}^{K}\sum_{\bx_i \in C_k}\|\bx_i - \bmu_k\|^2$ \\[6pt]
+EM (E步) & $\gamma_{ik} = \frac{\pi_k \mathcal{N}(\bx_i|\bmu_k,\bSigma_k)}{\sum_j \pi_j \mathcal{N}(\bx_i|\bmu_j,\bSigma_j)}$ \\[6pt]
+PCA & 协方差矩阵 $\mathbf{C} = \frac{1}{N}\sum\bx_i\bx_i^T$，取前 $k$ 大特征值对应向量 \\[6pt]
+Self-Attention & $\text{Attention}(Q,K,V) = \text{softmax}(\frac{QK^T}{\sqrt{d_k}})V$ \\[6pt]
+Parzen 窗 & $\hat{p}(\bx) = \frac{1}{Nh^d}\sum_{i=1}^{N}K(\frac{\bx-\bx_i}{h})$ \\[6pt]
+\bottomrule
+\end{tabularx}
+\end{table}
+
+% ============================================================
+%  附录B：明确不考的内容清单
+% ============================================================
+\section*{附录B：明确不考的内容清单}
+\addcontentsline{toc}{section}{附录B：明确不考的内容清单}
+
+以下内容来自助教在复习课中的明确表态，\textbf{建议不要在以下内容上投入复习时间}：
+
+\begin{table}[H]
+\centering
+\begin{tabularx}{\textwidth}{lX}
+\toprule
+\textbf{不考内容} & \textbf{来源说明} \\
+\midrule
+第1章 绪论 & 序章不考 \\
+推导证明题 & 助教明确：没有推导、没有证明 \\
+核函数计算 & 只考概念，不考手算 \\
+马尔可夫毯 (Markov blanket) & 原计划考，被张老师否定 \\
+MLE 参数估计 & 助教："不一定考"（概率低） \\
+集成学习中 AdaBoost 以外的方法 & Bagging、随机森林、GBDT、Stacking 均不考 \\
+层次聚类 & 不考 \\
+DBSCAN / 谱聚类 & 未提及 \\
+流形学习 (Manifold Learning) & "已经被时代抛弃了" \\
+特征选择（过滤/包裹/嵌入） & 不考 \\
+深度学习超参数细节 & 不考具体数值 \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+% ============================================================
+%  附录C：复习策略
+% ============================================================
+\section*{附录C：推荐复习顺序（按投入产出比）}
+\addcontentsline{toc}{section}{附录C：推荐复习顺序}
+
+\begin{enumerate}
+  \item \textbf{第5章 贝叶斯判别}（肯定考，概念简单，性价比最高）
+  \item \textbf{第6章 决策树三种准则}（计算题必出，手算练习）
+  \item \textbf{第4章 BP 算法}（单独出题，必有计算）
+  \item \textbf{第7章 AdaBoost}（唯一考点，范围窄）
+  \item \textbf{第8章 K-means + GMM/EM}（重点，会出一题）
+  \item \textbf{第10章 PCA + LDA + LBP/SIFT}（LDA 与 Ch3 合并复习）
+  \item \textbf{第11章 Transformer}（给示例，送分题）
+  \item \textbf{第3章 线性模型}（常规重点，量较大）
+  \item \textbf{第2章 模型评估}（概念为主）
+  \item \textbf{第9、12章}（快速过概念即可）
+\end{enumerate}
+
+\begin{warnbox}[关键提醒]
+\begin{itemize}
+  \item 作业题是最佳模拟题："计算题就看作业，作业长什么样子考题就长什么样子"
+  \item 建议完成以下作业的手算练习：决策树作业（三种准则计算）、集成学习作业（AdaBoost 权重更新）、无监督学习作业（K-means / EM 迭代）
+  \item 所有考题在教材+课件+作业范围内，不超纲
+\end{itemize}
+\end{warnbox}
+
+\end{document}

@@ -1,0 +1,485 @@
+% ============================================================
+%  AI/ML 顶级会议投稿指南
+%  中国科学院大学人工智能学院 · 2026 年
+%  基于复习课录音中提到的五大顶会
+% ============================================================
+\documentclass[UTF8,a4paper,12pt]{ctexart}
+
+% ---------- 页面布局 ----------
+\usepackage[top=2.5cm, bottom=2.5cm, left=2.5cm, right=2.5cm]{geometry}
+
+% ---------- 数学 ----------
+\usepackage{amsmath,amssymb}
+
+% ---------- 表格 ----------
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{array}
+\usepackage{multirow}
+\usepackage{makecell}
+
+% ---------- 颜色与框 ----------
+\usepackage{xcolor}
+\usepackage{tcolorbox}
+\tcbuselibrary{skins, breakable}
+
+\definecolor{defcolor}{RGB}{240,248,255}
+\definecolor{warncolor}{RGB}{255,245,238}
+\definecolor{tipcolor}{RGB}{240,255,240}
+\definecolor{neuripscolor}{RGB}{230,240,255}
+\definecolor{icmlcolor}{RGB}{255,240,230}
+\definecolor{iclcolor}{RGB}{240,255,240}
+\definecolor{eccvcolor}{RGB}{255,235,245}
+\definecolor{acmcolor}{RGB}{250,245,255}
+
+\newtcolorbox{confbox}[2][]{
+  colback=#2, colframe=black!30, fonttitle=\bfseries,
+  title=#1, sharp corners, breakable
+}
+
+\newtcolorbox{warnbox}[1][]{
+  colback=warncolor, colframe=red!40, fonttitle=\bfseries,
+  title=#1, sharp corners, breakable
+}
+
+% ---------- 超链接 ----------
+\usepackage[colorlinks=true, linkcolor=blue, urlcolor=cyan]{hyperref}
+
+% ---------- 列表 ----------
+\usepackage{enumitem}
+\setlist{nosep, leftmargin=*}
+
+% ---------- 页眉页脚 ----------
+\usepackage{fancyhdr}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small AI/ML 顶级会议投稿指南}
+\fancyhead[R]{\small CAS-UCAS 2026}
+\fancyfoot[C]{\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+
+\begin{document}
+
+% ============================================================
+%  封面
+% ============================================================
+\begin{titlepage}
+\centering
+\vspace*{3cm}
+
+{\Huge\bfseries AI/ML 顶级会议投稿指南}\\[1cm]
+{\LARGE 五大顶会完全攻略}\\[2cm]
+
+{\large 中国科学院大学人工智能学院}\\[0.5cm]
+{\large 2026 年春季学期}\\[2cm]
+
+\begin{tabular}{rl}
+\textbf{来源} & 2026年06月25日复习课助教推荐（ECCV, NeurIPS, ICML, ICLR, ACM MM）\\
+\textbf{内容} & 投稿时间线、格式要求、审稿流程、录用率、模板获取\\
+\textbf{模板位置} & \texttt{E:\textbackslash aiworkspace\textbackslash 会议模板\textbackslash}\\
+\textbf{生成日期} & \today\\
+\end{tabular}
+
+\vfill
+{\small 本指南涵盖复习课录音中提到的五大顶级会议（ECCV, NeurIPS, ICML, ICLR, ACM MM）的\\
+完整投稿信息。会议论文模板已下载至本地 \texttt{会议模板/} 目录，可直接使用。}
+\end{titlepage}
+
+% ============================================================
+%  目录
+% ============================================================
+\newpage
+\tableofcontents
+\newpage
+
+% ============================================================
+%  总体概览
+% ============================================================
+\section{总体概览}
+
+\begin{table}[h]
+\centering
+\caption{五大顶会关键指标对比}
+\label{tab:overview}
+\small
+\begin{tabularx}{\textwidth}{lccccX}
+\toprule
+\textbf{会议} & \textbf{全称} & \textbf{领域} & \textbf{周期} & \textbf{录用率} & \textbf{CCF等级} \\
+\midrule
+NeurIPS & Neural Information Processing Systems & ML通用 & 每年12月 & $\sim$25.8\% & A类 \\
+ICML & Int'l Conf. on Machine Learning & ML理论 & 每年7月 & $\sim$26.9\% & A类 \\
+ICLR & Int'l Conf. on Learning Representations & 深度学习 & 每年4--5月 & $\sim$31\% & A类* \\
+ECCV & European Conf. on Computer Vision & 计算机视觉 & 双年(偶数年) & $\sim$27.8\% & B类 \\
+ACM MM & ACM Multimedia & 多媒体 & 每年10月 & $\sim$26\% & A类 \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\begin{warnbox}[CCF等级说明]
+中国计算机学会 (CCF) 推荐国际学术会议目录中，NeurIPS、ICML、ACM MM 为 A 类；ECCV 为 B 类（CVPR/ICCV 为 A 类）；ICLR 未被 CCF 正式收录（因成立较晚，2013年首届），但在 ML 领域公认与 NeurIPS/ICML 同级。
+\end{warnbox}
+
+% ============================================================
+%  NeurIPS
+% ============================================================
+\section{NeurIPS —— 神经信息处理系统大会}
+
+\begin{confbox}[NeurIPS 概况]{neuripscolor}
+\begin{itemize}
+  \item \textbf{全称}：Conference on Neural Information Processing Systems
+  \item \textbf{官网}：\url{https://neurips.cc}
+  \item \textbf{领域}：机器学习、深度学习、强化学习、优化理论、神经科学
+  \item \textbf{周期}：每年 12 月举办
+  \item \textbf{最近一届}：NeurIPS 2025（2025年12月，圣地亚哥）
+  \item \textbf{CCF 等级}：A 类
+\end{itemize}
+\end{confbox}
+
+\subsection{投稿时间线}
+\begin{table}[h]
+\centering
+\caption{NeurIPS 2025 投稿时间线（参考）}
+\begin{tabular}{ll}
+\toprule
+\textbf{节点} & \textbf{时间（2025年）} \\
+\midrule
+摘要提交截止 & 5月中旬 \\
+全文提交截止 & 5月下旬 \\
+作者回复期 (Author Rebuttal) & 7月 \\
+录用通知 & 9月 \\
+终稿提交 & 10月 \\
+会议举办 & 12月 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{审稿流程}
+\begin{itemize}
+  \item \textbf{双盲审稿 (Double-blind)}：作者和审稿人互不知晓身份
+  \item 每篇论文分配 3--5 位审稿人
+  \item 审稿后有一周作者回复期 (Author Rebuttal)，可回应审稿意见
+  \item 最终由 Area Chair (AC) 和 Senior Area Chair (SAC) 综合决定
+  \item NeurIPS 2024 录用率：15,671 篇投稿，4,043 篇录用（25.8\%）
+\end{itemize}
+
+\subsection{论文格式要求}
+\begin{itemize}
+  \item \textbf{模板}：官方 \texttt{neurips\_2025.sty}（每年更新）
+  \item \textbf{下载地址}：\url{https://neurips.cc/Conferences/2025/CallForPapers}
+  \item \textbf{本地模板}：\texttt{会议模板/NeurIPS/}
+  \item \textbf{页数限制}：正文 9 页（不含参考文献和附录），附录不限页数
+  \item \textbf{LaTeX 引擎}：PDFLaTeX（不支持 XeLaTeX/LuaLaTeX）
+  \item \textbf{匿名要求}：提交时不得包含作者信息、机构、致谢中暴露身份的表述
+\end{itemize}
+
+\subsection{投稿平台}
+\begin{itemize}
+  \item \textbf{OpenReview}：\url{https://openreview.net/group?id=NeurIPS.cc/2025/Conference}
+  \item 需在 OpenReview 注册账号并完善个人资料
+\end{itemize}
+
+% ============================================================
+%  ICML
+% ============================================================
+\section{ICML —— 国际机器学习大会}
+
+\begin{confbox}[ICML 概况]{icmlcolor}
+\begin{itemize}
+  \item \textbf{全称}：International Conference on Machine Learning
+  \item \textbf{官网}：\url{https://icml.cc}
+  \item \textbf{领域}：机器学习理论与算法（偏重理论深度）
+  \item \textbf{周期}：每年 7 月举办
+  \item \textbf{最近一届}：ICML 2025（2025年7月，温哥华）
+  \item \textbf{CCF 等级}：A 类
+\end{itemize}
+\end{confbox}
+
+\subsection{投稿时间线}
+\begin{table}[h]
+\centering
+\caption{ICML 投稿时间线（参考）}
+\begin{tabular}{ll}
+\toprule
+\textbf{节点} & \textbf{时间} \\
+\midrule
+摘要提交截止 & 1月下旬 \\
+全文提交截止 & 2月初 \\
+作者回复期 & 4月 \\
+录用通知 & 5月 \\
+会议举办 & 7月 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{审稿流程}
+\begin{itemize}
+  \item \textbf{双盲审稿}
+  \item 每篇论文 3--4 位审稿人
+  \item 作者回复期（Author Rebuttal）后可修改论文
+  \item ICML 2025 录用率：12,107 篇投稿，约 3,260 篇录用（26.9\%）
+\end{itemize}
+
+\subsection{论文格式要求}
+\begin{itemize}
+  \item \textbf{模板}：官方 \texttt{icml2025.sty}
+  \item \textbf{下载地址}：\url{https://icml.cc/Conferences/2025/Style}
+  \item \textbf{本地模板}：\texttt{会议模板/ICML/}
+  \item \textbf{页数限制}：正文 8 页（不含参考文献和附录）
+  \item \textbf{LaTeX 引擎}：PDFLaTeX
+  \item \textbf{匿名要求}：双盲，提交时不得包含作者信息
+\end{itemize}
+
+\subsection{投稿平台}
+\begin{itemize}
+  \item \textbf{OpenReview}：\url{https://openreview.net/group?id=ICML.cc/2025/Conference}
+\end{itemize}
+
+% ============================================================
+%  ICLR
+% ============================================================
+\section{ICLR —— 国际学习表征大会}
+
+\begin{confbox}[ICLR 概况]{iclcolor}
+\begin{itemize}
+  \item \textbf{全称}：International Conference on Learning Representations
+  \item \textbf{官网}：\url{https://iclr.cc}
+  \item \textbf{领域}：深度学习、表示学习、生成模型（近年最火爆的 ML 会议之一）
+  \item \textbf{周期}：每年 4--5 月举办
+  \item \textbf{最近一届}：ICLR 2025（2025年4月，新加坡）
+  \item \textbf{CCF 等级}：未正式收录（公认与 NeurIPS/ICML 同级）
+\end{itemize}
+\end{confbox}
+
+\subsection{投稿时间线}
+\begin{table}[h]
+\centering
+\caption{ICLR 投稿时间线（参考）}
+\begin{tabular}{ll}
+\toprule
+\textbf{节点} & \textbf{时间（参考2025届）} \\
+\midrule
+摘要提交截止 & 2024年9月下旬 \\
+全文提交截止 & 2024年10月初 \\
+审稿与讨论 & 2024年11月--2025年1月 \\
+录用通知 & 2025年1月 \\
+会议举办 & 2025年4--5月 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{审稿流程}
+\begin{itemize}
+  \item \textbf{公开审稿 (Open Review)}：ICLR 最显著特点——审稿意见、作者回复、最终决定全部在 OpenReview 上公开可见
+  \item 审稿期间允许作者随时修改论文并上传新版本
+  \item 审稿人和 AC 的讨论过程也对公众可见（透明化）
+  \item 录用率 $\sim$31\%（略高于 NeurIPS/ICML）
+\end{itemize}
+
+\subsection{论文格式要求}
+\begin{itemize}
+  \item \textbf{模板}：官方 \texttt{iclr2025-conference.sty}
+  \item \textbf{下载地址}（GitHub）：\url{https://github.com/ICLR/Master-Template}
+  \item \textbf{本地模板}：\texttt{会议模板/ICLR/}
+  \item \textbf{页数限制}：正文 8 页（不含参考文献和附录）
+  \item \textbf{LaTeX 引擎}：PDFLaTeX
+\end{itemize}
+
+\subsection{投稿平台}
+\begin{itemize}
+  \item \textbf{OpenReview}：\url{https://openreview.net/group?id=ICLR.cc/2025/Conference}
+\end{itemize}
+
+% ============================================================
+%  ECCV
+% ============================================================
+\section{ECCV —— 欧洲计算机视觉大会}
+
+\begin{confbox}[ECCV 概况]{eccvcolor}
+\begin{itemize}
+  \item \textbf{全称}：European Conference on Computer Vision
+  \item \textbf{官网}：\url{https://eccv.ecva.net}
+  \item \textbf{领域}：计算机视觉、图像处理、模式识别
+  \item \textbf{周期}：\textbf{双年会议（偶数年举办）}，与 CVPR（单数年偏重）交替
+  \item \textbf{最近一届}：ECCV 2024（2024年9月，米兰）；ECCV 2026 预计2026年9月
+  \item \textbf{CCF 等级}：B 类
+\end{itemize}
+\end{confbox}
+
+\subsection{投稿时间线}
+\begin{table}[h]
+\centering
+\caption{ECCV 投稿时间线（参考2024届）}
+\begin{tabular}{ll}
+\toprule
+\textbf{节点} & \textbf{时间（2024年）} \\
+\midrule
+全文提交截止 & 3月 \\
+补充材料截止 & 3月（提交后数日） \\
+审稿 & 4--5月 \\
+作者回复期 & 6月 \\
+录用通知 & 7月 \\
+会议举办 & 9--10月 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{warnbox}[注意]
+ECCV 为双年会议，\textbf{2025 年不举办}。下一届为 ECCV 2026，预计 2026 年 3 月投稿，9 月举办。建议提前关注 \url{https://eccv.ecva.net} 获取最新 CFP。
+\end{warnbox}
+
+\subsection{审稿流程}
+\begin{itemize}
+  \item \textbf{双盲审稿}
+  \item 每篇论文 3 位审稿人
+  \item 录用率（ECCV 2024）：8,585 篇投稿，2,387 篇录用（27.8\%）
+  \item 使用 CMT (Microsoft Conference Management Toolkit) 系统
+\end{itemize}
+
+\subsection{论文格式要求}
+\begin{itemize}
+  \item \textbf{模板}：CVF (Computer Vision Foundation) 统一模板，与 CVPR/ICCV 相同
+  \item \textbf{下载地址}：\url{https://github.com/cvpr-org/author-kit}
+  \item \textbf{本地模板}：\texttt{会议模板/CVPR/}（CVPR/ICCV/ECCV 通用）
+  \item \textbf{页数限制}：正文 8 页（不含参考文献）
+  \item \textbf{LaTeX 引擎}：PDFLaTeX
+\end{itemize}
+
+\subsection{投稿平台}
+\begin{itemize}
+  \item \textbf{CMT}：\url{https://cmt3.research.microsoft.com}
+  \item 需提前在 CMT 注册账号
+\end{itemize}
+
+% ============================================================
+%  ACM Multimedia
+% ============================================================
+\section{ACM Multimedia —— ACM 多媒体大会}
+
+\begin{confbox}[ACM MM 概况]{acmcolor}
+\begin{itemize}
+  \item \textbf{全称}：ACM International Conference on Multimedia
+  \item \textbf{官网}：\url{https://acmmm.org}
+  \item \textbf{领域}：多媒体分析、视频理解、跨模态学习、多媒体系统
+  \item \textbf{周期}：每年 10 月举办
+  \item \textbf{最近一届}：ACM MM 2025（2025年10月，都柏林）
+  \item \textbf{CCF 等级}：A 类
+\end{itemize}
+\end{confbox}
+
+\subsection{投稿时间线}
+\begin{table}[h]
+\centering
+\caption{ACM MM 投稿时间线（参考2025届）}
+\begin{tabular}{ll}
+\toprule
+\textbf{节点} & \textbf{时间（2025年）} \\
+\midrule
+全文提交截止 & 4月 \\
+补充材料截止 & 4月 \\
+审稿与讨论 & 5--6月 \\
+录用通知 & 7月 \\
+终稿提交 & 8月 \\
+会议举办 & 10月 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{审稿流程}
+\begin{itemize}
+  \item \textbf{双盲审稿}
+  \item 每篇论文 3--4 位审稿人
+  \item 录用率：$\sim$26\%
+\end{itemize}
+
+\subsection{论文格式要求}
+\begin{itemize}
+  \item \textbf{模板}：ACM 标准模板 \texttt{acmart.cls}（\texttt{sigconf} 格式）
+  \item \textbf{下载地址}：\url{https://www.acm.org/publications/authors/submissions}（或 CTAN \texttt{acmart} 包）
+  \item \textbf{本地模板}：\texttt{会议模板/ACM/}（含完整示例和模板文档）
+  \item \textbf{页数限制}：正文 8 页（含参考文献）
+  \item \textbf{LaTeX 引擎}：PDFLaTeX
+  \item \textbf{匿名要求}：双盲，提交时需使用 \texttt{\textbackslash documentclass[anonymous,review]\{acmart\}} 匿名模式
+\end{itemize}
+
+\subsection{投稿平台}
+\begin{itemize}
+  \item 各届使用不同平台，通常为 EasyChair 或 CMT
+  \item 具体见当届 CFP 页面
+\end{itemize}
+
+% ============================================================
+%  投稿策略建议
+% ============================================================
+\section{投稿策略建议}
+
+\subsection{时间规划}
+\begin{table}[h]
+\centering
+\caption{五大顶会投稿日历（按月份）}
+\begin{tabular}{lll}
+\toprule
+\textbf{月份} & \textbf{投稿截止的会议} & \textbf{备注} \\
+\midrule
+1月 & ICML（摘要） & 最早截止 \\
+2月 & ICML（全文）& --- \\
+3月 & ECCV（偶数年） & CV 领域重要会议 \\
+4月 & ACM MM & 多媒体领域 \\
+5月 & NeurIPS（摘要+全文）& ML 最大会议 \\
+9--10月 & ICLR（摘要+全文） & 最先开始下一年的投稿 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{warnbox}[本科生投稿建议]
+\begin{itemize}
+  \item \textbf{先投 Workshop}：各大会议均设有 Workshop（研讨会），录用门槛较低，适合初次投稿
+  \item \textbf{利用科研实践课}：学校"科研实践2/3"是很好的机会。助教原话："科研实践3做的项目就可以投"
+  \item \textbf{合作优先}：找导师或学长合作，作为共同作者积累经验
+  \item \textbf{投稿顺序建议}：ACM MM（多媒体）$\to$ ECCV（视觉）$\to$ ICLR（ML）$\to$ ICML/NeurIPS（ML，难度最高）
+  \item \textbf{拒稿是常态}：顶会录用率仅 25--31\%，被拒后根据审稿意见修改再投是科研常态
+\end{itemize}
+\end{warnbox}
+
+\subsection{模板使用说明}
+
+\begin{table}[h]
+\centering
+\caption{本地模板目录结构（\texttt{E:\textbackslash aiworkspace\textbackslash 会议模板\textbackslash}）}
+\begin{tabular}{lll}
+\toprule
+\textbf{目录} & \textbf{对应会议} & \textbf{主文件} \\
+\midrule
+\texttt{NeurIPS/} & NeurIPS & \texttt{neurips\_2025.sty} \\
+\texttt{ICML/}    & ICML    & \texttt{icml2025.sty} \\
+\texttt{ICLR/}    & ICLR    & \texttt{iclr2025-conference.sty} \\
+\texttt{CVPR/}    & CVPR / ICCV / ECCV & \texttt{cvpr.sty} \\
+\texttt{ACM/}     & ACM MM / ACM 系列   & \texttt{acmart.cls} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{warnbox}[使用模板注意事项]
+\begin{itemize}
+  \item 大部分会议模板要求使用 \textbf{PDFLaTeX} 编译（而非 XeLaTeX），中文支持受限。英文投稿无此问题
+  \item 提交前务必检查是否满足\textbf{匿名要求}：移除所有作者信息、致谢中的姓名、可能暴露身份的项目名/URL
+  \item 模板每年可能有小更新，投稿前请从会议官网获取最新版本
+  \item Overleaf 上也有各会议的官方模板（搜索会议名即可）
+\end{itemize}
+\end{warnbox}
+
+% ============================================================
+%  附录：录音原文
+% ============================================================
+\section*{附录：录音中相关原文}
+\addcontentsline{toc}{section}{附录：录音中相关原文}
+
+以下为 2026年6月25日复习课录音中助教关于会议投稿的原话（经 whisper 转录）：
+
+\begin{quote}
+\small
+"今年上半年投过会议——ECCV、ACMM（ACM Multimedia）、NeurIPS、ICML，或者即将到来的 ICLR。...都是值得大家投的顶会。除此之外，A 类会议还包括 ECCV。...ITC BI 已经不需要投了。"
+\end{quote}
+
+\textbf{注}：录音中提到的 ``ITC BI'' 可能指某个特定会议/期刊，助教表示已不再值得投稿，具体所指不详。
+
+\end{document}
