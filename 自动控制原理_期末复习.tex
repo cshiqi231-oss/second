@@ -1,0 +1,465 @@
+\documentclass[12pt,a4paper]{ctexart}
+\usepackage{geometry}
+\geometry{left=2cm,right=2cm,top=2cm,bottom=2cm}
+\usepackage{amsmath,amssymb}
+\usepackage{graphicx}
+\usepackage{hyperref}
+\usepackage{booktabs}
+\usepackage{enumitem}
+\usepackage{xcolor}
+\setlist{nosep,left=1em}
+
+\title{\textbf{自动控制原理 — 期末复习资料}}
+\author{基于授课讲义（第2–8章）+ 课程主要内容梳理PPT + 考试相关音频整理}
+\date{}
+
+\begin{document}
+\maketitle
+
+\section*{一、考试须知（来自教师音频）}
+
+\begin{tabular}{p{2cm}p{12cm}}
+\toprule
+\textbf{项目} & \textbf{说明} \\
+\midrule
+题型 & 全部大题，每题含2–3个连贯小题（不考填空、选择） \\
+评分 & 重思路不重数值——第一步算错但后续思路正确仍给分 \\
+工具 & 必须带计算器，不带手机 \\
+风格 & 数字尽量简单（30°、45°、60°），绕不开的才给复杂数 \\
+公式 & 不给公式表，核心公式需自己记住 \\
+\bottomrule
+\end{tabular}
+
+\section*{二、各章重点与优先级}
+
+\subsection*{第1章 基本概念（★）}
+不单独出题，但概念贯穿全课程。
+\begin{itemize}
+\item 手动控制 vs 自动控制；开环控制 vs 闭环控制（反馈控制原理）
+\item 有差系统 vs 无差系统
+\item 系统三大性能：稳定性、稳态精度、动态过程
+\item 典型外输入信号：脉冲、阶跃、斜坡、抛物线、正弦
+\end{itemize}
+\textcolor{gray}{教师："第一章是一些概念的东西...大家不用看基本上也就清楚了。"}
+
+% ===== 第2章 =====
+\subsection*{第2章 数学模型（★★★ 必考）}
+\textcolor{red}{教师："这个肯定是要考的...每次考都要考。"}
+
+\subsubsection*{2.1 核心考点}
+\begin{itemize}
+\item 结构图等效变换（化简）：串联、并联、反馈连接；变换前后信号不变
+\item 梅逊增益公式：$P = \frac{1}{\Delta}\sum_k P_k \Delta_k$
+\item 求闭环传递函数：输入/扰动作用下的输出传递函数、偏差传递函数
+\item 开环传递函数 vs 闭环传递函数
+\end{itemize}
+
+\subsubsection*{2.2 结构图化简规则}
+\begin{center}
+\begin{tabular}{c|c}
+\toprule
+连接方式 & 等效传递函数 \\
+\midrule
+串联 & $G(s) = G_1(s)G_2(s)$ \\
+并联 & $G(s) = G_1(s) \pm G_2(s)$ \\
+反馈（负） & $\Phi(s) = \dfrac{G(s)}{1 + G(s)H(s)}$ \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\subsubsection*{2.3 梅逊增益公式}
+\begin{equation*}
+P = \frac{1}{\Delta} \sum_{k} P_k \Delta_k
+\end{equation*}
+\vspace{-0.5em}
+\begin{itemize}
+\item $\Delta = 1 - \sum L_a + \sum L_b L_c - \cdots$（特征式）
+\item $P_k$：第 $k$ 条前向通道增益
+\item $\Delta_k$：去掉与第 $k$ 条前向通道接触的回环后的余子式
+\end{itemize}
+
+\subsubsection*{2.4 典型环节传递函数}
+\begin{center}
+\begin{tabular}{c|c}
+\toprule
+环节 & 传递函数 \\
+\midrule
+比例 & $K$ \\
+积分 & $\frac{1}{s}$（或 $\frac{1}{Ts}$） \\
+微分 & $s$（或 $\tau s$） \\
+惯性 & $\frac{1}{Ts + 1}$ \\
+一阶微分 & $\tau s + 1$ \\
+振荡 & $\frac{\omega_n^2}{s^2 + 2\zeta\omega_n s + \omega_n^2}$ \\
+延迟 & $e^{-\tau s}$ \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+% ===== 第3章 =====
+\subsection*{第3章 时域动态分析（★★★）}
+
+\subsubsection*{3.1 一阶系统}
+传递函数：$\Phi(s) = \frac{1}{Ts + 1}$
+
+\begin{center}
+\begin{tabular}{c|c}
+\toprule
+输入 & 响应 \\
+\midrule
+单位阶跃 $r(t)=1(t)$ & $c(t) = 1 - e^{-t/T}$ \\
+单位脉冲 $r(t)=\delta(t)$ & $c(t) = \frac{1}{T}e^{-t/T}$ \\
+单位斜坡 $r(t)=t$ & $c(t) = t - T + Te^{-t/T}$ \\
+\bottomrule
+\end{tabular}
+\end{center}
+调节时间：$t_s = 3T$（5\%误差带）或 $t_s = 4T$（2\%误差带）。
+
+\subsubsection*{3.2 二阶系统（核心）}
+标准型：
+\begin{itemize}
+\item 闭环：$\Phi(s) = \frac{\omega_n^2}{s^2 + 2\zeta\omega_n s + \omega_n^2}$
+\item 开环：$G(s) = \frac{\omega_n^2}{s(s + 2\zeta\omega_n)}$
+\end{itemize}
+
+\textbf{阻尼状态：}
+\begin{center}
+\begin{tabular}{c|c|c|c}
+\toprule
+$\zeta$ & 状态 & 极点 & 响应特征 \\
+\midrule
+$\zeta = 0$ & 无阻尼 & $\pm j\omega_n$ & 等幅振荡 \\
+$0 < \zeta < 1$ & \textcolor{red}{欠阻尼★★★} & $-\zeta\omega_n \pm j\omega_d$ & 衰减振荡 \\
+$\zeta = 1$ & 临界阻尼 & $-\omega_n$（重根） & 单调无超调 \\
+$\zeta > 1$ & 过阻尼 & 两不等负实根 & 单调无超调 \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\textbf{欠阻尼动态指标公式（必须记住）：}
+\begin{center}
+\begin{tabular}{c|c}
+\toprule
+指标 & 公式 \\
+\midrule
+阻尼角 & $\beta = \arccos\zeta$ \\
+阻尼振荡频率 & $\omega_d = \omega_n\sqrt{1-\zeta^2}$ \\
+上升时间 & $t_r = \frac{\pi - \beta}{\omega_d}$ \\
+峰值时间 & $t_p = \frac{\pi}{\omega_d}$ \\
+超调量 & $\sigma\% = e^{-\pi\zeta/\sqrt{1-\zeta^2}} \times 100\%$ \\
+调节时间（5\%） & $t_s \approx \frac{3}{\zeta\omega_n}$ \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\subsubsection*{3.3 高阶系统}
+\begin{itemize}
+\item \textbf{主导极点}：离虚轴最近的极点（比其他极点近5倍以上），决定系统主要动态特性
+\item \textbf{偶极子}：一对靠得很近的零极点，影响可忽略
+\item 附加零点→减小阻尼、增大超调；附加极点→增大阻尼、减小超调
+\end{itemize}
+
+\subsubsection*{3.4 PD控制与速度反馈}
+比例微分（PD）控制增加阻尼比，减小超调；速度反馈等效增加阻尼比。
+
+% ===== 第4章 =====
+\subsection*{第4章 稳定性与稳态误差（★★★）}
+
+\subsubsection*{4.1 劳斯稳定判据（核心计算）}
+
+\textbf{稳定充要条件}：闭环特征方程所有根均在 $s$ 左半平面。
+
+劳斯表列写（特征方程 $a_0 s^n + a_1 s^{n-1} + \cdots + a_n = 0$）：
+\begin{equation*}
+b_1 = \frac{a_1 a_2 - a_0 a_3}{a_1},\quad b_2 = \frac{a_1 a_4 - a_0 a_5}{a_1},\quad \cdots
+\end{equation*}
+
+\textbf{稳定判据}：劳斯表第一列元素全部为正。
+
+\textbf{两种特殊情况}：
+\begin{enumerate}[label=(\arabic*)]
+\item 第一列某元素为零→用无穷小 $\varepsilon$ 代替0继续计算
+\item 某行全为零→构造辅助多项式，求导后代替全零行
+\end{enumerate}
+
+\subsubsection*{4.2 稳态误差}
+
+\textbf{终值定理}：$e_{ss} = \lim_{s \to 0} s \cdot E(s)$
+
+\textbf{静态误差系数}（单位反馈系统）：
+\begin{center}
+\begin{tabular}{c|c|c|c}
+\toprule
+系统型号 & $K_p$ & $K_v$ & $K_a$ \\
+\midrule
+0 型 & $K_p = K$ & $K_v = 0$ & $K_a = 0$ \\
+I 型 & $K_p = \infty$ & $K_v = K$ & $K_a = 0$ \\
+II 型 & $K_p = \infty$ & $K_v = \infty$ & $K_a = K$ \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\textbf{不同输入下的稳态误差：}
+\begin{center}
+\begin{tabular}{c|c|c|c}
+\toprule
+输入 & 0 型 & I 型 & II 型 \\
+\midrule
+阶跃 $R \cdot 1(t)$ & $\frac{R}{1+K_p}$ & 0 & 0 \\
+斜坡 $R \cdot t$ & $\infty$ & $\frac{R}{K_v}$ & 0 \\
+抛物线 $\frac{R}{2}t^2$ & $\infty$ & $\infty$ & $\frac{R}{K_a}$ \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+其中 $K_p = \lim_{s \to 0} G(s)H(s)$，$K_v = \lim_{s \to 0} sG(s)H(s)$，$K_a = \lim_{s \to 0} s^2 G(s)H(s)$。
+
+\textbf{系统型号}：开环传递函数中积分环节个数（$s=0$ 极点个数）。
+
+% ===== 第5章 =====
+\subsection*{第5章 根轨迹（★★★）}
+
+\subsubsection*{5.1 根轨迹概念}
+开环传递函数中某参数（通常为 $K_g$）从 $0 \to \infty$ 变化时，闭环特征方程根的变化轨迹。
+
+\textbf{根轨迹方程}：
+\begin{itemize}
+\item 相角条件：$\angle G(s)H(s) = (2k+1)\pi$
+\item 幅值条件：$|G(s)H(s)| = 1$
+\end{itemize}
+
+\subsubsection*{5.2 根轨迹绘制规则（必须掌握）}
+\begin{enumerate}[label=\textbf{规则\arabic*}：,left=0em]
+\item \textbf{起点/终点}：起于开环极点，止于开环零点；$n>m$ 时 $n-m$ 条趋于无穷远
+\item \textbf{分支数}：等于 $\max(n, m)$
+\item \textbf{对称性}：关于实轴对称
+\item \textbf{实轴分布}：实轴上某段右侧的开环零极点个数之和为奇数时是根轨迹
+\item \textbf{渐近线}：$\sigma_a = \frac{\sum p_i - \sum z_j}{n-m}$，$\varphi_a = \frac{(2k+1)\pi}{n-m}$
+\item \textbf{分离点}：解 $\sum \frac{1}{d-p_i} = \sum \frac{1}{d-z_j}$ 或 $\frac{dK_g}{ds} = 0$
+\item \textbf{出射角/入射角}：$\theta_p = (2k+1)\pi + \sum\angle(p - z_j) - \sum\angle(p - p_i)$
+\item \textbf{与虚轴交点}：$s=j\omega$ 代入特征方程，或劳斯表中 $s^1$ 行为零
+\end{enumerate}
+
+\subsubsection*{5.3 参数根轨迹}
+将非 $K_g$ 参数转换为等效 $K_g$ 形式，用常规根轨迹方法绘制。
+
+\subsubsection*{5.4 利用根轨迹分析系统性能}
+根据根轨迹判断 $K_g$ 取值范围：稳定范围、欠阻尼范围（如 $\zeta \ge 0.5$）。
+
+\subsubsection*{5.5 增加零极点对根轨迹的影响}
+增加开环极点→根轨迹右移；增加开环零点→根轨迹左移。
+
+% ===== 第6章 =====
+\subsection*{第6章 频域分析（★★★ 内容最多）}
+\textcolor{gray}{教师："频率分析这个事是比较多的，比较啰嗦。"}
+
+\subsubsection*{6.1 频率特性}
+$G(j\omega) = G(s)|_{s=j\omega}$，是 $\omega$ 的复变函数。
+表示方式：奈氏图（极坐标）+ Bode图（对数坐标）。
+
+\subsubsection*{6.2 典型环节Bode图（必须熟记）}
+\begin{center}
+\small
+\begin{tabular}{c|c|c|c}
+\toprule
+环节 & 传递函数 & 幅频 & 相频 \\
+\midrule
+比例 $K$ & $K$ & $20\lg K$（水平） & $0^\circ$ \\
+积分 & $1/s$ & $-20$dB/dec & $-90^\circ$ \\
+微分 & $s$ & $+20$dB/dec & $+90^\circ$ \\
+惯性 & $1/(Ts+1)$ & 低频0dB，高频$-20$dB/dec & $0^\circ\to -90^\circ$ \\
+一阶微分 & $Ts+1$ & 低频0dB，高频$+20$dB/dec & $0^\circ\to +90^\circ$ \\
+振荡 & $\omega_n^2/(s^2+2\zeta\omega_n s+\omega_n^2)$ & 低频0dB，高频$-40$dB/dec & $0^\circ\to -180^\circ$ \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\subsubsection*{6.3 奈氏图绘制三要素}
+\begin{enumerate}[label=(\arabic*)]
+\item \textbf{起点}（$\omega \to 0$）：由系统型号决定
+\item \textbf{终点}（$\omega \to \infty$）：$G(j\infty) = 0\angle -(n-m) \times 90^\circ$
+\item \textbf{与坐标轴交点}：令虚部为零求实轴交点，令实部为零求虚轴交点
+\end{enumerate}
+
+\subsubsection*{6.4 奈奎斯特稳定判据}
+\begin{equation*}
+Z = P - 2N
+\end{equation*}
+$P$：开环右半平面极点数；$N$：奈氏曲线包围 $(-1,j0)$ 圈数（逆时针为正）；$Z=0$ 闭环稳定。
+
+\subsubsection*{6.5 稳定裕度}
+\begin{itemize}
+\item \textbf{相角裕度}：$\gamma = 180^\circ + \angle G(j\omega_c)$，$\omega_c$ 为截止频率（$|G(j\omega_c)|=1$）
+\item \textbf{幅值裕度}：$h = \frac{1}{|G(j\omega_g)|}$，$\omega_g$ 为相角穿越频率（$\angle G(j\omega_g)=-180^\circ$）
+\end{itemize}
+
+\subsubsection*{6.6 三频段与系统性能}
+\begin{center}
+\begin{tabular}{c|c}
+\toprule
+频段 & 对应性能 \\
+\midrule
+低频段 & 稳态性能（型号、稳态误差） \\
+中频段（$\omega_c$ 附近） & 动态性能（$\gamma$↑超调↓，$\omega_c$↑响应快） \\
+高频段 & 抗干扰能力 \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\subsubsection*{6.7 由Bode图求传递函数（重要题型）}
+\begin{enumerate}[label=(\arabic*)]
+\item 低频段斜率确定系统型号
+\item 各转折频率及斜率变化确定各环节
+\item 低频段位置确定开环增益 $K$
+\end{enumerate}
+
+\subsubsection*{6.8 截止频率近似计算}
+在 $\omega_c$ 处用折线近似，$\omega_c$ 之前的转折频率用精确表达式，之后的用1近似。
+
+% ===== 第7章 =====
+\subsection*{第7章 综合校正（★★★）}
+
+\subsubsection*{7.1 超前校正}
+$G_c(s) = \frac{1 + aTs}{1 + Ts}$（$a > 1$）
+
+最大超前角：$\varphi_m = \arcsin\frac{a-1}{a+1}$，对应频率 $\omega_m = \frac{1}{T\sqrt{a}}$
+
+\textbf{设计步骤}：
+\begin{enumerate}[label=(\arabic*)]
+\item 由稳态误差要求确定 $K$
+\item 绘制未校正系统Bode图，求 $\gamma_0$、$\omega_c$
+\item 需补偿相角 $\varphi_m = \gamma^* - \gamma_0 + \Delta$（$\Delta = 5^\circ \sim 15^\circ$）
+\item 求 $a = \frac{1+\sin\varphi_m}{1-\sin\varphi_m}$
+\item 在未校正幅频曲线上找 $-10\lg a$\,dB 对应频率作为 $\omega_m$
+\item 确定 $T = \frac{1}{\omega_m\sqrt{a}}$
+\end{enumerate}
+
+\subsubsection*{7.2 滞后校正}
+$G_c(s) = \frac{1 + bTs}{1 + Ts}$（$b < 1$）。利用高频衰减降低截止频率，提高相角裕度。
+
+\subsubsection*{7.3 PI校正（滞后特例）}
+$G_c(s) = K_p(1 + \frac{1}{T_i s}) = \frac{K_p(T_i s + 1)}{T_i s}$
+提高系统型号，消除稳态误差。
+
+\subsubsection*{7.4 PD校正（超前特例）}
+$G_c(s) = K_p(1 + T_d s)$
+增加阻尼，改善动态性能。
+
+\subsubsection*{7.5 扰动全补偿与输入全补偿}
+按不变性原理设计补偿器。复合校正详细设计\textcolor{red}{不考}。
+
+% ===== 第8章 =====
+\subsection*{第8章 线性离散控制系统（★★）}
+
+\subsubsection*{8.1 采样与保持}
+\begin{itemize}
+\item \textbf{香农采样定理}：$\omega_s \ge 2\omega_{\max}$
+\item \textbf{零阶保持器}：$G_h(s) = \frac{1 - e^{-Ts}}{s}$
+\end{itemize}
+
+\subsubsection*{8.2 Z变换常用对}
+\begin{center}
+\begin{tabular}{c|c|c}
+\toprule
+$E(s)$ & $e(t)$ & $E(z)$ \\
+\midrule
+$\frac{1}{s}$ & $1(t)$ & $\frac{z}{z-1}$ \\
+$\frac{1}{s^2}$ & $t$ & $\frac{Tz}{(z-1)^2}$ \\
+$\frac{1}{s+a}$ & $e^{-at}$ & $\frac{z}{z-e^{-aT}}$ \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\subsubsection*{8.3 脉冲传递函数}
+\textbf{重要}：有采样器隔开 $G(z)=G_1(z)G_2(z)$；无采样器 $G(z)=\mathcal{Z}[G_1(s)G_2(s)] \neq G_1(z)G_2(z)$。
+
+闭环：$\Phi(z) = \frac{G(z)}{1 + GH(z)}$
+
+\subsubsection*{8.4 离散系统稳定性}
+$S$平面对$Z$平面：$z=e^{Ts}$。$s$左半平面→$z$单位圆内。
+
+\textbf{分析方法}：
+\begin{enumerate}[label=(\arabic*)]
+\item 双线性变换（$w$变换）：$z = \frac{1+w}{1-w}$，映射到$w$左半平面后用\textbf{劳斯判据}
+\item 朱利（Jury）判据
+\end{enumerate}
+
+\subsubsection*{8.5 稳态误差}
+$z$域终值定理：$e_{ss} = \lim_{z \to 1} (1-z^{-1})E(z)$
+
+% ===== 第三部分 =====
+\section*{三、考试重点汇总}
+
+\subsection*{★★★ 必考（核心计算大题）}
+\begin{center}
+\begin{tabular}{c|c|c}
+\toprule
+章节 & 必考内容 & 预计分值 \\
+\midrule
+Ch2 & 结构图化简 + 梅逊公式求传递函数 & 15–20分 \\
+Ch3 & 二阶欠阻尼动态指标计算（$t_p, \sigma\%, t_s$） & 10–15分 \\
+Ch4 & 劳斯判据（含参数求稳定范围）+ 稳态误差计算 & 15–20分 \\
+Ch5 & 根轨迹绘制 + 由根轨迹确定$K_g$范围 & 15–20分 \\
+Ch6 & Bode图绘制/识别 + $\omega_c, \gamma, h$ + 奈氏判据 & 15–20分 \\
+Ch7 & 超前/滞后校正设计（或PI/PD校正） & 10–15分 \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\subsection*{★★ 高频考点}
+\begin{itemize}
+\item Ch3：一阶系统响应、高阶系统主导极点概念
+\item Ch5：参数根轨迹转换
+\item Ch6：由Bode图反推传递函数、三频段性能关系
+\item Ch7：校正原理（各校正的Bode图特征和适用场景）
+\item Ch8：Z变换基本公式、双线性变换+劳斯分析稳定性、脉冲传递函数
+\end{itemize}
+
+\subsection*{★ 理解即可}
+Ch1基本概念、Ch3高阶系统详细分析、Ch7复合校正详细计算、Ch8朱利判据复杂计算。
+
+\section*{四、典型综合题模式}
+\begin{enumerate}[label=\textbf{模式\arabic*}：]
+\item \textbf{Ch2→Ch3→Ch4串联}：结构图化简→闭环传函→动态指标→稳态误差
+\item \textbf{Ch5独立}：给零极点→绘制根轨迹→求$K_g$稳定范围→求满足$\zeta\ge0.5$的$K_g$范围
+\item \textbf{Ch6独立}：给开环传函→画Bode图→求$\omega_c,\gamma,h$→判断稳定性
+\item \textbf{Ch6→Ch7串联}：分析原系统→设计校正环节→验证校正后性能
+\item \textbf{Ch8独立}：离散系统结构图→脉冲传函→稳定性分析→稳态误差
+\end{enumerate}
+
+\section*{五、核心公式速记}
+
+\begin{center}
+\begin{tabular}{c|c}
+\toprule
+公式 & 用途 \\
+\midrule
+$\Phi(s) = \frac{G(s)}{1 + G(s)H(s)}$ & 闭环传递函数（负反馈） \\
+$\sigma\% = e^{-\pi\zeta/\sqrt{1-\zeta^2}} \times 100\%$ & 二阶欠阻尼超调量 \\
+$t_p = \frac{\pi}{\omega_n\sqrt{1-\zeta^2}}$ & 峰值时间 \\
+$t_s \approx \frac{3}{\zeta\omega_n}$（5\%） & 调节时间 \\
+$e_{ss} = \lim_{s \to 0} sE(s)$ & 终值定理 \\
+$\sigma_a = \frac{\sum p_i - \sum z_j}{n-m}$ & 根轨迹渐近线交点 \\
+$\varphi_a = \frac{(2k+1)\pi}{n-m}$ & 根轨迹渐近线角度 \\
+$\varphi_m = \arcsin\frac{a-1}{a+1}$ & 超前校正最大相角 \\
+$\gamma = 180^\circ + \angle G(j\omega_c)$ & 相角裕度 \\
+$\omega_s \ge 2\omega_{\max}$ & 香农采样定理 \\
+$e_{ss} = \lim_{z \to 1} (1-z^{-1})E(z)$ & 离散系统稳态误差 \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\section*{六、常见错误提醒}
+\begin{enumerate}[label=\arabic*.]
+\item 结构图化简：引出点/比较点移动时注意符号变化；等效前后信号不变。
+\item 劳斯表：一行算错全表错；特殊情况处理别忘。
+\item 稳态误差：先判稳定性；终值定理前提是 $sE(s)$ 极点全在左半平面。
+\item 根轨迹分离点：求解后需验证是否在根轨迹上。
+\item Bode图截止频率：$\omega_c$ 可能在任意两转折频率间，需分段近似。
+\item 奈氏判据：开环不稳定（$P\neq0$）时注意包围圈数正负。
+\item Z变换：$G_1(z)G_2(z) \neq \mathcal{Z}[G_1(s)G_2(s)]$。
+\item 离散系统稳定域是 $z$ 平面单位圆内，不是 $s$ 左半平面。
+\item 校正计算：用Bode图折线近似法，别硬套公式。
+\item 计算器：注意角度制/弧度制切换。
+\end{enumerate}
+
+\end{document}
