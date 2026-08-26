@@ -1,0 +1,81 @@
+﻿#include <stdio.h>
+#include <stdlib.h>
+#include <string.h>
+#include <stdbool.h>
+
+int* gardenNoAdj(int n, int** paths, int pathsSize, int* pathsColSize, int* returnSize) {
+    int** adj = (int**)malloc((n + 1) * sizeof(int*));
+    int* adjSize = (int*)calloc(n + 1, sizeof(int));
+    int* adjCap = (int*)calloc(n + 1, sizeof(int));
+
+    for (int i = 1; i <= n; i++) {
+        adj[i] = (int*)malloc(4 * sizeof(int));
+        adjCap[i] = 4;
+    }
+
+    for (int i = 0; i < pathsSize; i++) {
+        int u = paths[i][0], v = paths[i][1];
+        if (adjSize[u] >= adjCap[u]) {
+            adjCap[u] *= 2;
+            adj[u] = (int*)realloc(adj[u], adjCap[u] * sizeof(int));
+        }
+        adj[u][adjSize[u]++] = v;
+        if (adjSize[v] >= adjCap[v]) {
+            adjCap[v] *= 2;
+            adj[v] = (int*)realloc(adj[v], adjCap[v] * sizeof(int));
+        }
+        adj[v][adjSize[v]++] = u;
+    }
+
+    int* answer = (int*)malloc(n * sizeof(int));
+    bool color_used[5];
+
+    for (int i = 1; i <= n; i++) {
+        memset(color_used, 0, sizeof(color_used));
+        for (int j = 0; j < adjSize[i]; j++) {
+            int neighbor = adj[i][j];
+            if (neighbor < i)
+                color_used[answer[neighbor - 1]] = true;
+        }
+        int chosen = 1;
+        while (chosen <= 4 && color_used[chosen]) chosen++;
+        answer[i - 1] = chosen;
+    }
+
+    for (int i = 1; i <= n; i++) free(adj[i]);
+    free(adj); free(adjSize); free(adjCap);
+
+    *returnSize = n;
+    return answer;
+}
+
+int main() {
+    int n1 = 3;
+    int p1[3][2] = {{1,2},{2,3},{3,1}}, *pp1[3];
+    for (int i = 0; i < 3; i++) pp1[i] = p1[i];
+    int c1 = 2, s1;
+    int* a1 = gardenNoAdj(n1, pp1, 3, &c1, &s1);
+    printf("n=3,K3: [");
+    for (int i = 0; i < s1; i++) printf("%d%s", a1[i], i<s1-1?", ":"");
+    printf("]\n"); free(a1);
+
+    int n2 = 4;
+    int p2[2][2] = {{1,2},{3,4}}, *pp2[2];
+    for (int i = 0; i < 2; i++) pp2[i] = p2[i];
+    int c2 = 2, s2;
+    int* a2 = gardenNoAdj(n2, pp2, 2, &c2, &s2);
+    printf("n=4,2edges: [");
+    for (int i = 0; i < s2; i++) printf("%d%s", a2[i], i<s2-1?", ":"");
+    printf("]\n"); free(a2);
+
+    int n3 = 4;
+    int p3[6][2] = {{1,2},{2,3},{3,4},{4,1},{1,3},{2,4}}, *pp3[6];
+    for (int i = 0; i < 6; i++) pp3[i] = p3[i];
+    int c3 = 2, s3;
+    int* a3 = gardenNoAdj(n3, pp3, 6, &c3, &s3);
+    printf("n=4,K4: [");
+    for (int i = 0; i < s3; i++) printf("%d%s", a3[i], i<s3-1?", ":"");
+    printf("]\n"); free(a3);
+
+    return 0;
+}

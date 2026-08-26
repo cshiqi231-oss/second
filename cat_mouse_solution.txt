@@ -1,0 +1,102 @@
+int catMouseGame(int** graph, int graphSize, int* graphColSize) {
+    int n = graphSize;
+    int STATES = n * n * 2;
+
+    // dp[m][c][t]: 0=draw/unknown, 1=mouse win, 2=cat win
+    int*** dp = (int***)malloc(n * sizeof(int**));
+    int*** deg = (int***)malloc(n * sizeof(int**));
+    for (int i = 0; i < n; i++) {
+        dp[i] = (int**)malloc(n * sizeof(int*));
+        deg[i] = (int**)malloc(n * sizeof(int*));
+        for (int j = 0; j < n; j++) {
+            dp[i][j] = (int*)calloc(2, sizeof(int));
+            deg[i][j] = (int*)calloc(2, sizeof(int));
+        }
+    }
+
+    // 计算每个状态的出度
+    for (int m = 0; m < n; m++) {
+        for (int c = 0; c < n; c++) {
+            deg[m][c][0] = graphColSize[m];              // 老鼠回合：可移动到的邻居数
+            deg[m][c][1] = graphColSize[c];              // 猫回合
+            for (int k = 0; k < graphColSize[c]; k++)
+                if (graph[c][k] == 0) deg[m][c][1]--;    // 猫不能进洞
+        }
+    }
+
+    // 队列：存 (m, c, t)
+    int* qm = (int*)malloc(STATES * sizeof(int));
+    int* qc = (int*)malloc(STATES * sizeof(int));
+    int* qt = (int*)malloc(STATES * sizeof(int));
+    int head = 0, tail = 0;
+
+    // 终点状态入队
+    for (int c = 0; c < n; c++) {
+        for (int t = 0; t < 2; t++) {
+            dp[0][c][t] = 1;  // 老鼠在洞里 → 老鼠赢
+            qm[tail] = 0; qc[tail] = c; qt[tail] = t; tail++;
+        }
+    }
+    for (int x = 1; x < n; x++) {
+        for (int t = 0; t < 2; t++) {
+            dp[x][x][t] = 2;  // 同一节点 → 猫赢
+            qm[tail] = x; qc[tail] = x; qt[tail] = t; tail++;
+        }
+    }
+
+    // 反向 BFS
+    while (head < tail) {
+        int m = qm[head], c = qc[head], t = qt[head]; head++;
+        int r = dp[m][c][t];
+
+        if (t == 0) {
+            // 当前是老鼠回合（老鼠刚移动完，轮到猫）。前驱是 (m, pc, 1)：猫从 pc 移到 c
+            for (int k = 0; k < graphColSize[c]; k++) {
+                int pc = graph[c][k];
+                if (pc == 0) continue;       // 猫不可能从洞出发
+                if (dp[m][pc][1] != 0) continue; // 已确定
+
+                if (r == 2) {                 // 猫赢 → 猫选这条路就赢
+                    dp[m][pc][1] = 2;
+                    qm[tail] = m; qc[tail] = pc; qt[tail] = 1; tail++;
+                } else if (r == 1) {          // 鼠赢 → 这条路对猫不利
+                    deg[m][pc][1]--;
+                    if (deg[m][pc][1] == 0) {  // 猫无路可走 → 鼠赢
+                        dp[m][pc][1] = 1;
+                        qm[tail] = m; qc[tail] = pc; qt[tail] = 1; tail++;
+                    }
+                }
+            }
+        } else {
+            // 当前是猫回合（猫刚移动完，轮到老鼠）。前驱是 (pm, c, 0)：老鼠从 pm 移到 m
+            for (int k = 0; k < graphColSize[m]; k++) {
+                int pm = graph[m][k];
+                if (dp[pm][c][0] != 0) continue;
+
+                if (r == 1) {                 // 鼠赢 → 鼠选这条路就赢
+                    dp[pm][c][0] = 1;
+                    qm[tail] = pm; qc[tail] = c; qt[tail] = 0; tail++;
+                } else if (r == 2) {          // 猫赢 → 这条路对鼠不利
+                    deg[pm][c][0]--;
+                    if (deg[pm][c][0] == 0) {  // 鼠无路可走 → 猫赢
+                        dp[pm][c][0] = 2;
+                        qm[tail] = pm; qc[tail] = c; qt[tail] = 0; tail++;
+                    }
+                }
+            }
+        }
+    }
+
+    int ans = dp[1][2][0];
+
+    for (int i = 0; i < n; i++) {
+        for (int j = 0; j < n; j++) {
+            free(dp[i][j]); free(deg[i][j]);
+        }
+        free(dp[i]); free(deg[i]);
+    }
+    free(dp); free(deg);
+    free(qm); free(qc); free(qt);
+
+    return ans;
+}

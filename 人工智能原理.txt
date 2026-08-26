@@ -1,0 +1,207 @@
+第一题
+
+（1）若 P(a|b,c)=P(b|a,c)，则 P(a|c)=P(b|c)
+
+证明：
+
+由条件概率定义，
+
+P(a|b,c)=P(a,b|c)/P(b|c)
+
+P(b|a,c)=P(a,b|c)/P(a|c)
+
+由题设
+
+P(a,b|c)/P(b|c)=P(a,b|c)/P(a|c)
+
+当 P(a,b|c)>0 时，可约去 P(a,b|c)，得到
+
+P(a|c)=P(b|c)
+
+故该命题成立。
+
+结论：真。
+
+（2）若 P(a|b,c)=P(a)，则 P(b|c)=P(b)
+
+该命题不成立。
+
+反例：
+
+设 A 与 B、C 都独立，且
+
+P(A)=0.3
+
+P(B)=0.5
+
+P(B|C)=0.8
+
+则
+
+P(A|B,C)=P(A)=0.3
+
+满足题设条件。
+
+但
+
+P(B|C)=0.8≠0.5=P(B)
+
+因此结论不成立。
+
+结论：假。
+
+（3）若 P(a|b)=P(a)，则 P(a|b,c)=P(a|c)
+
+该命题不成立。
+
+反例：
+
+设 A、B 为两次独立抛硬币的结果，则
+
+P(A|B)=P(A)
+
+成立。
+
+定义事件 C 为“A 与 B 结果相同”。
+
+当已知 C=1 且 B=1 时，
+
+A=1 必然成立，
+
+因此
+
+P(A=1|B=1,C=1)=1
+
+而
+
+P(A=1|C=1)=1/2
+
+故
+
+P(A|B,C)≠P(A|C)
+
+因此结论不成立。
+
+结论：假。
+
+第一题最终答案：
+
+（1）真
+
+（2）假
+
+（3）假
+
+
+---
+
+第二题
+
+证明乘法规则的条件化版本：
+
+P(X,Y|e)=P(X|Y,e)P(Y|e)
+
+证明：
+
+根据条件概率定义，
+
+P(X|Y,e)=P(X,Y,e)/P(Y,e)
+
+两边同时乘以 P(Y,e) 得
+
+P(X,Y,e)=P(X|Y,e)P(Y,e)
+
+再两边同时除以 P(e)：
+
+P(X,Y,e)/P(e)=P(X|Y,e)·P(Y,e)/P(e)
+
+由条件概率定义：
+
+P(X,Y|e)=P(X,Y,e)/P(e)
+
+P(Y|e)=P(Y,e)/P(e)
+
+代入可得：
+
+P(X,Y|e)=P(X|Y,e)P(Y|e)
+
+证毕。
+
+
+---
+
+第三题
+
+已知 Toothache、Cavity、Catch 的完全联合分布如下：
+
+cavity: 0.108，0.012，0.072，0.008
+
+¬cavity: 0.016，0.064，0.144，0.576
+
+（1）计算 P(toothache)
+
+P(toothache)
+
+=0.108+0.012+0.016+0.064
+
+=0.20
+
+因此：
+
+P(toothache)=0.20
+
+（2）计算 P(cavity)
+
+P(cavity)
+
+=0.108+0.012+0.072+0.008
+
+=0.20
+
+因此：
+
+P(cavity)=0.20
+
+（3）计算 P(toothache|cavity)
+
+P(toothache|cavity)
+
+=P(toothache∩cavity)/P(cavity)
+
+=(0.108+0.012)/0.20
+
+=0.12/0.20
+
+=0.60
+
+因此：
+
+P(toothache|cavity)=0.60
+
+（4）计算 P(cavity|toothache∩catch)
+
+P(cavity|toothache∩catch)
+
+=P(cavity∩toothache∩catch) /P(toothache∩catch)
+
+=0.108/(0.108+0.016)
+
+=0.108/0.124
+
+=27/31
+
+≈0.871
+
+因此：
+
+P(cavity|toothache∩catch)=27/31≈0.871
+
+第三题最终答案：
+
+P(toothache)=0.20
+
+P(cavity)=0.20
+
+P(toothache|cavity)=0.60
+
+P(cavity|toothache∩catch)=27/31≈0.871

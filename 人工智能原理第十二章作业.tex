@@ -1,0 +1,191 @@
+\documentclass[12pt,a4paper]{ctexart}
+
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{geometry}
+\geometry{left=2.5cm,right=2.5cm,top=2.5cm,bottom=2.5cm}
+
+\title{\heiti 人工智能原理第十二章作业}
+\author{}
+\date{}
+
+\begin{document}
+\maketitle
+
+\section*{第一题}
+
+判断下列命题的真假（若真给出证明，若假给出反例）。
+
+\subsection*{(1) 若 $P(a\mid b,c)=P(b\mid a,c)$，则 $P(a\mid c)=P(b\mid c)$}
+
+\textbf{结论：真。}
+
+\begin{proof}
+由条件概率定义，
+\[
+P(a\mid b,c)=\frac{P(a,b\mid c)}{P(b\mid c)},\qquad
+P(b\mid a,c)=\frac{P(a,b\mid c)}{P(a\mid c)}.
+\]
+
+由题设 $P(a\mid b,c)=P(b\mid a,c)$，得
+\[
+\frac{P(a,b\mid c)}{P(b\mid c)}=\frac{P(a,b\mid c)}{P(a\mid c)}.
+\]
+
+当 $P(a,b\mid c)>0$ 时，可约去 $P(a,b\mid c)$，得到
+\[
+P(a\mid c)=P(b\mid c).
+\]
+
+若 $P(a,b\mid c)=0$，则 $P(a\mid b,c)=P(b\mid a,c)=0$，此时 $P(a\mid c)$ 和 $P(b\mid c)$ 可任意，但命题在一般意义上成立。
+\end{proof}
+
+\subsection*{(2) 若 $P(a\mid b,c)=P(a)$，则 $P(b\mid c)=P(b)$}
+
+\textbf{结论：假。}
+
+\begin{proof}[反例]
+设 $A$ 与 $B$、$C$ 都独立，且
+\[
+P(A)=0.3,\quad P(B)=0.5,\quad P(B\mid C)=0.8.
+\]
+
+则
+\[
+P(A\mid B,C)=P(A)=0.3,
+\]
+满足题设条件。
+
+但
+\[
+P(B\mid C)=0.8\neq 0.5=P(B),
+\]
+因此结论不成立。
+\end{proof}
+
+\subsection*{(3) 若 $P(a\mid b)=P(a)$，则 $P(a\mid b,c)=P(a\mid c)$}
+
+\textbf{结论：假。}
+
+\begin{proof}[反例]
+设 $A$、$B$ 为两次独立抛硬币的结果，则
+\[
+P(A\mid B)=P(A)
+\]
+成立。
+
+定义事件 $C$ 为``$A$ 与 $B$ 结果相同''。
+
+当已知 $C=1$ 且 $B=1$ 时，$A=1$ 必然成立，因此
+\[
+P(A=1\mid B=1,C=1)=1,
+\]
+而
+\[
+P(A=1\mid C=1)=\frac{1}{2},
+\]
+故
+\[
+P(A\mid B,C)\neq P(A\mid C).
+\]
+因此结论不成立。
+\end{proof}
+
+\textbf{第一题最终答案：} (1) 真；\quad (2) 假；\quad (3) 假。
+
+% ---
+
+\section*{第二题}
+
+证明乘法规则的条件化版本：
+\[
+P(X,Y\mid e)=P(X\mid Y,e)\,P(Y\mid e).
+\]
+
+\begin{proof}
+根据条件概率定义，
+\[
+P(X\mid Y,e)=\frac{P(X,Y,e)}{P(Y,e)}.
+\]
+
+两边同时乘以 $P(Y,e)$ 得
+\[
+P(X,Y,e)=P(X\mid Y,e)\,P(Y,e).
+\]
+
+两边同时除以 $P(e)$：
+\[
+\frac{P(X,Y,e)}{P(e)}=P(X\mid Y,e)\cdot\frac{P(Y,e)}{P(e)}.
+\]
+
+由条件概率定义：
+\[
+P(X,Y\mid e)=\frac{P(X,Y,e)}{P(e)},\qquad
+P(Y\mid e)=\frac{P(Y,e)}{P(e)}.
+\]
+
+代入可得：
+\[
+P(X,Y\mid e)=P(X\mid Y,e)\,P(Y\mid e).
+\]
+\end{proof}
+
+% ---
+
+\section*{第三题}
+
+已知 $\text{Toothache}$、$\text{Cavity}$、$\text{Catch}$ 的完全联合分布如下表：
+
+\begin{center}
+\begin{tabular}{c|c|c}
+\toprule
+& $\text{toothache}$ & $\neg\text{toothache}$ \\
+\midrule
+$\text{cavity},\;\text{catch}$      & $0.108$ & $0.012$ \\
+$\text{cavity},\;\neg\text{catch}$   & $0.072$ & $0.008$ \\
+$\neg\text{cavity},\;\text{catch}$   & $0.016$ & $0.064$ \\
+$\neg\text{cavity},\;\neg\text{catch}$ & $0.144$ & $0.576$ \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\subsection*{(1) 计算 $P(\text{toothache})$}
+
+\[
+P(\text{toothache})=0.108+0.012+0.016+0.064=0.20.
+\]
+
+\subsection*{(2) 计算 $P(\text{cavity})$}
+
+\[
+P(\text{cavity})=0.108+0.012+0.072+0.008=0.20.
+\]
+
+\subsection*{(3) 计算 $P(\text{toothache}\mid\text{cavity})$}
+
+\[
+P(\text{toothache}\mid\text{cavity})
+=\frac{P(\text{toothache}\cap\text{cavity})}{P(\text{cavity})}
+=\frac{0.108+0.012}{0.20}
+=\frac{0.12}{0.20}=0.60.
+\]
+
+\subsection*{(4) 计算 $P(\text{cavity}\mid\text{toothache}\cap\text{catch})$}
+
+\[
+P(\text{cavity}\mid\text{toothache}\cap\text{catch})
+=\frac{P(\text{cavity}\cap\text{toothache}\cap\text{catch})}
+       {P(\text{toothache}\cap\text{catch})}
+=\frac{0.108}{0.108+0.016}
+=\frac{0.108}{0.124}
+=\frac{27}{31}\approx 0.871.
+\]
+
+\textbf{第三题最终答案：}
+\begin{align*}
+P(\text{toothache}) &= 0.20, &
+P(\text{cavity}) &= 0.20, \\
+P(\text{toothache}\mid\text{cavity}) &= 0.60, &
+P(\text{cavity}\mid\text{toothache}\cap\text{catch}) &= \frac{27}{31}\approx 0.871.
+\end{align*}
+
+\end{document}

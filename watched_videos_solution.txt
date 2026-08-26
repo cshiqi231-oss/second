@@ -1,0 +1,68 @@
+﻿char** watchedVideosByFriends(char*** watchedVideos, int watchedVideosSize, int* watchedVideosColSize, int** friends, int friendsSize, int* friendsColSize, int id, int level, int* returnSize) {
+    int n = friendsSize;
+    int* dist = (int*)malloc(n * sizeof(int));
+    for (int i = 0; i < n; i++) dist[i] = -1;
+
+    int* queue = (int*)malloc(n * sizeof(int));
+    int front = 0, rear = 0;
+    dist[id] = 0; queue[rear++] = id;
+
+    while (front < rear) {
+        int curr = queue[front++];
+        if (dist[curr] >= level) continue;
+        for (int j = 0; j < friendsColSize[curr]; j++) {
+            int nei = friends[curr][j];
+            if (dist[nei] == -1) {
+                dist[nei] = dist[curr] + 1;
+                queue[rear++] = nei;
+            }
+        }
+    }
+
+    int* lf = (int*)malloc(n * sizeof(int));
+    int lc = 0;
+    for (int i = 0; i < n; i++)
+        if (dist[i] == level) lf[lc++] = i;
+
+    int total = 0;
+    for (int i = 0; i < lc; i++)
+        total += watchedVideosColSize[lf[i]];
+
+    char** all = (char**)malloc(total * sizeof(char*));
+    int idx = 0;
+    for (int i = 0; i < lc; i++) {
+        int p = lf[i];
+        for (int j = 0; j < watchedVideosColSize[p]; j++)
+            all[idx++] = watchedVideos[p][j];
+    }
+
+    int cmp_s(const void* a, const void* b) {
+        return strcmp(*(const char**)a, *(const char**)b);
+    }
+    qsort(all, total, sizeof(char*), cmp_s);
+
+    typedef struct { char* v; int f; } VF;
+    VF* arr = (VF*)malloc(total * sizeof(VF));
+    int vc = 0, i = 0;
+    while (i < total) {
+        char* cur = all[i];
+        int f = 1;
+        while (i + f < total && strcmp(all[i + f], cur) == 0) f++;
+        arr[vc].v = cur; arr[vc].f = f; vc++;
+        i += f;
+    }
+
+    int cmp_v(const void* a, const void* b) {
+        VF* x = (VF*)a, *y = (VF*)b;
+        if (x->f != y->f) return x->f - y->f;
+        return strcmp(x->v, y->v);
+    }
+    qsort(arr, vc, sizeof(VF), cmp_v);
+
+    char** res = (char**)malloc(vc * sizeof(char*));
+    for (int i = 0; i < vc; i++) res[i] = arr[i].v;
+
+    free(dist); free(queue); free(lf); free(all); free(arr);
+    *returnSize = vc;
+    return res;
+}
