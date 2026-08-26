@@ -1,0 +1,31 @@
+\begin{table}[htbp]
+\centering
+\caption{Hierarchical Multiple Regression Predicting Classroom Attention Distraction}
+\label{tab:regression}
+\begin{tabular}{lccc}
+\hline
+\textbf{Predictor} & \textbf{Model 1} & \textbf{Model 2} & \textbf{Model 3} \\
+& $b$ (SE) & $b$ (SE) & $b$ (SE) \\
+\hline
+Seat Distance & $0.852$ (0.502) & $0.866$ (0.568) & $0.578$ (0.812) \\
+Lateral Position & $-0.151$ (0.433) & $-0.176$ (0.469) & $0.174$ (0.644) \\
+Influence (Distance) & --- & $-0.205$ (0.448) & $-0.389$ (0.574) \\
+Influence (Lateral) & --- & $0.263$ (0.396) & $0.057$ (0.503) \\
+Course Interest & --- & --- & $0.617$ (0.617) \\
+Peer Slacking & --- & --- & $-0.063$ (0.423) \\
+Participation & --- & --- & $-1.591$ (1.484) \\
+N. Distraction Factors & --- & --- & $-0.122$ (0.337) \\
+Teacher Mobility & --- & --- & $-0.863$ (0.702) \\
+\hline
+$R^2$ & 0.301 & 0.331 & 0.601 \\
+Adj. $R^2$ & 0.185 & 0.063 & -0.117 \\
+$F$ & 2.58 & 1.23 & 0.84 \\
+$p$ (F) & 0.1166 & 0.3565 & 0.6162 \\
+$N$ & 15 & 15 & 15 \\
+\hline
+\end{tabular}
+\begin{tablenotes}
+\flushleft\small
+\textit{Note.} ~$^{***}p<.001$, $^{**}p<.01$, $^{*}p<.05$. Model 1: seat position only. Model 2: adds perceived influence. Model 3: adds individual covariates. Dependent variable: average total distraction time per class period (1--5 ordinal). Respondents with ``no preference'' for seat position excluded (listwise deletion).
+\end{tablenotes}
+\end{table}

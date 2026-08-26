@@ -1,0 +1,211 @@
+% !TEX program = xelatex
+\documentclass[12pt,a4paper]{article}
+
+% --- Encoding & Fonts ---
+\usepackage{fontspec}
+\usepackage{xeCJK}
+\setCJKmainfont{SimSun}[BoldFont=SimHei,ItalicFont=KaiTi]
+\setmainfont{Times New Roman}
+
+% --- Layout ---
+\usepackage[margin=2.5cm]{geometry}
+\usepackage{setspace}
+\onehalfspacing
+
+% --- Math & Stats ---
+\usepackage{amsmath,amssymb}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{threeparttable}
+\usepackage{caption}
+\usepackage{hyperref}
+\usepackage{float}
+
+% --- Title Page Info ---
+\title{\textbf{The Influence of Classroom Seating Position on\\Undergraduate Attention Distraction:\\
+A Questionnaire-Based Statistical Analysis}}
+\author{任杰轩，宋航旭，陈全远兮，刘廷玉\\
+\small College English IV -- Research Report}
+\date{\today}
+
+\begin{document}
+\maketitle
+
+% ============================================================
+\section*{Abstract}
+% ============================================================
+
+This study investigates the relationship between classroom seating choices and student attention distraction among 45 undergraduate students. Using a self-designed questionnaire based on the Wenjuanxing (WJX) platform, we collected data on seat distance from the blackboard, lateral position, viewing angle, perceived influence of seat location, and self-reported attention distraction levels. Pearson correlation analysis revealed a significant positive correlation between seat composite (distance + lateral position) and distraction total ($r = .330$, $p = .027$), indicating that students sitting farther and at more lateral positions report greater distraction. Hierarchical multiple regression with 15 complete cases explained 30.1\% of variance in Model~1 (seat characteristics only), but model fit did not reach statistical significance ($p = .117$). Bootstrap mediation analysis (5,000 resamples) found no significant indirect effects of seat position on distraction through perceived influence. The small sample size ($N = 45$) severely limits statistical power and generalizability of the regression and mediation findings. We recommend larger-scale replication with objective attention measures.
+
+\textbf{Keywords}: classroom seating, attention distraction, Pearson correlation, multiple regression, mediation analysis
+
+\newpage
+
+% ============================================================
+\section{Introduction}
+% ============================================================
+
+Classroom seating position has long been anecdotally linked to academic engagement. Students who sit in the front rows are often perceived as more attentive and participative, while those in the back rows or at the periphery are assumed to be more easily distracted. However, empirical investigation of this relationship using quantitative methods remains limited, particularly in Chinese university contexts where large lecture halls and fixed seating arrangements are common.
+
+The present study aims to address the following research questions:
+
+\begin{enumerate}
+    \item Is there a statistically significant linear relationship between classroom seat position (distance from blackboard, lateral angle) and self-reported attention distraction?
+    \item To what extent do seat characteristics predict distraction levels when controlling for individual covariates such as course interest and peer behavior?
+    \item Does the perceived influence of seat position mediate the relationship between actual seat position and distraction?
+\end{enumerate}
+
+We employed a cross-sectional questionnaire design, collecting data from 45 undergraduate and graduate students via the Wenjuanxing platform. Statistical analyses included Pearson correlation, hierarchical multiple regression, and bootstrap mediation analysis.
+
+% ============================================================
+\section{Method}
+% ============================================================
+
+\subsection{Participants}
+
+A total of 45 participants completed the questionnaire ($M_{\text{age}}$ not collected). Of these, 33 identified as male (73.3\%) and 12 as female (26.7\%). Participants included freshmen through graduate students from multiple universities.
+
+\subsection{Measures}
+
+The self-designed questionnaire consisted of 20 items measuring:
+
+\begin{itemize}
+    \item \textbf{Seat distance} (item 3): ``What is your typical seat distance from the podium/blackboard?''
+    Responses: Front (\textit{ca.} first 1/3), Middle (\textit{ca.} middle 1/3), Back (\textit{ca.} last 1/3), or No preference.
+    \item \textbf{Lateral position} (item 4): ``What is your typical lateral/angular position in the classroom?'' Responses: Center axis, Side-center, Edge (near wall/aisle), or No preference.
+    \item \textbf{Viewing angle} (item 5): Perceived vertical viewing angle to the podium.
+    \item \textbf{Special positions} (item 6): Multi-choice (first row, last row, window, aisle, none).
+    \item \textbf{Seat choice reasons} (item 7): Multi-choice (see clearly, hear clearly, avoid attention, peer communication, easy exit, lighting/view, follow friends).
+    \item \textbf{Attention distraction total} (item 8): ``Average total time of attention distraction per 45--50 min class period.'' Responses: $<$1 min (coded 1), 1--5 min (2), 6--15 min (3), 16--30 min (4), $>$30 min (5).
+    \item \textbf{Distraction duration} (item 9): Typical duration of each distracted episode.
+    \item \textbf{Perceived influence} (items 10--11): ``How much does seat distance / lateral position affect your concentration?'' Responses: No influence (1), Small (2), Moderate (3), Large (4).
+    \item \textbf{Distraction factors} (item 13): Multi-choice (phone, peers, distance, hidden position, edge distraction, boring content, fatigue).
+    \item \textbf{Participation} (item 14): Number of times raising hand/answering questions per class.
+    \item \textbf{Covariates}: Teacher mobility influence (item 15), hypothetical seat-change effects (items 16--17), course interest influence (item 18), exam format influence (item 19), peer slacking observation (item 20).
+\end{itemize}
+
+All Likert-type items were treated as ordinal approximations of continuous variables for parametric analysis, consistent with common practice in behavioral research (Norman, 2010).
+
+\subsection{Data Analysis}
+
+Data were exported from Wenjuanxing as a CSV file and analyzed using Python~3.13 with \texttt{pandas}, \texttt{scipy.stats}, and \texttt{statsmodels}. The analytical procedure consisted of three stages:
+
+\begin{enumerate}
+    \item \textbf{Pearson correlation}: Pairwise correlations were computed between all key variables. Significance was assessed at $\alpha = .05$ (two-tailed).
+    \item \textbf{Hierarchical multiple regression}: Distraction total was regressed on seat characteristics (Model~1), then perceived influence variables were added (Model~2), followed by individual covariates (Model~3). Respondents selecting ``No preference'' for seat distance or lateral position were excluded via listwise deletion.
+    \item \textbf{Bootstrap mediation analysis}: Three mediation models were tested using 5,000 bootstrap resamples with percentile confidence intervals (Preacher \& Hayes, 2004). An indirect effect was considered significant if the 95\% bootstrap CI did not include zero.
+\end{enumerate}
+
+% ============================================================
+\section{Results}
+% ============================================================
+
+\subsection{Descriptive Statistics}
+
+Table~\ref{tab:descriptive} presents descriptive statistics for key variables. The mean distraction total was 4.00 ($SD = 1.00$) on a 1--5 scale, indicating that the average respondent reported losing attention for 16--30 minutes per class period. Notably, 40.0\% of respondents ($n = 18$) reported distraction exceeding 30 minutes per class (the maximum category).
+
+\input{table_desc.tex}
+
+The mean seat distance was 2.18 ($SD = 0.68$, scale: 1 = front, 3 = back) and mean lateral position was 2.17 ($SD = 0.83$, scale: 1 = center, 3 = edge) -- both excluding ``no preference'' responses ($n = 38$). This suggests a slight tendency toward middle-to-back and middle-to-edge seating.
+
+\subsection{Pearson Correlation Analysis}
+
+Table~\ref{tab:pearson} reports Pearson correlation coefficients for key variable pairs. The seat composite score (distance + lateral position) was significantly positively correlated with distraction total, $r(43) = .330$, $p = .027$, indicating that students in worse seating positions (farther and more lateral) reported greater distraction. Lateral position alone showed a similar significant correlation, $r(39) = .322$, $p = .040$.
+
+\input{table_corr.tex}
+
+Interestingly, perceived influence of seat distance was negatively correlated with actual seat distance, $r(38) = -.352$, $p = .026$, suggesting that students sitting farther from the blackboard paradoxically perceived \textit{less} influence of distance on their attention. This may reflect rationalization or differing baseline expectations. However, perceived influence did not significantly correlate with actual distraction levels ($r = -.080$, $p = .600$).
+
+Distraction duration was strongly correlated with distraction total, $r(43) = .663$, $p < .001$, as expected given their conceptual overlap.
+
+\subsection{Hierarchical Multiple Regression}
+
+Table~\ref{tab:regression} presents the hierarchical regression results. Due to listwise deletion of cases with ``no preference'' responses and missing values on covariates, only 15 complete cases were available for the full model, substantially reducing statistical power.
+
+\input{table_reg.tex}
+
+Model~1 (seat characteristics only) accounted for 30.1\% of variance in distraction but did not reach statistical significance, $R^2 = .301$, $F(2, 12) = 2.58$, $p = .117$. The addition of perceived influence variables in Model~2 yielded minimal improvement, $\Delta R^2 = .030$, and the full Model~3 with nine predictors produced a non-significant fit, $R^2 = .601$, $F(9, 5) = 0.84$, $p = .616$, with a negative adjusted $R^2$ ($-.117$), indicating severe overfitting due to the unfavorable cases-to-predictors ratio (15:9 = 1.67:1).
+
+No individual predictor reached significance in any model. Seat distance was the strongest predictor in Model~1 ($b = 0.852$, $p = .116$), consistent with the bivariate correlation findings, but failed to reach the $\alpha = .05$ threshold.
+
+\subsection{Mediation Analysis}
+
+Table~\ref{tab:mediation} reports the bootstrap mediation results. Across all three tested mediation models, none of the indirect effects were statistically significant, as all 95\% bootstrap confidence intervals included zero.
+
+\input{table_med.tex}
+
+In Model~1 (Seat Distance $\rightarrow$ Perceived Influence $\rightarrow$ Distraction), the indirect effect was negligible, $ab = 0.010$, 95\% CI $[-0.157, 0.237]$, with a mediation proportion of only 3.1\%. While the $a$-path (seat distance predicting perceived influence) was significant ($a = -0.418$, $p = .026$), the $b$-path (perceived influence predicting distraction) was near zero ($b = -0.024$, $p = .913$), effectively blocking the indirect pathway.
+
+Model~2 (Lateral Position $\rightarrow$ Influence-Lateral $\rightarrow$ Distraction) showed the largest indirect effect ($ab = 0.050$, mediation proportion = 12.7\%), but the 95\% CI still crossed zero $[-0.037, 0.210]$. Model~3 (Seat Composite $\rightarrow$ Average Influence $\rightarrow$ Distraction) similarly yielded a non-significant indirect effect ($ab = 0.020$, 95\% CI $[-0.048, 0.145]$).
+
+% ============================================================
+\section{Discussion}
+% ============================================================
+
+The present study provides preliminary evidence for a modest positive association between unfavorable classroom seating positions and self-reported attention distraction. The significant bivariate correlations ($r = .322$--$.330$) suggest that students who sit farther from the blackboard and at more lateral positions tend to report greater cumulative distraction during class. This finding aligns with intuitive expectations and prior observational research (Benedict \& Hoag, 2004; Perkins \& Wieman, 2005).
+
+However, the regression and mediation analyses failed to demonstrate robust predictive or causal pathways. Several methodological limitations must be considered when interpreting these null results.
+
+\subsection{Limitations}
+
+\textbf{Sample size.} The most critical limitation is the small sample ($N = 45$ for correlations, $n = 15$ for complete-case regression). The regression models were severely underpowered, with the full model having a cases-to-predictors ratio of only 1.67:1 (a minimum of 10:1 is typically recommended; Hair et al., 2010). The negative adjusted $R^2$ in Model~3 confirms overfitting. Any non-significant results in the regression should be interpreted as inconclusive rather than evidence of absence.
+
+\textbf{Measurement.} All variables were measured via self-report on a single questionnaire, introducing potential common method bias (Podsakoff et al., 2003). Attention distraction is particularly susceptible to recall bias -- students may not accurately estimate their cumulative distraction time. Objective measures (e.g., classroom observation, eye-tracking, experience sampling) would strengthen future studies.
+
+\textbf{Ordinal treatment.} Likert-type items were treated as interval-level variables for parametric analysis. While this practice is widespread and generally robust for scales with 5+ points (Norman, 2010), the ordinal nature of the distraction measure (5 ordered categories) may attenuate correlations and reduce statistical power.
+
+\textbf{Causality.} The cross-sectional design precludes causal inference. The observed correlation between seat position and distraction could reflect self-selection (distractible students choosing rear/peripheral seats) rather than a causal effect of seat position on attention.
+
+\textbf{Mediation null findings.} The non-significant indirect effects suggest either: (a) that perceived influence does not mediate the seat--distraction relationship, or (b) that our study lacked sufficient power to detect such an effect. The significant $a$-path in Model~1 combined with a near-zero $b$-path suggests the former may be more plausible -- students recognize that seat position affects attention, but this awareness does not translate into actual differences in reported distraction levels.
+
+\subsection{Implications}
+
+Despite the limitations, the significant bivariate correlations provide preliminary support for the common-sense observation that front-and-center seating is associated with better attention. For educators, this suggests that encouraging students to sit closer to the front and center, or designing classrooms to minimize ``bad'' seats, may be worth considering. However, stronger evidence from larger, more rigorously designed studies is needed before making policy recommendations.
+
+% ============================================================
+\section{Conclusion}
+% ============================================================
+
+This questionnaire-based study of 45 undergraduate students found a statistically significant positive correlation between unfavorable classroom seating position (farther from blackboard, more lateral) and self-reported attention distraction ($r = .330$, $p = .027$). However, hierarchical regression and bootstrap mediation analyses failed to demonstrate robust predictive or mediational effects, likely due to insufficient statistical power ($n = 15$ complete cases for regression). No significant indirect effects were found for perceived influence as a mediator of the seat--distraction relationship.
+
+We recommend that future research employ: (a) larger samples ($N > 200$) to ensure adequate power for multivariate analyses, (b) objective or multi-method attention measurement, and (c) longitudinal or experimental designs to address causality. The present study serves as a methodological pilot demonstrating the feasibility of questionnaire-based investigation of classroom seating effects, while underscoring the critical importance of sample size in survey research.
+
+% ============================================================
+\section*{Contribution Statement}
+% ============================================================
+
+A detailed contribution statement describing the specific data collection and analysis work of each group member is provided in the accompanying Word document (\texttt{contribution\_statement.docx}). Below is a summary of major responsibilities:
+
+\begin{itemize}
+    \item \textbf{Questionnaire Design \& Distribution}: All group members participated in designing the questionnaire and distributing it via WeChat/QQ groups, social media, and direct messaging to classmates. Approximately 15 responses were collected per member, yielding a total of $N = 45$ valid responses over a 3-day period (May 13--15, 2026).
+
+    \item \textbf{Data Analysis}: Statistical analyses (Pearson correlation, hierarchical regression, bootstrap mediation) were conducted using Python~3.13 with \texttt{pandas}, \texttt{scipy.stats}, and \texttt{statsmodels}. All analysis scripts are reproducible and included in the submission package.
+
+    \item \textbf{Report Writing}: The final report was written collaboratively in LaTeX. Sections were divided among group members as detailed in the contribution statement Word document.
+
+    \item \textbf{Compilation \& Submission}: The LaTeX source was compiled using \texttt{xelatex} (MiKTeX distribution). Final deliverables were packaged as a compressed \texttt{.zip} file.
+\end{itemize}
+
+\textit{Note:} In accordance with the course policy, individual grades will reflect the documented division of labor as recorded in the separate contribution statement.
+
+% ============================================================
+% References
+% ============================================================
+
+\begin{thebibliography}{99}
+
+\bibitem{benedict2004} Benedict, M.~E., \& Hoag, J. (2004). Seating location in large lectures: Are seating preferences or location related to course performance? \textit{Journal of Economic Education, 35}(3), 215--231.
+
+\bibitem{hair2010} Hair, J.~F., Black, W.~C., Babin, B.~J., \& Anderson, R.~E. (2010). \textit{Multivariate data analysis} (7th ed.). Pearson.
+
+\bibitem{norman2010} Norman, G. (2010). Likert scales, levels of measurement and the ``laws'' of statistics. \textit{Advances in Health Sciences Education, 15}(5), 625--632.
+
+\bibitem{perkins2005} Perkins, K.~K., \& Wieman, C.~E. (2005). The surprising impact of seat location on student performance. \textit{The Physics Teacher, 43}(1), 30--33.
+
+\bibitem{podsakoff2003} Podsakoff, P.~M., MacKenzie, S.~B., Lee, J.~Y., \& Podsakoff, N.~P. (2003). Common method biases in behavioral research: A critical review of the literature and recommended remedies. \textit{Journal of Applied Psychology, 88}(5), 879--903.
+
+\bibitem{preacher2004} Preacher, K.~J., \& Hayes, A.~F. (2004). SPSS and SAS procedures for estimating indirect effects in simple mediation models. \textit{Behavior Research Methods, Instruments, \& Computers, 36}(4), 717--731.
+
+\end{thebibliography}
+
+\end{document}

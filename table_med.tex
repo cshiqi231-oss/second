@@ -1,0 +1,26 @@
+\begin{table}[htbp]
+\centering
+\caption{Bootstrap Mediation Analysis (5,000 Resamples)}
+\label{tab:mediation}
+\begin{tabular}{lccc}
+\hline
+\textbf{Parameter} & \textbf{Model 1} & \textbf{Model 2} & \textbf{Model 3} \\
+ & Dist$\rightarrow$Infl$\rightarrow$Distr & Lat$\rightarrow$Infl-L$\rightarrow$Distr & Comp$\rightarrow$Infl-Avg$\rightarrow$Distr \\
+\hline
+Total effect ($c$) & 0.3207 & 0.3956 & 0.2661 \\
+Direct effect ($c'$) & 0.3108 & 0.3455 & 0.2459 \\
+\hline
+Path $a$ ($X \rightarrow M$) & -0.4177 & -0.2123 & -0.2047 \\
+Path $b$ ($M \rightarrow Y$) & -0.0237 & -0.2361 & -0.0986 \\
+\hline
+\textbf{Indirect ($ab$)} & \textbf{0.0099} & \textbf{0.0501} & \textbf{0.0202} \\
+95\% Bootstrap CI & [-0.1565, 0.2372] & [-0.0371, 0.2103] & [-0.0482, 0.1450] \\
+Mediation \% & 3.1\% & 12.7\% & 7.6\% \\
+Significant? & No & No & No \\
+\hline
+\end{tabular}
+\begin{tablenotes}
+\flushleft\small
+\textit{Note.} Model 1: Seat Distance $\rightarrow$ Perceived Influence of Distance $\rightarrow$ Distraction Total. Model 2: Lateral Position $\rightarrow$ Perceived Influence of Lateral Position $\rightarrow$ Distraction Total. Model 3: Seat Composite $\rightarrow$ Average Perceived Influence $\rightarrow$ Distraction Total. Bootstrap percentile CIs based on 5,000 resamples. Significance determined by whether the 95\% CI for the indirect effect includes zero.
+\end{tablenotes}
+\end{table}
