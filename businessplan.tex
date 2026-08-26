@@ -1,0 +1,647 @@
+% ============================================================
+%  创业计划书
+%  "与用电插座深度融合的家具" 项目
+%  融电家居科技有限公司
+%  2026年5月
+% ============================================================
+\documentclass[UTF8,a4paper,11pt]{ctexart}
+
+% ---------- 页面布局 ----------
+\usepackage[top=2cm, bottom=2cm, left=2.2cm, right=2.2cm]{geometry}
+
+% ---------- 表格 ----------
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{array}
+\usepackage{multirow}
+
+% ---------- 图形 ----------
+\usepackage{graphicx}
+\usepackage{tikz}
+
+% ---------- 颜色与框 ----------
+\usepackage{xcolor}
+\usepackage{tcolorbox}
+\tcbuselibrary{skins, breakable}
+
+\definecolor{primary}{RGB}{0,82,136}
+\definecolor{accent}{RGB}{255,140,0}
+\definecolor{lightbg}{RGB}{240,245,250}
+\definecolor{warnbg}{RGB}{255,245,238}
+
+\newtcolorbox{keybox}[1][]{
+  colback=lightbg, colframe=primary!60,
+  fonttitle=\bfseries, title=#1, sharp corners, breakable
+}
+
+\newtcolorbox{warnbox}[1][]{
+  colback=warnbg, colframe=accent!60,
+  fonttitle=\bfseries, title=#1, sharp corners, breakable
+}
+
+% ---------- 超链接 ----------
+\usepackage[colorlinks=true, linkcolor=primary, urlcolor=cyan]{hyperref}
+
+% ---------- 列表 ----------
+\usepackage{enumitem}
+\setlist{nosep, leftmargin=*}
+
+% ---------- 页眉页脚 ----------
+\usepackage{fancyhdr}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small 融电家居科技有限公司}
+\fancyhead[R]{\small 创业计划书}
+\fancyfoot[C]{\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+
+\title{}
+\author{}
+\date{}
+
+\begin{document}
+
+% ---------- 封面 ----------
+\thispagestyle{empty}
+\begin{center}
+\vspace*{3cm}
+
+{\Huge \textbf{创业计划书}}
+
+\vspace{1.5cm}
+
+{\LARGE \textbf{融电家居科技有限公司}}
+
+\vspace{0.8cm}
+
+{\large 与用电插座深度融合的家具}
+
+\vspace{0.5cm}
+
+{\large Furniture Deeply Integrated with Electrical Outlets}
+
+\vspace{2cm}
+
+\begin{tabular}{rl}
+\textbf{核心团队：} & 张三（CEO）\quad 李四（CTO） \\
+                   & 王五（CMO）\quad 赵六（CFO） \\
+\textbf{撰写时间：} & 2026年5月 \\
+\textbf{适用阶段：} & 种子轮 / 天使轮融资 \\
+\end{tabular}
+
+\vspace{2cm}
+
+{\small \textbf{保密须知}：本商业计划书属于商业机密，所有权属于融电家居科技有限公司。\\
+收件人不得将本计划书全部或部分复制、传递给他人或泄露给他人。}
+
+\end{center}
+\newpage
+
+% ---------- 摘要 ----------
+\section*{摘\quad 要}
+\addcontentsline{toc}{section}{摘要}
+
+本项目拟创办\textbf{融电家居科技有限公司}，主营业务为\textbf{与用电插座深度融合的智能家具}的研发、生产和销售。产品突破传统插座与家具分离的设计模式，将电源模块（含USB-C快充、无线充电板、智能电控单元）无缝嵌入桌、柜、床、沙发等家具中，实现"家具即电源"的一体化体验。
+
+\textbf{市场痛点}：现代家庭和办公环境中，电源插座数量不足、位置不合理、外露电线杂乱、插线板占用空间等问题普遍存在。同时，传统插座在儿童安全防护、智能用电管理方面严重不足。
+
+\textbf{解决方案}：通过模块化电源嵌入技术，在保持家具美观的同时提供充足的供电能力，集成过载保护、儿童锁、APP远程控制等智能功能。
+
+\textbf{目标市场}：首期聚焦中高端家庭用户（儿童安全需求）、联合办公空间及长租公寓精装配套市场。中国智能家居市场2025年规模已超8000亿元，年增长率超15\%，市场空间广阔。
+
+\textbf{竞争优势}：隐藏式走线设计专利、模块化可升级架构、软件+硬件一体化方案构成竞争壁垒。
+
+\textbf{融资需求}：种子轮融资300万元（自筹100万，融资200万），用于产品研发、模具开发及首批量产。预计18个月内实现盈亏平衡，第三年营收突破1500万元。
+
+\newpage
+
+% ---------- 目录 ----------
+\tableofcontents
+\newpage
+
+% ========== 前言 ==========
+\section{前言}
+
+\subsection{创业背景}
+
+随着智能家居和消费电子产品的爆发式增长，家庭和办公场景中的用电需求急剧增加。据统计，中国家庭平均拥有超过15件需要充电的电子设备，但墙装插座数量平均仅为6--8个。传统解决方案（插线板、延长线）存在以下根本性缺陷：
+
+\begin{itemize}
+  \item \textbf{美观问题}：外露电线杂乱，破坏室内设计整体感；
+  \item \textbf{安全隐患}：插线板过载、儿童误触、线缆绊倒等事故频发；
+  \item \textbf{空间浪费}：插线板侵占桌面和地面空间，影响家具功能性；
+  \item \textbf{使用不便}：插座位置固定，难以适应灵活的空间布局需求。
+\end{itemize}
+
+\subsection{创业目的与意义}
+
+本项目致力于将电源功能深度整合进家具设计，从根本上解决"电从何来"的问题。通过"家具即电源"的理念，不仅提升居住和工作空间的品质，更为智能家居生态提供基础供电设施支撑。
+
+\subsection{研究方法}
+
+本计划书基于PEST宏观环境分析、波特五力行业分析、SWOT综合分析和STP营销战略等工具，结合市场调研数据，对项目的可行性进行全面论证。
+
+% ========== 商机及产品介绍 ==========
+\section{商机及产品介绍}
+
+\subsection{商机分析}
+
+\subsubsection{顾客需求}
+
+\begin{itemize}
+  \item \textbf{家庭用户}：儿童安全防护（86\%的家长担忧孩子触碰插座）、桌面整洁需求、多设备同时充电；
+  \item \textbf{办公用户}：联合办公空间需要灵活的工位供电方案，传统地插和墙插布线成本高且无法适应空间变化；
+  \item \textbf{酒店/公寓}：精装房标配传统墙插，无法满足住客多设备充电需求；整体美观度要求高；
+  \item \textbf{智能家居用户}：需要分布式的常供电节点支撑IoT设备运行。
+\end{itemize}
+
+\subsubsection{市场规模}
+
+\begin{itemize}
+  \item 中国智能家居市场：2025年规模约8760亿元，年增长率16.3\%（来源：中商产业研究院）；
+  \item 中国办公家具市场：2025年规模约1800亿元；
+  \item 中国住宅精装修市场：2025年约320万套，每套插座相关支出约800--1500元；
+  \item \textbf{可触达市场规模估算}：插座家具一体化产品属于新兴品类，参照智能插座（年销约50亿）和智能家具（年销约200亿）市场，预计3年内可触达市场规模约30--50亿元。
+\end{itemize}
+
+\subsection{产品与服务介绍}
+
+\subsubsection{产品定义}
+
+融电家居产品定位于"内置供电系统的模块化智能家具"，主要包括四大产品线：
+
+\begin{enumerate}
+  \item \textbf{智能电源桌}：桌面集成无线充电区+USB-C PD快充（最高100W）+隐藏式AC插座，线缆通过桌腿内置走线槽收纳；
+  \item \textbf{智能床头柜}：集成双USB口+无线充电顶板+氛围夜灯，内置过载保护和儿童安全锁；
+  \item \textbf{模块化电视柜/边柜}：可拆卸电源模块，支持后期升级（如增加USB口数量、升级快充功率）；
+  \item \textbf{办公工作站}：升降桌+集成供电中控，一个电源入口驱动整桌所有设备。
+\end{enumerate}
+
+\subsubsection{核心功能}
+
+\begin{itemize}
+  \item \textbf{隐藏式走线}：所有线缆通过家具内部预置通道走线，外部零外露；
+  \item \textbf{模块化电源}：电源单元独立可拆卸，支持后期升级（USB-A→USB-C，增加无线充电等）；
+  \item \textbf{智能安全}：过载自动断电、儿童锁（APP控制指定插座通断）、漏电保护、温度监控；
+  \item \textbf{APP远程控制}：Wi-Fi/蓝牙连接，支持定时开关、用电统计、异常告警。
+\end{itemize}
+
+\subsubsection{产品创新}
+
+\begin{itemize}
+  \item \textbf{集成创新}：将电源工程与家具设计融合，而非简单的"在家具上打孔装插座"；
+  \item \textbf{架构创新}：采用"电源中控+分布式子模块"架构，一根电源线入家具，内部总线分配电力；
+  \item \textbf{体验创新}：电源接口与家具表面齐平，不用时可旋转隐藏或盖板遮蔽。
+\end{itemize}
+
+\subsubsection{顾客价值}
+
+\begin{itemize}
+  \item 消除视觉杂乱，提升空间品质感；
+  \item 减少插线板购买成本（每户年均节省约200--500元）；
+  \item 儿童安全防护，降低意外触电风险；
+  \item 智能用电管理帮助节约电费。
+\end{itemize}
+
+\subsection{竞争优势}
+
+\begin{itemize}
+  \item \textbf{先发优势}：目前市场上无同类深度整合产品，传统家具厂商和插座厂商尚未跨界；
+  \item \textbf{技术壁垒}：隐藏式走线结构已申请实用新型专利；电源中控模块化架构拥有软件著作权；
+  \item \textbf{设计壁垒}：工业设计团队拥有多年家具+消费电子双重背景；
+  \item \textbf{生态壁垒}：与智能家居平台（米家、HomeKit）对接，构建软件护城河。
+\end{itemize}
+
+% ========== 环境分析 ==========
+\section{环境分析}
+
+\subsection{宏观环境分析（PEST）}
+
+\begin{keybox}[政治环境（Political）]
+  \begin{itemize}
+    \item 国家"十四五"规划明确支持智能家居产业发展，2023年《关于促进家居消费的若干措施》鼓励家居创新；
+    \item 强制性国家标准GB 2099.1--2021（家用插座安全规范）提升准入门槛，淘汰劣质产品；
+    \item 3C认证要求为行业内合规企业创造公平竞争环境。
+  \end{itemize}
+\end{keybox}
+
+\begin{keybox}[经济环境（Economic）]
+  \begin{itemize}
+    \item 中国城镇居民人均可支配收入2025年达5.8万元，品质消费升级趋势明显；
+    \item 房地产从增量转向存量，改善型装修和旧房改造需求旺盛（年均约1200万套翻新）；
+    \item 智能家居设备价格持续下降，推动渗透率提升。
+  \end{itemize}
+\end{keybox}
+
+\begin{keybox}[社会环境（Social）]
+  \begin{itemize}
+    \item 极简主义家居审美流行，"断舍离"、"无痕家居"理念受年轻消费者追捧；
+    \item 家长对儿童用电安全意识显著提升，儿童安全插座成刚需；
+    \item "懒人经济"推动一键式、智能化产品需求增长。
+  \end{itemize}
+\end{keybox}
+
+\begin{keybox}[技术环境（Technological）]
+  \begin{itemize}
+    \item GaN（氮化镓）快充技术成熟，使小体积高功率充电模块嵌入家具成为可能；
+    \item Qi2无线充电标准统一，嵌入式无线充电板成本下降至50元以内；
+    \item Wi-Fi 6 / BLE Mesh技术为多设备智能管控提供稳定连接基础。
+  \end{itemize}
+\end{keybox}
+
+\subsection{行业与竞争环境分析（波特五力模型）}
+
+\begin{table}[htbp]
+\centering
+\caption{波特五力分析}
+\begin{tabularx}{\textwidth}{p{2.5cm} X}
+\toprule
+\textbf{竞争力量} & \textbf{分析结论} \\
+\midrule
+现有竞争者 & 传统家具品牌（宜家、全友等）未涉及电源整合；公牛等插座厂商停留在独立产品形态。直接竞品极少，竞争强度\textbf{低}。 \\
+\midrule
+潜在进入者 & 小米生态链企业、传统家电厂商（美的、海尔）具备跨界能力。预计2--3年内可能出现模仿者。需通过专利+品牌+渠道建立壁垒。威胁程度\textbf{中等}。 \\
+\midrule
+替代品威胁 & 传统插线板+家具组合是主要替代方案，价格极低但体验差。智能插座（公牛、小米）功能重叠但无法解决走线问题。替代威胁\textbf{中等偏高}。 \\
+\midrule
+供应商议价力 & 电源模块（GaN芯片、PCB）依赖上游供应商，初期量小议价力弱。木料/板材供应商分散，议价力\textbf{中等}。 \\
+\midrule
+购买者议价力 & C端消费者价格敏感度中等，更关注设计和安全；B端（公寓/酒店）批量采购有较强议价能力。整体\textbf{中等}。 \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+% ========== 综合分析 ==========
+\section{综合分析}
+
+\subsection{关键成功要素}
+
+\begin{enumerate}
+  \item \textbf{产品设计能力}：工业设计+电气工程的跨界融合是核心竞争力；
+  \item \textbf{安全合规}：通过3C认证、建立用户安全信任是市场准入前提；
+  \item \textbf{成本控制}：在保证品质前提下将电源模块成本控制在合理范围（目标增量成本≤200元/件）；
+  \item \textbf{渠道建设}：与家具卖场、精装房企、联合办公品牌建立合作。
+\end{enumerate}
+
+\subsection{SWOT综合分析}
+
+\begin{table}[htbp]
+\centering
+\caption{SWOT分析矩阵}
+\begin{tabularx}{\textwidth}{p{3.5cm} p{5.5cm} p{5.5cm}}
+\toprule
+& \textbf{优势（Strengths）} & \textbf{劣势（Weaknesses）} \\
+\midrule
+\textbf{内部因素} &
+\begin{itemize}
+  \item 差异化产品设计
+  \item 专利技术壁垒
+  \item 软件+硬件闭环
+  \item 团队跨界经验
+\end{itemize} &
+\begin{itemize}
+  \item 品牌认知度为零
+  \item 初期产能有限
+  \item 供应链不成熟
+  \item 资金规模小
+\end{itemize} \\
+\midrule
+& \textbf{机会（Opportunities）} & \textbf{威胁（Threats）} \\
+\midrule
+\textbf{外部因素} &
+\begin{itemize}
+  \item 智能家居市场爆发
+  \item 消费者品质升级
+  \item 精装房政策推动
+  \item 无线充电标准统一
+\end{itemize} &
+\begin{itemize}
+  \item 大牌跨界竞争
+  \item 知识产权被侵犯
+  \item 价格战风险
+  \item 房地产下行影响
+\end{itemize} \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\vspace{0.3cm}
+\textbf{战略选择}：SO战略（增长型）——利用差异化产品优势抓住智能家居市场增长机遇，通过设计+安全建立品牌认知，快速占领细分市场。
+
+% ========== 企业战略 ==========
+\section{企业战略}
+
+\subsection{企业使命}
+
+让每一件家具都成为安全、便捷、隐形的供电中心。
+
+\subsection{发展战略}
+
+\begin{itemize}
+  \item \textbf{第一阶段（1--2年）}：聚焦"智能电源桌"和"智能床头柜"两款核心单品，通过线上众筹+线下体验店验证市场，完成产品迭代；
+  \item \textbf{第二阶段（2--3年）}：扩展产品线至全屋家具品类，建立经销商网络，进入精装房B端市场；
+  \item \textbf{第三阶段（3--5年）}：开放电源模块接口标准，构建第三方家具品牌的"融电 Inside"生态，成为家具供电基础设施供应商。
+\end{itemize}
+
+\subsection{竞争战略}
+
+采用\textbf{差异化集中战略}：聚焦中高端品质消费人群，以设计美学+安全智能为核心差异化价值，避免低价竞争。
+
+\subsection{核心竞争力}
+
+\begin{itemize}
+  \item \textbf{技术核心}：模块化电源嵌入架构（专利保护）;
+  \item \textbf{设计核心}：工业设计能力+用户研究驱动的产品定义；
+  \item \textbf{生态核心}：智能APP+云平台，积累用户用电数据形成数据资产。
+\end{itemize}
+
+% ========== 营销策划 ==========
+\section{营销策划}
+
+\subsection{STP战略}
+
+\subsubsection{市场细分（Segmentation）}
+
+\begin{table}[htbp]
+\centering
+\caption{市场细分}
+\begin{tabularx}{\textwidth}{p{2.5cm} X}
+\toprule
+\textbf{细分维度} & \textbf{具体细分市场} \\
+\midrule
+按用户类型 & 家庭消费者 / 企业客户（办公空间、酒店、公寓） / 精装修开发商 \\
+\midrule
+按价格带   & 入门级（2000--4000元/件）、中端（4000--8000元/件）、高端（8000元以上） \\
+\midrule
+按使用场景 & 客厅（电视柜/茶几）、卧室（床头柜/梳妆台）、书房（书桌）、办公区（工位/会议室） \\
+\midrule
+按消费动机 & 安全驱动型（儿童家庭）、美学驱动型（设计师/品质用户）、便利驱动型（科技爱好者） \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\subsubsection{目标市场（Targeting）}
+
+\textbf{首要目标市场}：一线及新一线城市的中高收入家庭（月收入3万元以上），有儿童、注重家居品质、对智能家居有兴趣。
+
+\textbf{次要目标市场}：联合办公品牌和长租公寓的精装配套（B端批量采购）。
+
+\subsubsection{市场定位（Positioning）}
+
+"\textbf{融电家居——看不见的安全，用得着的智能}"
+
+定位语传递双重价值：\textbf{隐藏式设计的简约美学} + \textbf{智能安全保护}。与普通家具品牌（强调材质和设计）形成差异化，与插座品牌（强调功率和安全）形成跨界优势。
+
+\subsection{品牌策划}
+
+\begin{itemize}
+  \item \textbf{品牌名}：融电家居（RongDian Home）
+  \item \textbf{品牌调性}：科技、简约、安全、可靠
+  \item \textbf{品牌色}：深空灰+电光蓝
+  \item \textbf{品牌故事}：一群从小被父母叮嘱"别碰插座"的工程师，决定让插座消失在家具之中。
+\end{itemize}
+
+\subsection{营销重点}
+
+\begin{itemize}
+  \item 线上：抖音/小红书内容种草（"桌面消失术"、"有娃家庭的插座改造"等话题）；
+  \item 线下：入驻高端家居买手店和设计师集合店，参加CIFF（中国国际家具博览会）；
+  \item 合作营销：与智能家居博主、室内设计师KOL合作测评推广。
+\end{itemize}
+
+% ========== 营销组合 ==========
+\section{营销组合（4P）}
+
+\subsection{产品策略（Product）}
+
+\begin{itemize}
+  \item 核心产品线：智能电源桌、床头柜、电视柜三大品类，每品类2--3款SKU；
+  \item 配件产品：独立电源模块（零售升级用）、USB-C充电线、无线充电接收贴片；
+  \item 服务产品：上门安装服务、年度安全检测、APP增值服务（高级用电报告）。
+\end{itemize}
+
+\subsection{价格策略（Price）}
+
+\begin{itemize}
+  \item 定价原则：价值导向定价，锚定中高端家具价格区间；
+  \item 智能电源桌：3999--6999元/张；
+  \item 智能床头柜：1999--3999元/个；
+  \item 毛利率目标：55\%--65\%。
+\end{itemize}
+
+\subsection{渠道策略（Place）}
+
+\begin{itemize}
+  \item \textbf{线上直销}：天猫/京东旗舰店、微信小程序商城、抖音电商；
+  \item \textbf{线下体验}：在一线城市核心商圈开设体验店（首年2--3家）；
+  \item \textbf{B端合作}：与万科泊寓、龙湖冠寓等长租公寓品牌合作精装配套；
+  \item \textbf{设计师渠道}：与室内设计工作室建立佣金合作。
+\end{itemize}
+
+\subsection{促销策略（Promotion）}
+
+\begin{itemize}
+  \item \textbf{新品首发}：通过小米有品/京东众筹平台首发，获取种子用户和初期曝光；
+  \item \textbf{内容营销}：制作"插座消失"系列短视频，展示产品改造前后对比；
+  \item \textbf{促销活动}：618/双11大促、"以旧换新"（旧插线板折价回收）；
+  \item \textbf{口碑裂变}：老用户推荐新用户，双方各得200元优惠券。
+\end{itemize}
+
+% ========== 生产运作 ==========
+\section{生产运作}
+
+\subsection{产品研发}
+
+\begin{itemize}
+  \item \textbf{研发路线图}：MVP原型（已完成概念设计）→ 工程样机（3个月）→ 小批量试产（6个月）→ 量产上市（9个月）；
+  \item \textbf{核心技术}：GaN电源嵌入式散热设计、隐藏式走线结构力学仿真、模块化接口标准定义；
+  \item \textbf{研发团队}：CTO（前公牛电器高级工程师）+ 工业设计师（前宜家中国设计团队）+ 嵌入式软件工程师2人。
+\end{itemize}
+
+\subsection{原料供应}
+
+\begin{itemize}
+  \item GaN电源芯片：采购自纳微半导体（Navitas）或英诺赛科（Innoscience）；
+  \item 家具板材：E0级环保板材，供应商为维尚家具、索菲亚供应链；
+  \item 五金连接件：国产优质供应商（DTC、海蒂诗国产线）。
+\end{itemize}
+
+\subsection{生产模式}
+
+初期采用\textbf{CM（合同制造）模式}：自主完成核心电源模块（PCBA）的设计和品控，家具主体和组装委托珠三角代工厂完成。后期视规模考虑自建生产线。
+
+% ========== 经营管理 ==========
+\section{经营管理}
+
+\subsection{业务流程}
+
+用户下单 → 工厂生产（7天） → 品质检测 → 物流配送（3--5天） → 上门安装 → 激活APP → 售后服务（7×12小时在线支持）。
+
+\subsection{组织结构}
+
+\begin{itemize}
+  \item CEO（张三）：负责战略、融资、重大合作；
+  \item CTO（李四）：负责技术研发、产品设计、专利管理；
+  \item CMO（王五）：负责品牌营销、渠道建设、用户增长；
+  \item CFO（赵六）：负责财务管理、供应链管理、法务合规。
+\end{itemize}
+
+初期团队规模：15--20人（研发6人、营销4人、运营3人、供应链2人、行政财务2人）。
+
+\subsection{创业团队展示}
+
+\begin{itemize}
+  \item \textbf{张三（CEO）}：清华大学MBA，前小米生态链产品经理，主导过3款智能硬件产品从0到1全过程；
+  \item \textbf{李四（CTO）}：浙江大学电气工程硕士，前公牛电器研发部高级工程师，拥有6项电源相关专利；
+  \item \textbf{王五（CMO）}：中国传媒大学广告学学士，前小红书家居品类运营负责人，操盘过年GMV超2亿的品类；
+  \item \textbf{赵六（CFO）}：中央财经大学会计学硕士，前德勤审计经理，服务过多家消费电子上市公司。
+\end{itemize}
+
+% ========== 财务管理 ==========
+\section{财务管理}
+
+\subsection{经营业绩预测}
+
+\begin{table}[htbp]
+\centering
+\caption{三年营收预测（单位：万元）}
+\begin{tabular}{lrrr}
+\toprule
+\textbf{项目} & \textbf{第1年} & \textbf{第2年} & \textbf{第3年} \\
+\midrule
+智能电源桌销量（台） & 1,500 & 5,000 & 12,000 \\
+智能床头柜销量（台） & 2,000 & 6,000 & 15,000 \\
+其他品类销量（台） & 500 & 2,000 & 6,000 \\
+\midrule
+总营收（万元） & 900 & 3,200 & 8,400 \\
+营业成本（万元） & 450 & 1,500 & 3,800 \\
+毛利润（万元） & 450 & 1,700 & 4,600 \\
+营销费用（万元） & 200 & 500 & 1,000 \\
+研发费用（万元） & 150 & 300 & 500 \\
+管理费用（万元） & 120 & 250 & 500 \\
+\midrule
+净利润（万元） & -20 & 650 & 2,600 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{融资需求}
+
+\begin{itemize}
+  \item \textbf{融资额度}：300万元（种子轮）
+  \item \textbf{资金构成}：团队自筹100万元 + 外部融资200万元
+  \item \textbf{出让股权}：10\%--15\%
+  \item \textbf{投后估值}：1300--2000万元
+\end{itemize}
+
+\subsection{资金使用计划}
+
+\begin{table}[htbp]
+\centering
+\caption{融资金额使用明细}
+\begin{tabular}{lr}
+\toprule
+\textbf{用途} & \textbf{金额（万元）} \\
+\midrule
+产品研发与模具开发 & 120 \\
+首批量产（1000件） & 80 \\
+营销推广与渠道建设 & 50 \\
+团队建设与日常运营 & 30 \\
+专利与认证费用 & 20 \\
+\midrule
+\textbf{合计} & \textbf{300} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{投资回报与退出}
+
+\begin{itemize}
+  \item \textbf{投资回报预期}：预计18个月实现盈亏平衡，第三年净利润2600万元；
+  \item \textbf{退出方式}：
+    \begin{enumerate}
+      \item 战略收购（最可能）：由小米生态链、宜家、美的等企业收购；
+      \item 后续轮次股权转让：A/B轮融资时早期投资者部分退出；
+      \item IPO（长期）：科创板或北交所上市。
+    \end{enumerate}
+\end{itemize}
+
+% ========== 风险管理 ==========
+\section{风险管理}
+
+\begin{table}[htbp]
+\centering
+\caption{风险分析与应对措施}
+\begin{tabularx}{\textwidth}{p{2cm} p{3cm} p{3cm} X}
+\toprule
+\textbf{风险类别} & \textbf{风险描述} & \textbf{发生概率} & \textbf{应对措施} \\
+\midrule
+技术风险 & GaN散热不达标 & 中 & 多方案并行验证，预留降功率方案 \\
+\midrule
+市场风险 & 消费者接受度低 & 中 & 众筹验证需求，小批量试销收集反馈 \\
+\midrule
+安全风险 & 产品漏电/起火 & 低 & 严格执行3C认证，购买产品责任险 \\
+\midrule
+竞争风险 & 大牌跨界进入 & 高 & 快速建立专利壁垒和品牌认知 \\
+\midrule
+供应链风险 & 核心芯片断供 & 中 & 双供应商策略，储备2个月安全库存 \\
+\midrule
+资金风险 & 融资不到位 & 中 & 控制初期烧钱速度，预备自筹增资方案 \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+% ========== 项目启动计划 ==========
+\section{项目启动计划}
+
+\subsection{人员安排}
+
+\begin{itemize}
+  \item 第1--2个月：核心团队到位（CEO、CTO、CMO、CFO），招聘研发工程师；
+  \item 第3--6个月：工业设计外包（2名设计师），嵌入式开发到岗（2名工程师）；
+  \item 第7--9个月：生产管理、品质控制人员到位，营销团队组建。
+\end{itemize}
+
+\subsection{时间计划}
+
+\begin{table}[htbp]
+\centering
+\caption{项目里程碑时间表}
+\begin{tabular}{ll}
+\toprule
+\textbf{时间节点} & \textbf{里程碑} \\
+\midrule
+2026年Q3 & 完成种子轮融资，工程样机完成 \\
+2026年Q4 & 模具开发完成，首批100台试产 \\
+2027年Q1 & 通过3C认证，众筹上线 \\
+2027年Q2 & 首批量产交付，天猫旗舰店开业 \\
+2027年Q3 & 首家线下体验店开业（上海） \\
+2027年Q4 & 完成A轮融资，月销突破500台 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{地点选择}
+
+\begin{itemize}
+  \item \textbf{总部/研发中心}：深圳（电子供应链优势、人才聚集）；
+  \item \textbf{代工生产}：东莞/佛山（家具和电子制造产业集群）；
+  \item \textbf{首店选址}：上海静安/徐汇商圈（目标用户集中、消费力强）。
+\end{itemize}
+
+\vspace{1cm}
+
+\begin{center}
+\rule{0.6\textwidth}{0.4pt}
+
+\vspace{0.5cm}
+
+{\large \textbf{融电家居，让插座消失在家具之中。}}
+
+\vspace{0.5cm}
+
+{\small 联系方式：[商业计划书附页]}
+
+\end{center}
+
+\end{document}
